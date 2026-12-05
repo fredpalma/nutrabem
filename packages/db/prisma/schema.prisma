@@ -2,13 +2,17 @@
 // Princípios LGPD (dados pessoais sensíveis de saúde — art. 11):
 // - Identidade (User/Account) separada de dados de saúde (Profile e registros), ligados
 //   por chave opaca; estudos usam apenas `pseudonymId`.
+// - Fase 2b: o estado do app é guardado cifrado em UserStateDocument; as tabelas normalizadas
+//   (DiaryDay, Combo...) ficam para a fase 3 (pesquisa, com pseudonimização).
 // - Campos marcados "/// @encrypted" são cifrados na aplicação (AES-256-GCM, FIELD_ENCRYPTION_KEY).
 // - Exclusão de conta remove em cascata todos os dados de saúde; AuditLog não guarda PII.
 // - Resultados de IQD guardam versão do motor e dos parâmetros (reprodutibilidade).
 
 generator client {
-  provider = "prisma-client"
-  output   = "../generated"
+  provider            = "prisma-client"
+  output              = "../generated"
+  importFileExtension = ""
+  moduleFormat        = "esm"
 }
 
 datasource db {
@@ -25,48 +29,84 @@ enum Role {
 }
 
 model User {
-  id            String    @id @default(cuid())
-  email         String    @unique
-  emailVerified DateTime?
-  name          String?
-  role          Role      @default(USUARIO)
-  createdAt     DateTime  @default(now())
-  updatedAt     DateTime  @updatedAt
-  deletedAt     DateTime? // soft delete curto antes do expurgo definitivo
+  id            String   @id @default(cuid())
+  email         String   @unique
+  emailVerified Boolean  @default(false)
+  /// Minimização (LGPD art. 6º, III): o app não pede nome; fica vazio.
+  name          String   @default("")
+  image         String?
+  role          Role     @default(USUARIO)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
 
   accounts Account[]
   sessions Session[]
   profile  Profile?
   consents Consent[]
+  state    UserStateDocument?
 
   ownedStudies Study[] @relation("StudyOwner")
 }
 
-// Tabelas compatíveis com Auth.js (fase 2).
+// Tabelas no formato do Better Auth (sucessor do Auth.js). Senhas: hash scrypt do Better Auth.
 model Account {
-  id                String  @id @default(cuid())
-  userId            String
-  type              String
-  provider          String
-  providerAccountId String
-  refresh_token     String?
-  access_token      String?
-  expires_at        Int?
-  token_type        String?
-  scope             String?
-  id_token          String?
-  session_state     String?
-  user              User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  id                    String    @id @default(cuid())
+  accountId             String
+  providerId            String
+  userId                String
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  password              String?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
 
-  @@unique([provider, providerAccountId])
+  @@unique([providerId, accountId])
+  @@index([userId])
 }
 
+/// IP e user-agent nunca são gravados (removidos no hook de criação de sessão).
 model Session {
-  id           String   @id @default(cuid())
-  sessionToken String   @unique
-  userId       String
-  expires      DateTime
-  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  id        String   @id @default(cuid())
+  token     String   @unique
+  userId    String
+  expiresAt DateTime
+  ipAddress String?
+  userAgent String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model Verification {
+  id         String   @id @default(cuid())
+  identifier String
+  value      String
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([identifier])
+}
+
+/// Estado do app do usuário (diário, combos, receitas, peso, perfil...) cifrado com
+/// AES-256-GCM na aplicação. O banco nunca vê dados de saúde em claro.
+/// `revision` implementa concorrência otimista na sincronização entre dispositivos.
+model UserStateDocument {
+  userId     String   @id
+  revision   Int      @default(0)
+  keyVersion Int      @default(1)
+  iv         Bytes
+  authTag    Bytes
+  ciphertext Bytes
+  updatedAt  DateTime @updatedAt
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 }
 
 enum ConsentPurpose {
@@ -369,10 +409,11 @@ model StudyParticipant {
   @@unique([studyId, code])
 }
 
-/// Trilha de auditoria sem PII nem dados de saúde (apenas ids opacos e ação).
+/// Trilha de auditoria sem PII nem dados de saúde. `actorHash` é HMAC-SHA256 do id do
+/// usuário (não reversível sem a chave), para que o registro sobreviva à exclusão da conta.
 model AuditLog {
   id         String   @id @default(cuid())
-  actorId    String?
+  actorHash  String?
   action     String // ex.: "EXPORT_DATA", "DELETE_ACCOUNT", "STUDY_EXPORT"
   targetType String?
   targetId   String?

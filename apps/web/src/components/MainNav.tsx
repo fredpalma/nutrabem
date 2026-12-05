@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { SyncIndicator } from "./SyncIndicator";
 
 const LINKS = [
   { href: "/diario", label: "Diário" },
@@ -38,6 +39,7 @@ export function MainNav() {
             </Link>
           );
         })}
+        <SyncIndicator />
       </nav>
     </header>
   );

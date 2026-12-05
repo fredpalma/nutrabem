@@ -2,15 +2,31 @@
   "name": "@nutrabem/db",
   "version": "0.1.0",
   "private": true,
-  "description": "Modelo de dados (Prisma/PostgreSQL). Persistência ativada na fase 2.",
+  "description": "Modelo de dados (Prisma/PostgreSQL) e cliente do servidor.",
   "scripts": {
-    "typecheck": "echo 'sem TS nesta fase'",
-    "lint": "prisma validate",
+    "postinstall": "prisma generate",
+    "generate": "prisma generate",
+    "typecheck": "prisma generate && tsc --noEmit",
+    "lint": "prisma validate && eslint src --max-warnings=0",
     "test": "prisma validate",
-    "build": "prisma validate",
+    "build": "prisma generate && prisma validate",
+    "migrate:deploy": "prisma migrate deploy",
+    "migrate:dev": "prisma migrate dev",
     "format:prisma": "prisma format"
   },
   "devDependencies": {
-    "prisma": "7.10.1"
+    "prisma": "7.10.1",
+    "@types/node": "^22.0.0",
+    "typescript": "~6.0.0"
+  },
+  "dependencies": {
+    "@prisma/adapter-pg": "7.10.1",
+    "@prisma/client": "7.10.1"
+  },
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
   }
 }

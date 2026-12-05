@@ -2,9 +2,11 @@
 
 import { useState } from "react";
 import { useAppStore } from "@/application/store";
+import { AccountSection } from "./AccountSection";
 
 export function PrivacyScreen() {
-  const { exportData, eraseAll } = useAppStore();
+  const { exportData, eraseAll, account } = useAppStore();
+  const synced = Boolean(account.email);
   const [confirming, setConfirming] = useState(false);
   const [done, setDone] = useState(false);
 
@@ -24,11 +26,22 @@ export function PrivacyScreen() {
       <section className="space-y-2 rounded-xl border border-stone-200 bg-white p-4">
         <h2 className="text-lg font-semibold">Onde seus dados ficam</h2>
         <p className="text-sm text-stone-700">
-          Nesta versão, tudo o que você registra fica <strong>somente neste navegador</strong>. Nada
-          é enviado a servidores. Dados alimentares e antropométricos são dados pessoais sensíveis
-          (LGPD, art. 5º, II e art. 11).
+          {synced ? (
+            <>
+              Seus registros ficam neste navegador (para funcionar sem internet) e na sua conta,{" "}
+              <strong>cifrados</strong> antes de chegar ao banco de dados.
+            </>
+          ) : (
+            <>
+              Sem conta, tudo o que você registra fica <strong>somente neste navegador</strong>.
+              Nada é enviado a servidores.
+            </>
+          )}{" "}
+          Dados alimentares e antropométricos são dados pessoais sensíveis (LGPD, art. 5º, II e art.
+          11). O cálculo do IQD é sempre feito pelo motor determinístico, nunca por IA.
         </p>
       </section>
+      <AccountSection />
       <section className="space-y-2 rounded-xl border border-stone-200 bg-white p-4">
         <h2 className="text-lg font-semibold">Exportar (portabilidade)</h2>
         <button
@@ -42,7 +55,9 @@ export function PrivacyScreen() {
       <section className="space-y-2 rounded-xl border border-stone-200 bg-white p-4">
         <h2 className="text-lg font-semibold">Apagar tudo</h2>
         <p className="text-sm text-stone-700">
-          Remove diário, combos e perfil deste navegador. Não pode ser desfeito.
+          {synced
+            ? "Remove diário, combos e perfil deste navegador e da sua conta (a conta continua existindo). Não pode ser desfeito."
+            : "Remove diário, combos e perfil deste navegador. Não pode ser desfeito."}
         </p>
         {!confirming ? (
           <button
@@ -71,7 +86,11 @@ export function PrivacyScreen() {
           </div>
         )}
         <p aria-live="polite" className="text-sm text-brand-700">
-          {done ? "Seus dados foram apagados deste navegador." : ""}
+          {done
+            ? synced
+              ? "Seus registros foram apagados."
+              : "Seus dados foram apagados deste navegador."
+            : ""}
         </p>
       </section>
     </div>

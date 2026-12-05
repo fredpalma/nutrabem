@@ -1,0 +1,15 @@
+**/node_modules
+**/.next
+**/coverage
+**/*.tsbuildinfo
+packages/db/generated
+apps/web/src/data/generated
+.git
+.github
+.env
+.env.*
+!.env.example
+docs
+exports
+**/__pycache__
+tools/importer/taco/*.pdf*

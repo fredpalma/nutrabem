@@ -5,3 +5,5 @@ dist
 coverage
 next-env.d.ts
 apps/web/src/data/taco-4ed.json
+packages/db/generated
+packages/db/prisma/migrations
