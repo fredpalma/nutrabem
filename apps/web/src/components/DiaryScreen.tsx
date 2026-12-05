@@ -4,10 +4,11 @@ import { useMemo } from "react";
 import { entriesFor, iqdForDate } from "@/application/diary";
 import { useAppStore } from "@/application/store";
 import { MEALS } from "@/application/types";
-import { DEMO_FOODS, DEMO_FOODS_BY_ID } from "@/data/demo-foods";
+import { useCatalog } from "@/application/useCatalog";
 import { useSelectedDate } from "@/lib/useSelectedDate";
 import { energyTargetFor } from "@/application/profile";
 import { DateNav } from "./DateNav";
+import { HydrationCard } from "./HydrationCard";
 import { IqdSummary } from "./IqdSummary";
 import { MealSection } from "./MealSection";
 import { StatusGate } from "./StatusGate";
@@ -15,7 +16,8 @@ import { StatusGate } from "./StatusGate";
 export function DiaryScreen() {
   const { state } = useAppStore();
   const [date, setDate] = useSelectedDate();
-  const result = useMemo(() => iqdForDate(state, date, DEMO_FOODS_BY_ID), [state, date]);
+  const catalog = useCatalog();
+  const result = useMemo(() => iqdForDate(state, date, catalog.byId), [state, date, catalog]);
   const target = energyTargetFor(state.profile);
 
   return (
@@ -25,7 +27,10 @@ export function DiaryScreen() {
         <DateNav date={date} onChange={setDate} />
       </div>
       <StatusGate>
-        <IqdSummary result={result} {...(target ? { energyTargetKcal: target.kcal } : {})} />
+        <div className="grid gap-4 md:grid-cols-[2fr_1fr]">
+          <IqdSummary result={result} {...(target ? { energyTargetKcal: target.kcal } : {})} />
+          <HydrationCard date={date} />
+        </div>
         <div className="grid gap-4 md:grid-cols-2">
           {MEALS.map((m) => (
             <MealSection
@@ -34,8 +39,8 @@ export function DiaryScreen() {
               meal={m.id}
               label={m.label}
               entries={entriesFor(state, date, m.id)}
-              foods={DEMO_FOODS}
-              foodsById={DEMO_FOODS_BY_ID}
+              foods={catalog.foods}
+              foodsById={catalog.byId}
             />
           ))}
         </div>

@@ -19,7 +19,10 @@ export function FoodSearch({
 }) {
   const id = useId();
   const [query, setQuery] = useState("");
-  const results = useMemo(() => searchFoods(foods, query, usage), [foods, query, usage]);
+  const results = useMemo(
+    () => searchFoods(foods, query, usage, query.trim() === "" ? 6 : 8),
+    [foods, query, usage],
+  );
   const showingRecent = query.trim() === "";
 
   return (

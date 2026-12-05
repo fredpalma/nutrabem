@@ -1,0 +1,21 @@
+{
+  "name": "@nutrabem/importer",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "CLI para importar tabelas de composição (TACO/TBCA/própria) com curadoria de grupos do IQD.",
+  "scripts": {
+    "import": "tsx src/cli.ts",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src --max-warnings=0",
+    "test": "tsx src/cli.ts --composicao examples/composicao.exemplo.csv --mapeamento examples/mapeamento.exemplo.json --curadoria examples/curadoria.exemplo.csv --tabela EXEMPLO --versao 1 --saida /tmp/nutrabem-import-exemplo.json",
+    "build": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@nutrabem/core": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.20.0"
+  }
+}

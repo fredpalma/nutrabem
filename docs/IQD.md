@@ -39,3 +39,15 @@ peixe · ⁸ energia de gordura sólida, álcool e açúcar de adição.
 4. **Gord_AA:** TACO/TBCA não trazem este campo diretamente; a fase 2 define o procedimento de
    curadoria (açúcar de adição + gordura sólida + álcool) por alimento.
 5. **Interpolação:** entre os pontos de corte, linear (como no HEI-2005, base do IQD-R).
+
+## IQD por período
+
+`computeIqdForPeriod` retorna dois resumos, ambos determinísticos:
+
+- **Consumo agregado (razão das médias):** soma porções e nutrientes de todos os dias com registro e
+  divide pela energia total. É o padrão exibido, por aproximar melhor o consumo habitual.
+- **Média dos escores diários:** útil para acompanhar variação dia a dia.
+
+Dias sem registro não entram em nenhum dos dois, mas são contados (`daysInPeriod`) para
+transparência. Estimar consumo habitual com correção da variabilidade intrapessoal (ex.: método NCI)
+está fora do escopo do app e pode ser feito sobre os dados exportados.

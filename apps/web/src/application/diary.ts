@@ -26,6 +26,9 @@ export const EMPTY_STATE: AppState = {
   combos: [],
   profile: {},
   usage: {},
+  weights: [],
+  hydrationMlByDate: {},
+  recipes: [],
 };
 
 function touchUsage(state: AppState, foodIds: readonly string[], at: string): AppState["usage"] {
