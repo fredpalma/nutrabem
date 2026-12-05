@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { DEMO_COMBOS } from "@/data/demo-combos";
-import { DEMO_FOODS, DEMO_FOODS_BY_ID } from "@/data/demo-foods";
+import { DEMO_FOODS, DEMO_FOODS_BY_ID } from "@/test/fixture-foods";
 import {
   addEntry,
   applyCombo,
@@ -107,11 +107,25 @@ describe("datas", () => {
   });
 });
 
-describe("base ilustrativa", () => {
-  it("todas as alocações de grupo são válidas e todos os combos referenciam alimentos existentes", async () => {
+describe("base TACO e combos de exemplo", () => {
+  it("todas as alocações são válidas e os combos referenciam alimentos da TACO", async () => {
     const { validateAllocations } = await import("@nutrabem/core");
-    for (const f of DEMO_FOODS) expect(() => validateAllocations(f)).not.toThrow();
-    for (const c of DEMO_COMBOS)
-      for (const i of c.items) expect(DEMO_FOODS_BY_ID.has(i.foodId)).toBe(true);
+    const { TACO_FOODS } = await import("@/data/taco");
+    const ids = new Set(TACO_FOODS.map((f) => f.id));
+    for (const f of TACO_FOODS) expect(() => validateAllocations(f)).not.toThrow();
+    for (const c of DEMO_COMBOS) for (const i of c.items) expect(ids.has(i.foodId)).toBe(true);
+  });
+
+  it("confere valores de referência da TACO 4ª ed. (extração do PDF)", async () => {
+    const { TACO_FOODS, TACO_META } = await import("@/data/taco");
+    const byId = new Map(TACO_FOODS.map((f) => [f.id, f]));
+    const pao = byId.get("TACO:53");
+    expect(pao?.name).toBe("Pão, trigo, francês");
+    expect(pao?.nutrients).toMatchObject({ energyKcal: 300, sodiumMg: 648, saturatedFatG: 1 });
+    expect(byId.get("TACO:561")?.nutrients).toMatchObject({ energyKcal: 76, sodiumMg: 2 });
+    expect(byId.get("TACO:1")?.allocations[0]?.group).toBe("CEREAL_INTEGRAL");
+    expect(byId.get("TACO:261")?.nutrients.sofaasKcal).toBe(726);
+    expect(TACO_META.sourceSha256).toMatch(/^[0-9a-f]{64}$/);
+    expect(TACO_FOODS.length).toBeGreaterThan(580);
   });
 });

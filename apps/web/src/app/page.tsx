@@ -21,8 +21,9 @@ export default function Home() {
         Abrir meu diário
       </Link>
       <p className="rounded-md border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">
-        Versão de demonstração: a base de alimentos é ilustrativa e não substitui avaliação
-        profissional. A importação da TACO/TBCA está prevista na próxima fase.
+        Composição dos alimentos: TACO 4ª edição (NEPA/UNICAMP, 2011). A classificação de parte dos
+        alimentos nos grupos do IQD está em revisão técnica e o NutraBem não substitui avaliação
+        profissional.
       </p>
     </section>
   );

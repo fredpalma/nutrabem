@@ -1,7 +1,7 @@
 import type { Food, FoodGroup, HouseholdMeasure, NutrientsPer100g } from "@nutrabem/core";
 
 /**
- * ⚠️ BASE ILUSTRATIVA DA FASE 1 — NÃO USAR PARA AVALIAÇÃO NUTRICIONAL REAL.
+ * Alimentos de TESTE (valores aproximados) para os testes unitários dos casos de uso.
  * Valores aproximados apenas para demonstrar o fluxo. A fase 2 importa a TACO/TBCA
  * com versão, citação e curadoria da alocação de grupos (FoodGroupAllocation).
  */

@@ -1,0 +1,43 @@
+Linhas no CSV: 588 de 597
+Problemas: 41
+119 Espinafre, Nova Zelândia, cru: sódio não determinável (página B incompleta: None)
+225 Mamão, Formosa, cru: sódio não determinável (página B incompleta: None)
+259 Azeite, de dendê: linha parcial (8 valores); carboidrato/fibra omitidos
+259 Azeite, de dendê: sódio não determinável (página B incompleta: ['NA'])
+260 Azeite, de oliva, extra virgem: linha parcial (8 valores); carboidrato/fibra omitidos
+260 Azeite, de oliva, extra virgem: sódio não determinável (página B incompleta: ['NA'])
+264: linha da página A (centesimal) não encontrada
+265: linha da página A (centesimal) não encontrada
+267 Óleo, de babaçu: linha parcial (8 valores); carboidrato/fibra omitidos
+267 Óleo, de babaçu: sódio não determinável (página B incompleta: ['NA'])
+268 Óleo, de canola: linha parcial (8 valores); carboidrato/fibra omitidos
+268 Óleo, de canola: sódio não determinável (página B incompleta: ['NA'])
+269 Óleo, de girassol: linha parcial (8 valores); carboidrato/fibra omitidos
+269 Óleo, de girassol: sódio não determinável (página B incompleta: ['NA'])
+270 Óleo, de milho: linha parcial (8 valores); carboidrato/fibra omitidos
+270 Óleo, de milho: sódio não determinável (página B incompleta: ['NA'])
+271 Óleo, de pequi: linha parcial (8 valores); carboidrato/fibra omitidos
+271 Óleo, de pequi: sódio não determinável (página B incompleta: ['NA'])
+272 Óleo, de soja: linha parcial (8 valores); carboidrato/fibra omitidos
+272 Óleo, de soja: sódio não determinável (página B incompleta: ['NA'])
+368 Carne, bovina, maminha, grelhada: saturada (9,7) > lipídeos (2,4); saturada descartada
+387 Croquete, de carne, cru: linha parcial (10 valores); carboidrato/fibra omitidos
+388 Croquete, de carne, frito: linha parcial (10 valores); carboidrato/fibra omitidos
+442 Quibe, frito: linha parcial (10 valores); carboidrato/fibra omitidos
+450 Iogurte, sabor abacaxi: energia não numérica (*, *)
+457 Leite, de vaca, desnatado, UHT: energia não numérica (*, *)
+458 Leite, de vaca, integral: energia não numérica (*, *)
+472 Cana, aguardente: linha parcial (7 valores); carboidrato/fibra omitidos
+474 Cerveja, pilsen: kJ/kcal = 0.444 (colunas desalinhadas?)
+513 Fermento em pó, químico: linha parcial (9 valores); carboidrato/fibra omitidos
+513 Fermento em pó, químico: sódio não determinável (página B incompleta: ['10052', 'NA'])
+516 Sal, dietético: linha parcial (9 valores); carboidrato/fibra omitidos
+516 Sal, dietético: energia não numérica (NA, NA)
+517 Sal, grosso: linha parcial (8 valores); carboidrato/fibra omitidos
+517 Sal, grosso: energia não numérica (NA, NA)
+519 Tempero a base de sal: linha parcial (9 valores); carboidrato/fibra omitidos
+519 Tempero a base de sal: sódio não determinável (página B incompleta: ['32560', 'NA'])
+537 Estrogonofe de carne: linha parcial (10 valores); carboidrato/fibra omitidos
+538 Estrogonofe de frango: linha parcial (10 valores); carboidrato/fibra omitidos
+548 Sarapatel: linha parcial (10 valores); carboidrato/fibra omitidos
+591 Coco, verde, cru: energia não numérica (*, *)

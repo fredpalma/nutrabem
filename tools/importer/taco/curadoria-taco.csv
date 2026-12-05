@@ -1,0 +1,589 @@
+code;allocations;sofaas_kcal;density_g_ml;measures;status
+1;CEREAL_INTEGRAL:1:Cereal integral.;0;;;regra
+2;CEREAL_INTEGRAL:1:Cereal integral.;0;;;regra
+3;CEREAL_RAIZ_TUBERCULO:1:Cereal refinado ou derivado.;0;;;regra
+4;CEREAL_RAIZ_TUBERCULO:1:Cereal refinado ou derivado.;0;;;regra
+5;CEREAL_RAIZ_TUBERCULO:1:Cereal refinado ou derivado.;0;;;regra
+6;CEREAL_RAIZ_TUBERCULO:1:Cereal refinado ou derivado.;0;;;regra
+7;CEREAL_INTEGRAL:1:Cereal integral.;0;;;regra
+8;CEREAL_RAIZ_TUBERCULO:0.679:Cereal refinado ou derivado. Só a fração de carboidrato. (classificação em revisão);;;;revisar
+9;CEREAL_RAIZ_TUBERCULO:0.5975:Cereal refinado ou derivado. Só a fração de carboidrato. (classificação em revisão);;;;revisar
+10;CEREAL_RAIZ_TUBERCULO:0.603:Cereal refinado ou derivado. Só a fração de carboidrato. (classificação em revisão);;;;revisar
+11;CEREAL_RAIZ_TUBERCULO:0.5378:Cereal refinado ou derivado. Só a fração de carboidrato. (classificação em revisão);;;;revisar
+12;CEREAL_RAIZ_TUBERCULO:0.5255:Cereal refinado ou derivado. Só a fração de carboidrato. (classificação em revisão);;;;revisar
+13;CEREAL_RAIZ_TUBERCULO:0.6361:Cereal refinado ou derivado. Só a fração de carboidrato. (classificação em revisão);;;;revisar
+14;CEREAL_RAIZ_TUBERCULO:0.8086:Cereal refinado ou derivado. Só a fração de carboidrato. (classificação em revisão);;;;revisar
+15;CEREAL_RAIZ_TUBERCULO:0.5914:Cereal refinado ou derivado. Só a fração de carboidrato. (classificação em revisão);;;;revisar
+16;CEREAL_RAIZ_TUBERCULO:0.5337:Cereal refinado ou derivado. Só a fração de carboidrato. (classificação em revisão);;;;revisar
+17;CEREAL_RAIZ_TUBERCULO:0.6282:Cereal refinado ou derivado. Só a fração de carboidrato. (classificação em revisão);;;;revisar
+18;CEREAL_RAIZ_TUBERCULO:0.5801:Cereal refinado ou derivado. Só a fração de carboidrato. (classificação em revisão);;;;revisar
+19;CEREAL_RAIZ_TUBERCULO:1:Cereal refinado ou derivado.;0;;;regra
+20;CEREAL_INTEGRAL:0.8429:Cereal integral. Só a fração de carboidrato. (classificação em revisão);;;;revisar
+21;CEREAL_RAIZ_TUBERCULO:1:Cereal refinado ou derivado.;0;;;regra
+22;CEREAL_RAIZ_TUBERCULO:1:Cereal refinado ou derivado.;0;;;regra
+23;CEREAL_RAIZ_TUBERCULO:0.8863:Cereal refinado ou derivado. Só a fração de carboidrato. (classificação em revisão);;;;revisar
+24;CEREAL_INTEGRAL:1:Cereal integral.;0;;;regra
+25;CEREAL_RAIZ_TUBERCULO:1:Cereal refinado ou derivado.;0;;;regra
+26;;377,0;;;regra
+27;CEREAL_RAIZ_TUBERCULO:1:Cereal refinado ou derivado.;0;;;regra
+28;CEREAL_RAIZ_TUBERCULO:1:Cereal refinado ou derivado.;0;;;regra
+29;CEREAL_RAIZ_TUBERCULO:0.7128:Cereal refinado ou derivado. Só a fração de carboidrato. (classificação em revisão);;;;revisar
+30;CEREAL_RAIZ_TUBERCULO:0.794:Cereal refinado ou derivado. Só a fração de carboidrato. (classificação em revisão);;;;revisar
+31;CEREAL_RAIZ_TUBERCULO:1:Cereal refinado ou derivado.;0;;;regra
+32;CEREAL_INTEGRAL:1:Cereal integral.;0;;;regra
+33;CEREAL_RAIZ_TUBERCULO:1:Cereal refinado ou derivado.;0;;;regra
+34;CEREAL_RAIZ_TUBERCULO:1:Cereal refinado ou derivado.;0;;;regra
+35;CEREAL_RAIZ_TUBERCULO:1:Cereal refinado ou derivado.;0;;;regra
+36;CEREAL_RAIZ_TUBERCULO:0.7499:Cereal refinado ou derivado. Só a fração de carboidrato. (classificação em revisão);;;;revisar
+37;CEREAL_RAIZ_TUBERCULO:1:Cereal refinado ou derivado.;0;;;regra
+38;CEREAL_RAIZ_TUBERCULO:1:Cereal refinado ou derivado.;0;;;regra
+39;CEREAL_RAIZ_TUBERCULO:0.5725:Cereal refinado ou derivado. Só a fração de carboidrato. (classificação em revisão);;;;revisar
+40;CEREAL_RAIZ_TUBERCULO:1:Cereal refinado ou derivado.;0;;;regra
+41;CEREAL_RAIZ_TUBERCULO:1:Cereal refinado ou derivado.;0;;;regra
+42;CEREAL_RAIZ_TUBERCULO:1:Cereal refinado ou derivado.;0;;;regra
+43;CEREAL_RAIZ_TUBERCULO:1:Cereal refinado ou derivado.;0;;;regra
+44;CEREAL_RAIZ_TUBERCULO:1:Cereal refinado ou derivado.;0;;;regra
+45;CEREAL_RAIZ_TUBERCULO:1:Cereal refinado ou derivado.;0;;;regra
+46;CEREAL_RAIZ_TUBERCULO:0.9576:Cereal refinado ou derivado. Só a fração de carboidrato. (classificação em revisão);;;;revisar
+47;CEREAL_RAIZ_TUBERCULO:1:Cereal refinado ou derivado.;0;;;regra
+48;CEREAL_INTEGRAL:1:Cereal integral.;0;;;regra
+49;CEREAL_RAIZ_TUBERCULO:1:Cereal refinado ou derivado.;0;;;regra
+50;CEREAL_RAIZ_TUBERCULO:1:Cereal refinado ou derivado.;0;;;regra
+51;CEREAL_RAIZ_TUBERCULO:1:Cereal refinado ou derivado.;0;;;regra
+52;CEREAL_INTEGRAL:1:Cereal integral.;0;;;regra
+53;CEREAL_RAIZ_TUBERCULO:1:Cereal refinado ou derivado.;0;;;regra
+54;CEREAL_RAIZ_TUBERCULO:1:Cereal refinado ou derivado.;0;;;regra
+55;CEREAL_RAIZ_TUBERCULO:0.5813:Cereal refinado ou derivado. Só a fração de carboidrato. (classificação em revisão);;;;revisar
+56;CEREAL_RAIZ_TUBERCULO:0.4515:Cereal refinado ou derivado. Só a fração de carboidrato. (classificação em revisão);;;;revisar
+57;CEREAL_RAIZ_TUBERCULO:0.5961:Cereal refinado ou derivado. Só a fração de carboidrato. (classificação em revisão);;;;revisar
+58;CEREAL_RAIZ_TUBERCULO:0.4559:Cereal refinado ou derivado. Só a fração de carboidrato. (classificação em revisão);;;;revisar
+59;CEREAL_RAIZ_TUBERCULO:0.7406:Cereal refinado ou derivado. Só a fração de carboidrato. (classificação em revisão);;;;revisar
+60;CEREAL_RAIZ_TUBERCULO:0.346:Cereal refinado ou derivado. Só a fração de carboidrato. (classificação em revisão);;;;revisar
+61;CEREAL_RAIZ_TUBERCULO:0.6277:Cereal refinado ou derivado. Só a fração de carboidrato. (classificação em revisão);;;;revisar
+62;CEREAL_RAIZ_TUBERCULO:1:Cereal refinado ou derivado.;0;;;regra
+63;CEREAL_RAIZ_TUBERCULO:1:Cereal refinado ou derivado.;0;;;regra
+64;HORTALICA_VERDE_ESCURA_ALARANJADA:1:Hortaliça verde-escura ou alaranjada.;0;;;regra
+65;HORTALICA_VERDE_ESCURA_ALARANJADA:1:Hortaliça verde-escura ou alaranjada.;0;;;regra
+66;HORTALICA_VERDE_ESCURA_ALARANJADA:1:Hortaliça verde-escura ou alaranjada.;0;;;regra
+67;HORTALICA_VERDE_ESCURA_ALARANJADA:1:Hortaliça verde-escura ou alaranjada.;0;;;regra
+68;HORTALICA_VERDE_ESCURA_ALARANJADA:1:Hortaliça verde-escura ou alaranjada.;0;;;regra
+69;HORTALICA_VERDE_ESCURA_ALARANJADA:1:Hortaliça verde-escura ou alaranjada.;0;;;regra
+70;HORTALICA_OUTRA:1:Outras hortaliças.;0;;;regra
+71;HORTALICA_OUTRA:1:Outras hortaliças.;0;;;regra
+72;HORTALICA_OUTRA:1:Outras hortaliças.;0;;;regra
+73;HORTALICA_OUTRA:1:Outras hortaliças.;0;;;regra
+74;HORTALICA_VERDE_ESCURA_ALARANJADA:1:Hortaliça verde-escura ou alaranjada.;0;;;regra
+75;HORTALICA_VERDE_ESCURA_ALARANJADA:1:Hortaliça verde-escura ou alaranjada.;0;;;regra
+76;HORTALICA_OUTRA:1:Outras hortaliças.;0;;;regra
+77;HORTALICA_OUTRA:1:Outras hortaliças.;0;;;regra
+78;HORTALICA_OUTRA:1:Outras hortaliças.;0;;;regra
+79;HORTALICA_OUTRA:1:Outras hortaliças.;0;;;regra
+80;HORTALICA_OUTRA:1:Outras hortaliças.;0;;;regra
+81;HORTALICA_VERDE_ESCURA_ALARANJADA:1:Hortaliça verde-escura ou alaranjada.;0;;;regra
+82;HORTALICA_OUTRA:1:Outras hortaliças.;0;;;regra
+83;HORTALICA_OUTRA:1:Outras hortaliças.;0;;;regra
+84;HORTALICA_VERDE_ESCURA_ALARANJADA:1:Hortaliça verde-escura ou alaranjada.;0;;;regra
+85;HORTALICA_VERDE_ESCURA_ALARANJADA:1:Hortaliça verde-escura ou alaranjada.;0;;;regra
+86;CEREAL_RAIZ_TUBERCULO:1:Raiz ou tubérculo: o IQD-R os inclui em Cereais totais.;0;;;regra
+87;CEREAL_RAIZ_TUBERCULO:1:Raiz ou tubérculo: o IQD-R os inclui em Cereais totais.;0;;;regra
+88;CEREAL_RAIZ_TUBERCULO:1:Raiz ou tubérculo: o IQD-R os inclui em Cereais totais.;0;;;regra
+89;CEREAL_RAIZ_TUBERCULO:1:Raiz ou tubérculo: o IQD-R os inclui em Cereais totais.;0;;;regra
+90;CEREAL_RAIZ_TUBERCULO:0.3772:Fração amilácea (raiz/tubérculo). (classificação em revisão);;;;revisar
+91;CEREAL_RAIZ_TUBERCULO:1:Raiz ou tubérculo: o IQD-R os inclui em Cereais totais.;0;;;regra
+92;CEREAL_RAIZ_TUBERCULO:1:Raiz ou tubérculo: o IQD-R os inclui em Cereais totais.;0;;;regra
+93;CEREAL_RAIZ_TUBERCULO:0.5333:Fração amilácea (raiz/tubérculo). (classificação em revisão);;;;revisar
+94;CEREAL_RAIZ_TUBERCULO:1:Raiz ou tubérculo: o IQD-R os inclui em Cereais totais.;0;;;regra
+95;HORTALICA_OUTRA:1:Outras hortaliças.;0;;;regra
+96;HORTALICA_OUTRA:1:Outras hortaliças.;0;;;regra
+97;HORTALICA_OUTRA:1:Outras hortaliças.;0;;;regra
+98;HORTALICA_OUTRA:1:Outras hortaliças.;0;;;regra
+99;CEREAL_RAIZ_TUBERCULO:0.7352:Fração amilácea (raiz/tubérculo). (classificação em revisão);;;;revisar
+100;HORTALICA_VERDE_ESCURA_ALARANJADA:1:Hortaliça verde-escura ou alaranjada.;0;;;regra
+101;HORTALICA_VERDE_ESCURA_ALARANJADA:1:Hortaliça verde-escura ou alaranjada.;0;;;regra
+102;CEREAL_RAIZ_TUBERCULO:1:Raiz ou tubérculo: o IQD-R os inclui em Cereais totais.;0;;;regra
+103;CEREAL_RAIZ_TUBERCULO:1:Raiz ou tubérculo: o IQD-R os inclui em Cereais totais.;0;;;regra
+104;HORTALICA_VERDE_ESCURA_ALARANJADA:1:Hortaliça verde-escura ou alaranjada.;0;;;regra
+105;HORTALICA_VERDE_ESCURA_ALARANJADA:1:Hortaliça verde-escura ou alaranjada.;0;;;regra
+106;HORTALICA_VERDE_ESCURA_ALARANJADA:1:Hortaliça verde-escura ou alaranjada.;0;;;regra
+107;HORTALICA_OUTRA:1:Outras hortaliças.;0;;;regra
+108;HORTALICA_VERDE_ESCURA_ALARANJADA:1:Hortaliça verde-escura ou alaranjada.;0;;;regra
+109;HORTALICA_VERDE_ESCURA_ALARANJADA:1:Hortaliça verde-escura ou alaranjada.;0;;;regra
+110;HORTALICA_VERDE_ESCURA_ALARANJADA:1:Hortaliça verde-escura ou alaranjada.;0;;;regra
+111;HORTALICA_VERDE_ESCURA_ALARANJADA:1:Hortaliça verde-escura ou alaranjada.;0;;;regra
+112;HORTALICA_OUTRA:1:Outras hortaliças.;0;;;regra
+113;HORTALICA_OUTRA:1:Outras hortaliças.;0;;;regra
+114;HORTALICA_VERDE_ESCURA_ALARANJADA:1:Hortaliça verde-escura ou alaranjada.;0;;;regra
+115;HORTALICA_VERDE_ESCURA_ALARANJADA:1:Hortaliça verde-escura ou alaranjada.;0;;;regra
+116;HORTALICA_VERDE_ESCURA_ALARANJADA:1:Hortaliça verde-escura ou alaranjada.;0;;;regra
+117;HORTALICA_OUTRA:1:Outras hortaliças.;0;;;regra
+118;HORTALICA_OUTRA:1:Outras hortaliças.;0;;;regra
+119;HORTALICA_VERDE_ESCURA_ALARANJADA:1:Hortaliça verde-escura ou alaranjada.;0;;;regra
+120;HORTALICA_VERDE_ESCURA_ALARANJADA:1:Hortaliça verde-escura ou alaranjada.;0;;;regra
+121;CEREAL_RAIZ_TUBERCULO:1:Raiz ou tubérculo: o IQD-R os inclui em Cereais totais.;0;;;regra
+122;CEREAL_RAIZ_TUBERCULO:1:Raiz ou tubérculo: o IQD-R os inclui em Cereais totais.;0;;;regra
+123;CEREAL_RAIZ_TUBERCULO:1:Raiz ou tubérculo: o IQD-R os inclui em Cereais totais.;0;;;regra
+124;CEREAL_RAIZ_TUBERCULO:1:Raiz ou tubérculo: o IQD-R os inclui em Cereais totais.;0;;;regra
+125;HORTALICA_OUTRA:1:Broto consumido como hortaliça.;0;;;regra
+126;CEREAL_RAIZ_TUBERCULO:1:Raiz ou tubérculo: o IQD-R os inclui em Cereais totais.;0;;;regra
+127;HORTALICA_OUTRA:1:Outras hortaliças.;0;;;regra
+128;HORTALICA_OUTRA:1:Outras hortaliças.;0;;;regra
+129;CEREAL_RAIZ_TUBERCULO:1:Raiz ou tubérculo: o IQD-R os inclui em Cereais totais.;0;;;regra
+130;CEREAL_RAIZ_TUBERCULO:1:Raiz ou tubérculo: o IQD-R os inclui em Cereais totais.;0;;;regra
+131;CEREAL_RAIZ_TUBERCULO:0.7911:Fração amilácea (raiz/tubérculo). (classificação em revisão);;;;revisar
+132;CEREAL_RAIZ_TUBERCULO:0.6707:Fração amilácea (raiz/tubérculo). (classificação em revisão);;;;revisar
+133;HORTALICA_VERDE_ESCURA_ALARANJADA:1:Hortaliça verde-escura ou alaranjada.;0;;;regra
+134;HORTALICA_OUTRA:1:Outras hortaliças.;0;;;regra
+135;HORTALICA_VERDE_ESCURA_ALARANJADA:1:Hortaliça verde-escura ou alaranjada.;0;;;regra
+136;CEREAL_RAIZ_TUBERCULO:1:Raiz ou tubérculo: o IQD-R os inclui em Cereais totais.;0;;;regra
+137;HORTALICA_OUTRA:1:Outras hortaliças.;0;;;regra
+138;CEREAL_RAIZ_TUBERCULO:1:Raiz ou tubérculo: o IQD-R os inclui em Cereais totais.;0;;;regra
+139;CEREAL_RAIZ_TUBERCULO:1:Raiz ou tubérculo: o IQD-R os inclui em Cereais totais.;0;;;regra
+140;CEREAL_RAIZ_TUBERCULO:0.3769:Fração amilácea (raiz/tubérculo). (classificação em revisão);;;;revisar
+141;CEREAL_RAIZ_TUBERCULO:0.522:Fração amilácea (raiz/tubérculo). (classificação em revisão);;;;revisar
+142;HORTALICA_OUTRA:1:Outras hortaliças.;0;;;regra
+143;HORTALICA_OUTRA:1:Outras hortaliças.;0;;;regra
+144;HORTALICA_OUTRA:1:Outras hortaliças.;0;;;regra
+145;HORTALICA_OUTRA:1:Outras hortaliças.;0;;;regra
+146;CEREAL_RAIZ_TUBERCULO:1:Raiz ou tubérculo: o IQD-R os inclui em Cereais totais.;0;;;regra
+147;HORTALICA_OUTRA:1:Outras hortaliças.;0;;;regra
+148;HORTALICA_OUTRA:1:Outras hortaliças.;0;;;regra
+149;HORTALICA_OUTRA:1:Outras hortaliças.;0;;;regra
+150;HORTALICA_OUTRA:1:Outras hortaliças.;0;;;regra
+151;HORTALICA_OUTRA:1:Outras hortaliças.;0;;;regra
+152;HORTALICA_VERDE_ESCURA_ALARANJADA:1:Hortaliça verde-escura ou alaranjada.;0;;;regra
+153;HORTALICA_VERDE_ESCURA_ALARANJADA:1:Hortaliça verde-escura ou alaranjada.;0;;;regra
+154;HORTALICA_OUTRA:1:Outras hortaliças.;0;;;regra
+155;HORTALICA_VERDE_ESCURA_ALARANJADA:1:Hortaliça verde-escura ou alaranjada.;0;;;regra
+156;HORTALICA_VERDE_ESCURA_ALARANJADA:1:Hortaliça verde-escura ou alaranjada.;0;;;regra
+157;HORTALICA_OUTRA:1:Outras hortaliças.;0;;;regra
+158;HORTALICA_OUTRA:1:Outras hortaliças. (classificação em revisão);0;;;revisar
+159;HORTALICA_OUTRA:1:Outras hortaliças. (classificação em revisão);0;;;revisar
+160;HORTALICA_OUTRA:1:Outras hortaliças.;0;;;regra
+161;HORTALICA_OUTRA:1:Outras hortaliças.;0;;;regra
+162;HORTALICA_OUTRA:1:Outras hortaliças.;0;;;regra
+163;FRUTA_INTEIRA:1:Fruta in natura: Frutas totais e Frutas integrais.;0;;;regra
+164;FRUTA_INTEIRA:1:Fruta in natura: Frutas totais e Frutas integrais.;0;;;regra
+165;SUCO_FRUTA_NATURAL:1:Suco ou polpa: conta em Frutas totais, não em Frutas integrais.;0;;;regra
+166;FRUTA_INTEIRA:1:Fruta in natura: Frutas totais e Frutas integrais.;0;;;regra
+167;;110,0;;;revisar
+168;SUCO_FRUTA_NATURAL:1:Suco ou polpa: conta em Frutas totais, não em Frutas integrais.;0;;;regra
+169;FRUTA_INTEIRA:1:Fruta in natura: Frutas totais e Frutas integrais.;0;;;regra
+170;SUCO_FRUTA_NATURAL:1:Suco ou polpa: conta em Frutas totais, não em Frutas integrais.;0;;;regra
+171;;183,0;;;revisar
+172;FRUTA_INTEIRA:1:Fruta in natura: Frutas totais e Frutas integrais.;0;;;regra
+173;;177,0;;;revisar
+174;FRUTA_INTEIRA:1:Fruta in natura: Frutas totais e Frutas integrais.;0;;;regra
+175;FRUTA_INTEIRA:1:Fruta in natura: Frutas totais e Frutas integrais.;0;;;regra
+176;;280,0;;;revisar
+177;FRUTA_INTEIRA:1:Fruta in natura: Frutas totais e Frutas integrais.;0;;;regra
+178;FRUTA_INTEIRA:1:Fruta in natura: Frutas totais e Frutas integrais.;0;;;regra
+179;FRUTA_INTEIRA:1:Fruta in natura: Frutas totais e Frutas integrais.;0;;;regra
+180;FRUTA_INTEIRA:1:Fruta in natura: Frutas totais e Frutas integrais.;0;;;regra
+181;FRUTA_INTEIRA:1:Fruta in natura: Frutas totais e Frutas integrais.;0;;;regra
+182;FRUTA_INTEIRA:1:Fruta in natura: Frutas totais e Frutas integrais.;0;;;regra
+183;FRUTA_INTEIRA:1:Fruta in natura: Frutas totais e Frutas integrais.;0;;;regra
+184;FRUTA_INTEIRA:1:Fruta in natura: Frutas totais e Frutas integrais.;0;;;regra
+185;SUCO_FRUTA_NATURAL:1:Suco ou polpa: conta em Frutas totais, não em Frutas integrais.;0;;;regra
+186;FRUTA_INTEIRA:1:Fruta in natura: Frutas totais e Frutas integrais.;0;;;regra
+187;SUCO_FRUTA_NATURAL:1:Suco ou polpa: conta em Frutas totais, não em Frutas integrais.;0;;;regra
+188;;45,0;;;revisar
+189;FRUTA_INTEIRA:1:Fruta in natura: Frutas totais e Frutas integrais.;0;;;regra
+190;FRUTA_INTEIRA:1:Fruta in natura: Frutas totais e Frutas integrais.;0;;;regra
+191;FRUTA_INTEIRA:1:Fruta in natura: Frutas totais e Frutas integrais.;0;;;regra
+192;FRUTA_INTEIRA:1:Fruta in natura: Frutas totais e Frutas integrais.;0;;;regra
+193;SUCO_FRUTA_NATURAL:1:Suco ou polpa: conta em Frutas totais, não em Frutas integrais.;0;;;regra
+194;FRUTA_INTEIRA:1:Fruta in natura: Frutas totais e Frutas integrais.;0;;;regra
+195;;184,0;;;revisar
+196;FRUTA_INTEIRA:1:Fruta in natura: Frutas totais e Frutas integrais.;0;;;regra
+197;FRUTA_INTEIRA:1:Fruta in natura: Frutas totais e Frutas integrais.;0;;;regra
+198;;269,0;;;revisar
+199;;286,0;;;revisar
+200;FRUTA_INTEIRA:1:Fruta in natura: Frutas totais e Frutas integrais.;0;;;regra
+201;FRUTA_INTEIRA:1:Fruta in natura: Frutas totais e Frutas integrais.;0;;;regra
+202;SUCO_FRUTA_NATURAL:1:Suco ou polpa: conta em Frutas totais, não em Frutas integrais.;0;;;regra
+203;FRUTA_INTEIRA:1:Fruta in natura: Frutas totais e Frutas integrais.;0;;;regra
+204;FRUTA_INTEIRA:1:Fruta in natura: Frutas totais e Frutas integrais.;0;;;regra
+205;FRUTA_INTEIRA:1:Fruta in natura: Frutas totais e Frutas integrais.;0;;;regra
+206;FRUTA_INTEIRA:1:Fruta in natura: Frutas totais e Frutas integrais.;0;;;regra
+207;FRUTA_INTEIRA:1:Fruta in natura: Frutas totais e Frutas integrais.;0;;;regra
+208;FRUTA_INTEIRA:1:Fruta in natura: Frutas totais e Frutas integrais.;0;;;regra
+209;SUCO_FRUTA_NATURAL:1:Suco ou polpa: conta em Frutas totais, não em Frutas integrais.;0;;;regra
+210;FRUTA_INTEIRA:1:Fruta in natura: Frutas totais e Frutas integrais.;0;;;regra
+211;SUCO_FRUTA_NATURAL:1:Suco ou polpa: conta em Frutas totais, não em Frutas integrais.;0;;;regra
+212;FRUTA_INTEIRA:1:Fruta in natura: Frutas totais e Frutas integrais.;0;;;regra
+213;SUCO_FRUTA_NATURAL:1:Suco ou polpa: conta em Frutas totais, não em Frutas integrais.;0;;;regra
+214;FRUTA_INTEIRA:1:Fruta in natura: Frutas totais e Frutas integrais.;0;;;regra
+215;SUCO_FRUTA_NATURAL:1:Suco ou polpa: conta em Frutas totais, não em Frutas integrais.;0;;;regra
+216;FRUTA_INTEIRA:1:Fruta in natura: Frutas totais e Frutas integrais.;0;;;regra
+217;SUCO_FRUTA_NATURAL:1:Suco ou polpa: conta em Frutas totais, não em Frutas integrais.;0;;;regra
+218;SUCO_FRUTA_NATURAL:1:Suco ou polpa: conta em Frutas totais, não em Frutas integrais.;0;;;regra
+219;SUCO_FRUTA_NATURAL:1:Suco ou polpa: conta em Frutas totais, não em Frutas integrais.;0;;;regra
+220;FRUTA_INTEIRA:1:Fruta in natura: Frutas totais e Frutas integrais.;0;;;regra
+221;FRUTA_INTEIRA:1:Fruta in natura: Frutas totais e Frutas integrais.;0;;;regra
+222;FRUTA_INTEIRA:1:Fruta in natura: Frutas totais e Frutas integrais.;0;;;regra
+223;FRUTA_INTEIRA:1:Fruta in natura: Frutas totais e Frutas integrais.;0;;;regra
+224;;196,0;;;revisar
+225;FRUTA_INTEIRA:1:Fruta in natura: Frutas totais e Frutas integrais.;0;;;regra
+226;FRUTA_INTEIRA:1:Fruta in natura: Frutas totais e Frutas integrais.;0;;;regra
+227;;209,0;;;revisar
+228;FRUTA_INTEIRA:1:Fruta in natura: Frutas totais e Frutas integrais.;0;;;regra
+229;FRUTA_INTEIRA:1:Fruta in natura: Frutas totais e Frutas integrais.;0;;;regra
+230;SUCO_FRUTA_NATURAL:1:Suco ou polpa: conta em Frutas totais, não em Frutas integrais.;0;;;regra
+231;FRUTA_INTEIRA:1:Fruta in natura: Frutas totais e Frutas integrais.;0;;;regra
+232;FRUTA_INTEIRA:1:Fruta in natura: Frutas totais e Frutas integrais.;0;;;regra
+233;SUCO_FRUTA_NATURAL:1:Suco ou polpa: conta em Frutas totais, não em Frutas integrais.;0;;;regra
+234;;42,0;;;revisar
+235;FRUTA_INTEIRA:1:Fruta in natura: Frutas totais e Frutas integrais.;0;;;regra
+236;FRUTA_INTEIRA:1:Fruta in natura: Frutas totais e Frutas integrais.;0;;;regra
+237;FRUTA_INTEIRA:1:Fruta in natura: Frutas totais e Frutas integrais.;0;;;regra
+238;FRUTA_INTEIRA:1:Fruta in natura: Frutas totais e Frutas integrais.;0;;;regra
+239;FRUTA_INTEIRA:1:Fruta in natura: Frutas totais e Frutas integrais.;0;;;regra
+240;FRUTA_INTEIRA:1:Fruta in natura: Frutas totais e Frutas integrais.;0;;;regra
+241;FRUTA_INTEIRA:1:Fruta in natura: Frutas totais e Frutas integrais.;0;;;regra
+242;FRUTA_INTEIRA:1:Fruta in natura: Frutas totais e Frutas integrais.;0;;;regra
+243;FRUTA_INTEIRA:1:Fruta in natura: Frutas totais e Frutas integrais.;0;;;regra
+244;FRUTA_INTEIRA:1:Fruta in natura: Frutas totais e Frutas integrais.;0;;;regra
+245;;63,0;;;revisar
+246;FRUTA_INTEIRA:1:Fruta in natura: Frutas totais e Frutas integrais.;0;;;regra
+247;FRUTA_INTEIRA:1:Fruta in natura: Frutas totais e Frutas integrais.;0;;;regra
+248;SUCO_FRUTA_NATURAL:1:Suco ou polpa: conta em Frutas totais, não em Frutas integrais.;0;;;regra
+249;FRUTA_INTEIRA:1:Fruta in natura: Frutas totais e Frutas integrais.;0;;;regra
+250;FRUTA_INTEIRA:1:Fruta in natura: Frutas totais e Frutas integrais.;0;;;regra
+251;FRUTA_INTEIRA:1:Fruta in natura: Frutas totais e Frutas integrais.;0;;;regra
+252;SUCO_FRUTA_NATURAL:1:Suco ou polpa: conta em Frutas totais, não em Frutas integrais.;0;;;regra
+253;FRUTA_INTEIRA:1:Fruta in natura: Frutas totais e Frutas integrais.;0;;;regra
+254;FRUTA_INTEIRA:1:Fruta in natura: Frutas totais e Frutas integrais.;0;;;regra
+255;SUCO_FRUTA_NATURAL:1:Suco ou polpa: conta em Frutas totais, não em Frutas integrais.;0;;;regra
+256;FRUTA_INTEIRA:1:Fruta in natura: Frutas totais e Frutas integrais.;0;;;regra
+257;FRUTA_INTEIRA:1:Fruta in natura: Frutas totais e Frutas integrais.;0;;;regra
+258;;58,0;;;revisar
+259;OLEO_OLEAGINOSA:1:Óleo vegetal: componente Óleos do IQD-R. (classificação em revisão);0;;;revisar
+260;OLEO_OLEAGINOSA:1:Óleo vegetal: componente Óleos do IQD-R.;0;;;regra
+261;;726,0;;;regra
+262;;758,0;;;regra
+263;;596,0;;;regra
+266;;593,0;;;regra
+267;OLEO_OLEAGINOSA:1:Óleo vegetal: componente Óleos do IQD-R. (classificação em revisão);0;;;revisar
+268;OLEO_OLEAGINOSA:1:Óleo vegetal: componente Óleos do IQD-R.;0;;;regra
+269;OLEO_OLEAGINOSA:1:Óleo vegetal: componente Óleos do IQD-R.;0;;;regra
+270;OLEO_OLEAGINOSA:1:Óleo vegetal: componente Óleos do IQD-R.;0;;;regra
+271;OLEO_OLEAGINOSA:1:Óleo vegetal: componente Óleos do IQD-R.;0;;;regra
+272;OLEO_OLEAGINOSA:1:Óleo vegetal: componente Óleos do IQD-R.;0;;;regra
+273;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+274;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+275;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+276;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+277;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+278;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+279;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+280;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+281;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+282;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+283;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+284;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+285;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+286;CARNE_OVO:1:Carne, pescado ou ovo. (classificação em revisão);;;;revisar
+287;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+288;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+289;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+290;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+291;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+292;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+293;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+294;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+295;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+296;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+297;CARNE_OVO:1:Carne, pescado ou ovo. (classificação em revisão);;;;revisar
+298;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+299;CARNE_OVO:0.8814:Fração proteica/lipídica: carnes e ovos. (classificação em revisão)|CEREAL_RAIZ_TUBERCULO:0.1186:Fração de carboidrato (empanado/farinha). (classificação em revisão);;;;revisar
+300;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+301;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+302;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+303;CARNE_OVO:1:Carne, pescado ou ovo. (classificação em revisão);;;;revisar
+304;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+305;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+306;CARNE_OVO:1:Carne, pescado ou ovo. (classificação em revisão);;;;revisar
+307;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+308;CARNE_OVO:1:Carne, pescado ou ovo. (classificação em revisão);;;;revisar
+309;CARNE_OVO:0.8592:Fração proteica/lipídica: carnes e ovos. (classificação em revisão)|CEREAL_RAIZ_TUBERCULO:0.1408:Fração de carboidrato (empanado/farinha). (classificação em revisão);;;;revisar
+310;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+311;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+312;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+313;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+314;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+315;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+316;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+317;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+318;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+319;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+320;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+321;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+322;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+323;CARNE_OVO:1:Carne, pescado ou ovo. (classificação em revisão);;;;revisar
+324;CARNE_OVO:0.7494:Fração proteica/lipídica: carnes e ovos. (classificação em revisão)|CEREAL_RAIZ_TUBERCULO:0.2506:Fração de carboidrato (empanado/farinha). (classificação em revisão);;;;revisar
+325;CARNE_OVO:0.8311:Fração proteica/lipídica: carnes e ovos. (classificação em revisão)|CEREAL_RAIZ_TUBERCULO:0.1689:Fração de carboidrato (empanado/farinha). (classificação em revisão);;;;revisar
+326;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+327;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+328;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+329;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+330;CARNE_OVO:0.7926:Fração proteica/lipídica: carnes e ovos. (classificação em revisão)|CEREAL_RAIZ_TUBERCULO:0.2074:Fração de carboidrato (empanado/farinha). (classificação em revisão);;;;revisar
+331;CARNE_OVO:0.7897:Fração proteica/lipídica: carnes e ovos. (classificação em revisão)|CEREAL_RAIZ_TUBERCULO:0.2103:Fração de carboidrato (empanado/farinha). (classificação em revisão);;;;revisar
+332;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+333;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+334;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+335;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+336;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+337;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+338;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+339;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+340;CARNE_OVO:0.8614:Fração proteica/lipídica: carnes e ovos. (classificação em revisão)|CEREAL_RAIZ_TUBERCULO:0.1386:Fração de carboidrato (empanado/farinha). (classificação em revisão);;;;revisar
+341;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+342;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+343;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+344;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+345;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+346;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+347;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+348;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+349;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+350;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+351;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+352;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+353;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+354;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+355;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+356;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+357;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+358;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+359;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+360;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+361;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+362;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+363;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+364;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+365;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+366;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+367;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+368;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+369;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+370;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+371;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+372;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+373;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+374;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+375;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+376;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+377;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+378;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+379;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+380;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+381;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+382;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+383;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+384;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+385;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+386;CARNE_OVO:0.5124:Fração proteica/lipídica: carnes e ovos. (classificação em revisão)|CEREAL_RAIZ_TUBERCULO:0.4876:Fração de carboidrato (empanado/farinha). (classificação em revisão);;;;revisar
+387;CARNE_OVO:1:Carne, pescado ou ovo. (classificação em revisão);;;;revisar
+388;CARNE_OVO:1:Carne, pescado ou ovo. (classificação em revisão);;;;revisar
+389;CARNE_OVO:0.4693:Fração proteica/lipídica: carnes e ovos. (classificação em revisão)|CEREAL_RAIZ_TUBERCULO:0.5307:Fração de carboidrato (empanado/farinha). (classificação em revisão);;;;revisar
+390;CARNE_OVO:0.6233:Fração proteica/lipídica: carnes e ovos. (classificação em revisão)|CEREAL_RAIZ_TUBERCULO:0.3767:Fração de carboidrato (empanado/farinha). (classificação em revisão);;;;revisar
+391;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+392;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+393;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+394;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+395;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+396;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+397;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+398;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+399;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+400;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+401;CARNE_OVO:0.8643:Fração proteica/lipídica: carnes e ovos. (classificação em revisão)|CEREAL_RAIZ_TUBERCULO:0.1357:Fração de carboidrato (empanado/farinha). (classificação em revisão);;;;revisar
+402;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+403;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+404;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+405;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+406;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+407;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+408;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+409;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+410;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+411;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+412;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+413;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+414;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+415;CARNE_OVO:1:Carne, pescado ou ovo. (classificação em revisão);;;;revisar
+416;CARNE_OVO:1:Carne, pescado ou ovo. (classificação em revisão);;;;revisar
+417;CARNE_OVO:0.7848:Fração proteica/lipídica: carnes e ovos. (classificação em revisão)|CEREAL_RAIZ_TUBERCULO:0.2152:Fração de carboidrato (empanado/farinha). (classificação em revisão);;;;revisar
+418;CARNE_OVO:1:Carne, pescado ou ovo. (classificação em revisão);;;;revisar
+419;CARNE_OVO:1:Carne, pescado ou ovo. (classificação em revisão);;;;revisar
+420;CARNE_OVO:1:Carne, pescado ou ovo. (classificação em revisão);;;;revisar
+421;CARNE_OVO:1:Carne, pescado ou ovo. (classificação em revisão);;;;revisar
+422;CARNE_OVO:1:Carne, pescado ou ovo. (classificação em revisão);;;;revisar
+423;CARNE_OVO:1:Carne, pescado ou ovo. (classificação em revisão);;;;revisar
+424;CARNE_OVO:1:Carne, pescado ou ovo. (classificação em revisão);;;;revisar
+425;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+426;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+427;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+428;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+429;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+430;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+431;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+432;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+433;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+434;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+435;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+436;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+437;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+438;CARNE_OVO:1:Carne, pescado ou ovo. (classificação em revisão);;;;revisar
+439;CARNE_OVO:1:Carne, pescado ou ovo. (classificação em revisão);;;;revisar
+440;CARNE_OVO:0.6206:Fração proteica/lipídica: carnes e ovos. (classificação em revisão)|CEREAL_RAIZ_TUBERCULO:0.3794:Fração de carboidrato (empanado/farinha). (classificação em revisão);;;;revisar
+441;CARNE_OVO:0.6037:Fração proteica/lipídica: carnes e ovos. (classificação em revisão)|CEREAL_RAIZ_TUBERCULO:0.3963:Fração de carboidrato (empanado/farinha). (classificação em revisão);;;;revisar
+442;CARNE_OVO:1:Carne, pescado ou ovo. (classificação em revisão);;;;revisar
+443;CARNE_OVO:1:Carne, pescado ou ovo. (classificação em revisão);;;;revisar
+444;;593,0;;;regra
+445;;697,0;;;regra
+446;LEITE_DERIVADOS:0.4473:Fração láctea. (classificação em revisão);30,4;;;revisar
+447;;221,0;;;regra
+448;LEITE_DERIVADOS:1:Leite ou derivado.;0;;;regra
+449;LEITE_DERIVADOS:1:Leite ou derivado.;0;;;regra
+451;LEITE_DERIVADOS:0.4457:Fração láctea. (classificação em revisão);38,8;;;revisar
+452;LEITE_DERIVADOS:0.4471:Fração láctea. (classificação em revisão);37,6;;;revisar
+453;LEITE_DERIVADOS:0.2716:Fração láctea. (classificação em revisão);228,0;;;revisar
+454;LEITE_DERIVADOS:1:Leite ou derivado.;0;;;regra
+455;LEITE_DERIVADOS:0.3157:Fração láctea. (classificação em revisão);56,8;;;revisar
+456;LEITE_DERIVADOS:1:Leite ou derivado.;0;;;regra
+459;LEITE_DERIVADOS:1:Leite ou derivado.;0;;;regra
+460;LEITE_DERIVADOS:1:Leite ou derivado.;0;;;regra
+461;LEITE_DERIVADOS:1:Leite ou derivado.;0;;;regra
+462;LEITE_DERIVADOS:1:Leite ou derivado.;0;;;regra
+463;LEITE_DERIVADOS:1:Leite ou derivado.;0;;;regra
+464;LEITE_DERIVADOS:1:Leite ou derivado.;0;;;regra
+465;LEITE_DERIVADOS:1:Leite ou derivado.;0;;;regra
+466;LEITE_DERIVADOS:0.3884:Fração láctea. (classificação em revisão);74,0;;;revisar
+467;LEITE_DERIVADOS:1:Leite ou derivado.;0;;;regra
+468;LEITE_DERIVADOS:1:Derivado de leite. (classificação em revisão);;;;revisar
+469;LEITE_DERIVADOS:1:Leite ou derivado.;0;;;regra
+470;;26,0;;;regra
+471;;;;;regra
+472;;216,0;;;revisar
+473;;65,0;;;revisar
+475;;;;;regra
+476;;;;;regra
+477;;;;;regra
+478;;;;;regra
+479;;31,0;;;regra
+480;;34,0;;;regra
+481;;39,0;;;regra
+482;;46,0;;;regra
+483;;40,0;;;regra
+484;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+485;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+486;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+487;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+488;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+489;CARNE_OVO:1:Carne, pescado ou ovo.;;;;regra
+490;CARNE_OVO:1:Carne, pescado ou ovo. (classificação em revisão);;;;revisar
+491;;401,0;;;revisar
+492;;387,0;;;regra
+493;;369,0;;;regra
+494;;387,0;;;regra
+495;;540,0;;;revisar
+496;;559,0;;;revisar
+497;;557,0;;;revisar
+498;;475,0;;;revisar
+499;;449,0;;;revisar
+500;;199,0;;;revisar
+501;;306,0;;;revisar
+502;;106,0;;;revisar
+503;;292,0;;;revisar
+504;;301,0;;;revisar
+505;;307,0;;;revisar
+506;;257,0;;;regra
+507;;309,0;;;regra
+508;;297,0;;;regra
+509;;411,0;;;revisar
+510;;352,0;;;revisar
+511;;0;;;regra
+512;;0;;;regra
+513;;0;;;regra
+514;;0;;;regra
+515;;380,0;;;revisar
+518;;0;;;regra
+519;;0;;;regra
+520;;;;;revisar
+521;;;;;revisar
+522;;315,0;;;regra
+523;;166,0;;;revisar
+524;OLEO_OLEAGINOSA:1:Maionese à base de óleo vegetal. (classificação em revisão);0;;;revisar
+525;LEGUMINOSA:1:Preparação mista: grupo do ingrediente principal (rascunho). (classificação em revisão);;;;revisar
+526;CEREAL_RAIZ_TUBERCULO:1:Preparação mista: grupo do ingrediente principal (rascunho). (classificação em revisão);;;;revisar
+527;LEGUMINOSA:1:Preparação mista: grupo do ingrediente principal (rascunho). (classificação em revisão);;;;revisar
+528;CARNE_OVO:1:Preparação mista: grupo do ingrediente principal (rascunho). (classificação em revisão);;;;revisar
+529;CARNE_OVO:1:Preparação mista: grupo do ingrediente principal (rascunho). (classificação em revisão);;;;revisar
+530;CEREAL_RAIZ_TUBERCULO:1:Preparação mista: grupo do ingrediente principal (rascunho). (classificação em revisão);;;;revisar
+531;CARNE_OVO:1:Preparação mista: grupo do ingrediente principal (rascunho). (classificação em revisão);;;;revisar
+532;HORTALICA_OUTRA:1:Preparação mista: grupo do ingrediente principal (rascunho). (classificação em revisão);;;;revisar
+533;CEREAL_RAIZ_TUBERCULO:1:Preparação mista: grupo do ingrediente principal (rascunho). (classificação em revisão);;;;revisar
+534;CEREAL_RAIZ_TUBERCULO:1:Preparação mista: grupo do ingrediente principal (rascunho). (classificação em revisão);;;;revisar
+535;HORTALICA_OUTRA:1:Preparação mista: grupo do ingrediente principal (rascunho). (classificação em revisão);;;;revisar
+536;CARNE_OVO:1:Preparação mista: grupo do ingrediente principal (rascunho). (classificação em revisão);;;;revisar
+537;CARNE_OVO:1:Preparação mista: grupo do ingrediente principal (rascunho). (classificação em revisão);;;;revisar
+538;CARNE_OVO:1:Preparação mista: grupo do ingrediente principal (rascunho). (classificação em revisão);;;;revisar
+539;LEGUMINOSA:1:Preparação mista: grupo do ingrediente principal (rascunho). (classificação em revisão);;;;revisar
+540;LEGUMINOSA:1:Preparação mista: grupo do ingrediente principal (rascunho). (classificação em revisão);;;;revisar
+541;CARNE_OVO:1:Preparação mista: grupo do ingrediente principal (rascunho). (classificação em revisão);;;;revisar
+542;CEREAL_RAIZ_TUBERCULO:1:Preparação mista: grupo do ingrediente principal (rascunho). (classificação em revisão);;;;revisar
+543;HORTALICA_OUTRA:1:Preparação mista: grupo do ingrediente principal (rascunho). (classificação em revisão);;;;revisar
+544;HORTALICA_VERDE_ESCURA_ALARANJADA:1:Preparação mista: grupo do ingrediente principal (rascunho). (classificação em revisão);;;;revisar
+545;HORTALICA_OUTRA:1:Preparação mista: grupo do ingrediente principal (rascunho). (classificação em revisão);;;;revisar
+546;HORTALICA_OUTRA:1:Preparação mista: grupo do ingrediente principal (rascunho). (classificação em revisão);;;;revisar
+547;CARNE_OVO:1:Preparação mista: grupo do ingrediente principal (rascunho). (classificação em revisão);;;;revisar
+548;CARNE_OVO:1:Preparação mista: grupo do ingrediente principal (rascunho). (classificação em revisão);;;;revisar
+549;CEREAL_RAIZ_TUBERCULO:1:Preparação mista: grupo do ingrediente principal (rascunho). (classificação em revisão);;;;revisar
+550;CEREAL_RAIZ_TUBERCULO:1:Preparação mista: grupo do ingrediente principal (rascunho). (classificação em revisão);;;;revisar
+551;CEREAL_RAIZ_TUBERCULO:1:Preparação mista: grupo do ingrediente principal (rascunho). (classificação em revisão);;;;revisar
+552;HORTALICA_OUTRA:1:Preparação mista: grupo do ingrediente principal (rascunho). (classificação em revisão);;;;revisar
+553;CARNE_OVO:1:Preparação mista: grupo do ingrediente principal (rascunho). (classificação em revisão);;;;revisar
+554;CARNE_OVO:1:Preparação mista: grupo do ingrediente principal (rascunho). (classificação em revisão);;;;revisar
+555;CEREAL_RAIZ_TUBERCULO:1:Preparação mista: grupo do ingrediente principal (rascunho). (classificação em revisão);;;;revisar
+556;CEREAL_RAIZ_TUBERCULO:1:Preparação mista: grupo do ingrediente principal (rascunho). (classificação em revisão);;;;revisar
+557;OLEO_OLEAGINOSA:1:Oleaginosa: o IQD-R conta oleaginosas no componente Óleos.;0;;;regra
+558;OLEO_OLEAGINOSA:1:Oleaginosa: o IQD-R conta oleaginosas no componente Óleos.;0;;;regra
+559;HORTALICA_OUTRA:1:Ervilha em vagem consumida como hortaliça. (classificação em revisão);0;;;revisar
+560;LEGUMINOSA:1:Leguminosa: completa Carnes e o excedente conta como vegetal (IQD-R).;0;;;regra
+561;LEGUMINOSA:1:Leguminosa: completa Carnes e o excedente conta como vegetal (IQD-R).;0;;;regra
+562;LEGUMINOSA:1:Leguminosa: completa Carnes e o excedente conta como vegetal (IQD-R).;0;;;regra
+563;LEGUMINOSA:1:Leguminosa: completa Carnes e o excedente conta como vegetal (IQD-R).;0;;;regra
+564;LEGUMINOSA:1:Leguminosa: completa Carnes e o excedente conta como vegetal (IQD-R).;0;;;regra
+565;LEGUMINOSA:1:Leguminosa: completa Carnes e o excedente conta como vegetal (IQD-R).;0;;;regra
+566;LEGUMINOSA:1:Leguminosa: completa Carnes e o excedente conta como vegetal (IQD-R).;0;;;regra
+567;LEGUMINOSA:1:Leguminosa: completa Carnes e o excedente conta como vegetal (IQD-R).;0;;;regra
+568;LEGUMINOSA:1:Leguminosa: completa Carnes e o excedente conta como vegetal (IQD-R).;0;;;regra
+569;LEGUMINOSA:1:Leguminosa: completa Carnes e o excedente conta como vegetal (IQD-R).;0;;;regra
+570;LEGUMINOSA:1:Leguminosa: completa Carnes e o excedente conta como vegetal (IQD-R).;0;;;regra
+571;LEGUMINOSA:1:Leguminosa: completa Carnes e o excedente conta como vegetal (IQD-R).;0;;;regra
+572;LEGUMINOSA:1:Leguminosa: completa Carnes e o excedente conta como vegetal (IQD-R).;0;;;regra
+573;LEGUMINOSA:1:Leguminosa: completa Carnes e o excedente conta como vegetal (IQD-R).;0;;;regra
+574;LEGUMINOSA:1:Leguminosa: completa Carnes e o excedente conta como vegetal (IQD-R).;0;;;regra
+575;LEGUMINOSA:1:Leguminosa: completa Carnes e o excedente conta como vegetal (IQD-R).;0;;;regra
+576;LEGUMINOSA:1:Leguminosa: completa Carnes e o excedente conta como vegetal (IQD-R).;0;;;regra
+577;LEGUMINOSA:1:Leguminosa: completa Carnes e o excedente conta como vegetal (IQD-R).;0;;;regra
+578;LEGUMINOSA:1:Leguminosa: completa Carnes e o excedente conta como vegetal (IQD-R).;0;;;regra
+579;OLEO_OLEAGINOSA:0.5696:Fração de amendoim (energia não glicídica). (classificação em revisão);209,6;;;revisar
+580;OLEO_OLEAGINOSA:0.565:Fração de amendoim (energia não glicídica). (classificação em revisão);218,8;;;revisar
+581;LEGUMINOSA:1:Leguminosa: completa Carnes e o excedente conta como vegetal (IQD-R).;0;;;regra
+582;LEITE_DERIVADOS:1:Bebida à base de soja: o IQD-R a inclui em Leite e derivados.;0;;;regra
+583;LEITE_DERIVADOS:1:Bebida à base de soja: o IQD-R a inclui em Leite e derivados.;0;;;regra
+584;LEGUMINOSA:1:Leguminosa: completa Carnes e o excedente conta como vegetal (IQD-R).;0;;;regra
+585;LEGUMINOSA:1:Leguminosa: completa Carnes e o excedente conta como vegetal (IQD-R).;0;;;regra
+586;LEGUMINOSA:1:Leguminosa: completa Carnes e o excedente conta como vegetal (IQD-R).;0;;;regra
+587;OLEO_OLEAGINOSA:1:Oleaginosa: o IQD-R conta oleaginosas no componente Óleos.;0;;;regra
+588;OLEO_OLEAGINOSA:1:Oleaginosa: o IQD-R conta oleaginosas no componente Óleos.;0;;;regra
+589;OLEO_OLEAGINOSA:1:Oleaginosa: o IQD-R conta oleaginosas no componente Óleos.;0;;;regra
+590;OLEO_OLEAGINOSA:1:Oleaginosa: o IQD-R conta oleaginosas no componente Óleos.;0;;;regra
+592;CEREAL_RAIZ_TUBERCULO:1:Farinha amilácea de babaçu. (classificação em revisão);0;;;revisar
+593;OLEO_OLEAGINOSA:1:Oleaginosa: o IQD-R conta oleaginosas no componente Óleos.;0;;;regra
+594;OLEO_OLEAGINOSA:1:Oleaginosa: o IQD-R conta oleaginosas no componente Óleos.;0;;;regra
+595;CEREAL_RAIZ_TUBERCULO:1:Semente/fruto amiláceo: grupo dos cereais, raízes e tubérculos. (classificação em revisão);0;;;revisar
+596;CEREAL_RAIZ_TUBERCULO:1:Semente/fruto amiláceo: grupo dos cereais, raízes e tubérculos. (classificação em revisão);0;;;revisar
+597;OLEO_OLEAGINOSA:1:Oleaginosa: o IQD-R conta oleaginosas no componente Óleos.;0;;;regra

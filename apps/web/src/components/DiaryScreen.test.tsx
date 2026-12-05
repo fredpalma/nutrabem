@@ -28,11 +28,11 @@ describe("DiaryScreen", () => {
 
     const almoco = screen.getByRole("region", { name: "Almoço" });
     await user.type(within(almoco).getByLabelText(/Adicionar alimento em Almoço/), "feijao");
-    await user.click(within(almoco).getByRole("button", { name: "+ Feijão carioca cozido" }));
+    await user.click(within(almoco).getByRole("button", { name: "+ Feijão, carioca, cozido" }));
 
-    expect(within(almoco).getByText("Feijão carioca cozido")).toBeInTheDocument();
+    expect(within(almoco).getByText("Feijão, carioca, cozido")).toBeInTheDocument();
     expect(screen.getByRole("meter", { name: "Pontuação do IQD-R" })).toBeInTheDocument();
-    expect(screen.getByRole("status")).toHaveTextContent("Feijão carioca cozido adicionado.");
+    expect(screen.getByRole("status")).toHaveTextContent("Feijão, carioca, cozido adicionado.");
   });
 
   it("remove item e permite desfazer", async () => {
@@ -40,11 +40,11 @@ describe("DiaryScreen", () => {
     renderDiary();
     const ceia = await screen.findByRole("region", { name: "Ceia" });
     await user.type(within(ceia).getByLabelText(/Adicionar alimento em Ceia/), "banana");
-    await user.click(within(ceia).getByRole("button", { name: "+ Banana prata" }));
-    await user.click(within(ceia).getByRole("button", { name: "Remover Banana prata" }));
-    expect(within(ceia).queryByText("Banana prata")).not.toBeInTheDocument();
+    await user.click(within(ceia).getByRole("button", { name: "+ Banana, prata, crua" }));
+    await user.click(within(ceia).getByRole("button", { name: "Remover Banana, prata, crua" }));
+    expect(within(ceia).queryByText("Banana, prata, crua")).not.toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Desfazer" }));
-    expect(within(ceia).getByText("Banana prata")).toBeInTheDocument();
+    expect(within(ceia).getByText("Banana, prata, crua")).toBeInTheDocument();
   });
 
   it("insere um combo após revisão", async () => {
@@ -53,7 +53,7 @@ describe("DiaryScreen", () => {
     const cafe = await screen.findByRole("region", { name: "Café da manhã" });
     await user.click(within(cafe).getByRole("button", { name: /Café da manhã habitual/ }));
     await user.click(within(cafe).getByRole("button", { name: "Adicionar em Café da manhã" }));
-    expect(within(cafe).getByText("Pão francês")).toBeInTheDocument();
-    expect(within(cafe).getByText("Banana prata")).toBeInTheDocument();
+    expect(within(cafe).getByText("Pão, trigo, francês")).toBeInTheDocument();
+    expect(within(cafe).getByText("Banana, prata, crua")).toBeInTheDocument();
   });
 });

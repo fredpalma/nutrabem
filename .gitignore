@@ -51,3 +51,7 @@ packages/db/generated/
 
 # Bases de composição importadas (verificar licença antes de versionar)
 apps/web/src/data/generated/
+
+# Python
+__pycache__/
+*.pyc

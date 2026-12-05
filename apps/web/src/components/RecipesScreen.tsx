@@ -5,7 +5,9 @@ import { deriveRecipeFood, FOOD_GROUP_LABELS } from "@nutrabem/core";
 import { useAppStore } from "@/application/store";
 import { deleteRecipe, saveRecipe } from "@/application/tracking";
 import type { RecipeIngredientDraft } from "@/application/types";
-import { DEMO_FOODS, DEMO_FOODS_BY_ID } from "@/data/demo-foods";
+import { TACO_FOODS } from "@/data/taco";
+
+const BASE_BY_ID = new Map(TACO_FOODS.map((f) => [f.id, f]));
 import { fmt } from "@/lib/format";
 import { FoodSearch } from "./FoodSearch";
 import { StatusGate } from "./StatusGate";
@@ -26,7 +28,7 @@ export function RecipesScreen() {
 
   const preview = useMemo(() => {
     const parts = ingredients.flatMap((i) => {
-      const food = DEMO_FOODS_BY_ID.get(i.foodId);
+      const food = BASE_BY_ID.get(i.foodId);
       return food && i.grams > 0 ? [{ food, grams: i.grams }] : [];
     });
     if (parts.length === 0) return null;
@@ -100,7 +102,7 @@ export function RecipesScreen() {
             )}
             <ul className="divide-y divide-stone-100">
               {ingredients.map((i, idx) => {
-                const food = DEMO_FOODS_BY_ID.get(i.foodId);
+                const food = BASE_BY_ID.get(i.foodId);
                 return (
                   <li key={`${i.foodId}-${idx}`} className="flex items-center gap-2 py-2">
                     <span className="flex-1">{food?.name}</span>
@@ -136,7 +138,7 @@ export function RecipesScreen() {
               })}
             </ul>
             <FoodSearch
-              foods={DEMO_FOODS}
+              foods={TACO_FOODS}
               usage={state.usage}
               mealLabel="ingredientes"
               onPick={(f) => setIngredients([...ingredients, { foodId: f.id, grams: 100 }])}

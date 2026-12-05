@@ -8,6 +8,7 @@ import { useAppStore } from "@/application/store";
 import { iqdForPeriod, lastNDays } from "@/application/tracking";
 import { useCatalog } from "@/application/useCatalog";
 import { downloadText } from "@/lib/download";
+import { TACO_CITATION } from "@/data/taco";
 import { fmt } from "@/lib/format";
 import { PeriodFilter } from "./PeriodFilter";
 import type { PeriodPreset } from "./PeriodFilter";
@@ -162,7 +163,7 @@ export function ReportsScreen() {
           <footer className="border-t border-stone-200 pt-3 text-xs text-stone-500">
             Cálculo determinístico: motor {pooled.engineVersion}, parâmetros {pooled.parametersId}{" "}
             {pooled.parametersVersion}. {IQD_R_2011.reference}. O relatório não contém nome nem
-            dados de identificação. Base de alimentos da fase 1 é ilustrativa.
+            dados de identificação. Composição: {TACO_CITATION}
           </footer>
         </article>
       </StatusGate>
