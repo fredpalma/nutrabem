@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { DEMO_FOODS, DEMO_FOODS_BY_ID } from "@/data/demo-foods";
+import { DEMO_FOODS, DEMO_FOODS_BY_ID } from "@/test/fixture-foods";
 import { buildCatalog } from "./catalog";
 import { addEntry, applyCombo, EMPTY_STATE } from "./diary";
 import type { Deps } from "./diary";
