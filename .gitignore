@@ -1,0 +1,50 @@
+# Dependências
+node_modules/
+.pnpm-store/
+
+# Build
+.next/
+out/
+dist/
+build/
+*.tsbuildinfo
+next-env.d.ts
+
+# Testes / cobertura
+coverage/
+playwright-report/
+test-results/
+
+# Ambiente e segredos (nunca versionar)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+
+# Dados sensíveis / exportações locais (LGPD)
+exports/
+*.dump
+*.sqlite
+*.db
+data/private/
+
+# Logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# SO / editores
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Vercel / Turbo
+.vercel
+.turbo
+
+# Prisma client gerado
+packages/db/generated/

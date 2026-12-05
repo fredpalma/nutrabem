@@ -1,0 +1,16 @@
+{
+  "name": "@nutrabem/db",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Modelo de dados (Prisma/PostgreSQL). Persistência ativada na fase 2.",
+  "scripts": {
+    "typecheck": "echo 'sem TS nesta fase'",
+    "lint": "prisma validate",
+    "test": "prisma validate",
+    "build": "prisma validate",
+    "format:prisma": "prisma format"
+  },
+  "devDependencies": {
+    "prisma": "7.10.1"
+  }
+}
