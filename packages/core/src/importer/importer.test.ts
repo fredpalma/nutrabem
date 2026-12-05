@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 import { csvToRecords, parseCsv } from "./csv";
 import {
   importFoodTable,
+  measureSlug,
+  mergeMeasureRecords,
   parseAllocations,
   parseCurationRecords,
   parseNumberCell,
@@ -142,5 +144,42 @@ describe("importFoodTable", () => {
       requireCuration: true,
     });
     expect(r.foods.map((f) => f.id)).toEqual(["TESTE:1", "TESTE:2"]);
+  });
+});
+
+describe("mergeMeasureRecords", () => {
+  const base = parseCurationRecords([
+    {
+      code: "1",
+      allocations: "",
+      sofaas_kcal: "0",
+      density_g_ml: "",
+      measures: "colher de sopa=20",
+    },
+  ]).curation;
+
+  it("acrescenta medidas da fonte com id estável e origem, sem sobrescrever a curadoria", () => {
+    const { curation, issues, merged } = mergeMeasureRecords(
+      base,
+      [
+        { code: "1", measures: "Colher de sopa=25|Xícara de chá=100|Porção=0" },
+        { code: "9", measures: "Unidade=50" },
+      ],
+      { label: "POF 2008-2009", idPrefix: "pof" },
+    );
+    expect(merged).toBe(1);
+    expect(curation.get("1")?.measures).toEqual([
+      { id: "m1", label: "colher de sopa", grams: 20 },
+      { id: "pof-xicara-de-cha", label: "Xícara de chá", grams: 100, source: "POF 2008-2009" },
+    ]);
+    expect(issues.map((i) => [i.code, i.kind])).toEqual([
+      ["1", "CURADORIA_INVALIDA"],
+      ["9", "SEM_CURADORIA"],
+    ]);
+    expect(base.get("1")?.measures).toHaveLength(1); // entrada não é mutada
+  });
+
+  it("gera slugs sem acento", () => {
+    expect(measureSlug(" Colher de arroz/servir ")).toBe("colher-de-arroz-servir");
   });
 });

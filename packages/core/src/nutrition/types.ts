@@ -43,6 +43,8 @@ export interface HouseholdMeasure {
   readonly id: string;
   readonly label: string;
   readonly grams: number;
+  /** Origem do peso da medida (ex.: "POF 2008-2009"); ausente = curadoria própria. */
+  readonly source?: string;
 }
 
 /** Composição por 100 g de parte comestível. */

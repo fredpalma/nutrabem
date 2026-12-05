@@ -120,10 +120,17 @@ export interface ReportJson {
     readonly totalScore: number | null;
     readonly totalKcal: number | null;
   }[];
+  /** Fontes de dados (referência, versão, checksum) usadas no cálculo. */
+  readonly dataSources: readonly unknown[];
 }
 
 /** JSON sem nomes ou identificadores pessoais: apenas dados de consumo agregados. */
-export function reportJson(result: PeriodIqdResult, period: Period, generatedAt: Date): ReportJson {
+export function reportJson(
+  result: PeriodIqdResult,
+  period: Period,
+  generatedAt: Date,
+  dataSources: readonly unknown[] = [],
+): ReportJson {
   const p = result.pooled;
   return {
     format: "nutrabem-relatorio@1",
@@ -148,5 +155,6 @@ export function reportJson(result: PeriodIqdResult, period: Period, generatedAt:
       totalScore: d.result.status === "ok" ? d.result.totalScore : null,
       totalKcal: d.result.status === "ok" ? d.result.totalKcal : null,
     })),
+    dataSources,
   };
 }

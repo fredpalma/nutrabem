@@ -1,0 +1,373 @@
+taco_codigo;taco_descricao;pof_codigo;pof_descricao;preparacao_codigo;preparacao_descricao;pontuacao;status
+1;Arroz, integral, cozido;6300201;ARROZ INTEGRAL;99;NAO SE APLICA;1.25;auto
+3;Arroz, tipo 1, cozido;6300101;ARROZ (POLIDO, PARBOILIZADO);99;NAO SE APLICA;1.10;auto
+5;Arroz, tipo 2, cozido;6300101;ARROZ (POLIDO, PARBOILIZADO);99;NAO SE APLICA;1.10;auto
+8;Biscoito, doce, maisena;8002301;BISCOITO DOCE;99;NAO SE APLICA;0.85;revisar
+14;Bolo, mistura para;8002601;BOLO DE MILHO;99;NAO SE APLICA;0.70;revisar
+15;Bolo, pronto, aipim;8002701;BOLO DE AIPIM;99;NAO SE APLICA;0.85;revisar
+16;Bolo, pronto, chocolate;8003801;BOLO DE CHOCOLATE;99;NAO SE APLICA;0.85;revisar
+17;Bolo, pronto, coco;8004101;BOLO DE COCO;99;NAO SE APLICA;0.85;revisar
+18;Bolo, pronto, milho;8002601;BOLO DE MILHO;99;NAO SE APLICA;0.85;revisar
+25;Cereal matinal, milho;6500903;CEREAL MATINAL DE MILHO EM FLOCOS;99;NAO SE APLICA;1.20;auto
+26;Cereal matinal, milho, açúcar;6500903;CEREAL MATINAL DE MILHO EM FLOCOS;99;NAO SE APLICA;0.80;revisar
+33;Farinha, de milho, amarela;6500603;FARINHA DE MILHO;99;NAO SE APLICA;0.85;revisar
+34;Farinha, de rosca;6500301;FARINHA DE AVEIA;99;NAO SE APLICA;0.70;revisar
+35;Farinha, de trigo;6500301;FARINHA DE AVEIA;99;NAO SE APLICA;0.70;revisar
+36;Farinha, láctea, de cereais;6502001;FARINHA LACTEA;99;NAO SE APLICA;0.85;revisar
+39;Macarrão, instantâneo;6504802;MACARRAO INSTANTANEO;99;NAO SE APLICA;1.25;auto
+40;Macarrão, trigo, cru;6503401;MACARRAO;1;CRU(A);0.80;revisar
+42;Milho, amido, cru;6300701;MILHO EM GRAO;1;CRU(A);0.70;revisar
+43;Milho, fubá, cru;6300701;MILHO EM GRAO;1;CRU(A);0.70;revisar
+44;Milho, verde, cru;6300701;MILHO EM GRAO;1;CRU(A);0.70;revisar
+48;Pão, aveia, forma;8001501;PAO NAO ESPECIFICADO;99;NAO SE APLICA;0.80;revisar
+49;Pão, de soja;8001501;PAO NAO ESPECIFICADO;99;NAO SE APLICA;1.00;revisar
+50;Pão, glúten, forma;8001501;PAO NAO ESPECIFICADO;99;NAO SE APLICA;0.80;revisar
+51;Pão, milho, forma;8001101;PAO DE MILHO;99;NAO SE APLICA;0.85;revisar
+53;Pão, trigo, francês;8001501;PAO NAO ESPECIFICADO;99;NAO SE APLICA;0.80;revisar
+54;Pão, trigo, sovado;8001501;PAO NAO ESPECIFICADO;99;NAO SE APLICA;0.80;revisar
+56;Pastel, de carne, frito;8500202;PASTEL (QUEIJO, CARNE, PALMITO, ETC);99;NAO SE APLICA;1.25;auto
+58;Pastel, de queijo, frito;8500202;PASTEL (QUEIJO, CARNE, PALMITO, ETC);99;NAO SE APLICA;1.25;auto
+60;Pastel, massa, frita;8500202;PASTEL (QUEIJO, CARNE, PALMITO, ETC);99;NAO SE APLICA;1.00;auto
+62;Polenta, pré-cozida;8500218;POLENTA;99;NAO SE APLICA;0.80;revisar
+63;Torrada, pão francês;8001901;TORRADA DE QUALQUER PAO;99;NAO SE APLICA;0.85;revisar
+64;Abóbora, cabotian, cozida;6703901;ABOBORA;2;COZIDO(A);0.80;revisar
+65;Abóbora, cabotian, crua;6703901;ABOBORA;1;CRU(A);0.80;revisar
+67;Abóbora, moranga, crua;6703901;ABOBORA;1;CRU(A);0.80;revisar
+68;Abóbora, moranga, refogada;6703901;ABOBORA;7;REFOGADO(A);0.80;revisar
+69;Abobora, pescoço, crua;6703901;ABOBORA;1;CRU(A);0.80;revisar
+70;Abobrinha, italiana, cozida;6703701;ABOBRINHA;2;COZIDO(A);0.80;revisar
+71;Abobrinha, italiana, crua;6703701;ABOBRINHA;1;CRU(A);0.80;revisar
+72;Abobrinha, italiana, refogada;6703701;ABOBRINHA;7;REFOGADO(A);0.80;revisar
+73;Abobrinha, paulista, crua;6703701;ABOBRINHA;1;CRU(A);0.80;revisar
+74;Acelga, crua;6701501;ACELGA;1;CRU(A);1.20;auto
+75;Agrião, cru;6701301;AGRIAO;1;CRU(A);1.20;auto
+77;Alface, americana, crua;6700101;ALFACE;99;NAO SE APLICA;0.80;revisar
+78;Alface, crespa, crua;6700101;ALFACE;99;NAO SE APLICA;0.80;revisar
+79;Alface, lisa, crua;6700101;ALFACE;99;NAO SE APLICA;0.80;revisar
+80;Alface, roxa, crua;6700101;ALFACE;99;NAO SE APLICA;0.80;revisar
+82;Alho, cru;6706201;ALHO;99;NAO SE APLICA;1.20;auto
+83;Alho-poró, cru;6706301;ALHO PORO;99;NAO SE APLICA;1.25;auto
+84;Almeirão, cru;6701601;ALMEIRAO;1;CRU(A);1.20;auto
+85;Almeirão, refogado;6701601;ALMEIRAO;7;REFOGADO(A);1.20;auto
+86;Batata, baroa, cozida;6400802;BATATA (NAO ESPECIFICADA);2;COZIDO(A);1.00;revisar
+87;Batata, baroa, crua;6400802;BATATA (NAO ESPECIFICADA);1;CRU(A);1.00;revisar
+88;Batata, doce, cozida;6400401;BATATA DOCE;2;COZIDO(A);1.25;auto
+89;Batata, doce, crua;6400401;BATATA DOCE;1;CRU(A);1.25;auto
+90;Batata, frita, tipo chips, industrializada;6400802;BATATA (NAO ESPECIFICADA);5;FRITO(A);0.80;revisar
+91;Batata, inglesa, cozida;6400101;BATATA INGLESA;2;COZIDO(A);1.25;auto
+92;Batata, inglesa, crua;6400101;BATATA INGLESA;1;CRU(A);1.25;auto
+93;Batata, inglesa, frita;6400101;BATATA INGLESA;5;FRITO(A);1.25;auto
+94;Batata, inglesa, sauté;6400101;BATATA INGLESA;1;CRU(A);0.85;revisar
+95;Berinjela, cozida;6705401;BERINJELA;2;COZIDO(A);1.20;auto
+96;Berinjela, crua;6705401;BERINJELA;1;CRU(A);1.20;auto
+97;Beterraba, cozida;6401101;BETERRABA;2;COZIDO(A);1.20;auto
+98;Beterraba, crua;6401101;BETERRABA;1;CRU(A);1.20;auto
+99;Biscoito, polvilho doce;8002301;BISCOITO DOCE;99;NAO SE APLICA;0.85;revisar
+100;Brócolis, cozido;6701704;BROCOLIS;2;COZIDO(A);1.20;auto
+101;Brócolis, cru;6701704;BROCOLIS;1;CRU(A);1.20;auto
+102;Cará, cozido;6400701;CARA;2;COZIDO(A);1.20;auto
+103;Cará, cru;6400701;CARA;2;COZIDO(A);0.70;revisar
+104;Caruru, cru;8505701;CARURU (QUIABO, CAMARAO SECO, AMENDOIM ETC.);99;NAO SE APLICA;1.20;auto
+105;Catalonha, crua;6705801;CATALONHA;7;REFOGADO(A);0.70;revisar
+106;Catalonha, refogada;6705801;CATALONHA;7;REFOGADO(A);1.20;auto
+107;Cebola, crua;6705701;CEBOLA;1;CRU(A);1.20;auto
+108;Cebolinha, crua;6701101;CEBOLINHA;99;NAO SE APLICA;1.20;auto
+109;Cenoura, cozida;6401201;CENOURA;2;COZIDO(A);1.20;auto
+110;Cenoura, crua;6401201;CENOURA;1;CRU(A);1.20;auto
+111;Chicória, crua;6700301;CHICORIA;1;CRU(A);1.20;auto
+112;Chuchu, cozido;6704101;CHUCHU;2;COZIDO(A);1.20;auto
+113;Chuchu, cru;6704101;CHUCHU;1;CRU(A);1.20;auto
+115;Couve, manteiga, crua;6700501;COUVE;1;CRU(A);0.80;revisar
+116;Couve, manteiga, refogada;6700501;COUVE;7;REFOGADO(A);0.80;revisar
+117;Couve-flor, crua;6700601;COUVE FLOR;1;CRU(A);1.25;auto
+118;Couve-flor, cozida;6700601;COUVE FLOR;2;COZIDO(A);1.25;auto
+121;Farinha, de mandioca, crua;6501401;FARINHA DE MANDIOCA;99;NAO SE APLICA;1.25;auto
+122;Farinha, de mandioca, torrada;6501401;FARINHA DE MANDIOCA;99;NAO SE APLICA;0.85;revisar
+123;Farinha, de puba;6500301;FARINHA DE AVEIA;99;NAO SE APLICA;0.70;revisar
+125;Feijão, broto, cru;6703101;BROTO DE FEIJAO;1;CRU(A);1.25;auto
+126;Inhame, cru;6400501;INHAME;1;CRU(A);1.20;auto
+127;Jiló, cru;6704201;JILO;1;CRU(A);1.20;auto
+128;Jurubeba, crua;6808201;JURUBEBA;99;NAO SE APLICA;1.20;auto
+129;Mandioca, cozida;6400601;MANDIOCA;2;COZIDO(A);1.20;auto
+130;Mandioca, crua;6400601;MANDIOCA;1;CRU(A);1.20;auto
+132;Mandioca, frita;6400601;MANDIOCA;5;FRITO(A);1.20;auto
+134;Maxixe, cru;6704301;MAXIXE;1;CRU(A);1.20;auto
+135;Mostarda, folha, crua;6700801;MOSTARDA (VERDURA);1;CRU(A);0.80;revisar
+136;Nhoque, batata, cozido;8500905;NHOQUE;99;NAO SE APLICA;0.80;revisar
+137;Nabo, cru;6401301;NABO;2;COZIDO(A);0.70;revisar
+138;Palmito, juçara, em conserva;7700501;PALMITO EM CONSERVA;99;NAO SE APLICA;0.85;revisar
+139;Palmito, pupunha, em conserva;7700501;PALMITO EM CONSERVA;99;NAO SE APLICA;0.85;revisar
+140;Pão, de queijo, assado;8000801;PAO DE QUEIJO;99;NAO SE APLICA;1.25;auto
+141;Pão, de queijo, cru;8000801;PAO DE QUEIJO;99;NAO SE APLICA;1.25;auto
+142;Pepino, cru;6704001;PEPINO;99;NAO SE APLICA;1.20;auto
+143;Pimentão, amarelo, cru;6704501;PIMENTAO;99;NAO SE APLICA;0.80;revisar
+144;Pimentão, verde, cru;6704501;PIMENTAO;99;NAO SE APLICA;0.80;revisar
+145;Pimentão, vermelho, cru;6704501;PIMENTAO;99;NAO SE APLICA;0.80;revisar
+147;Quiabo, cru;6705001;QUIABO;1;CRU(A);1.20;auto
+148;Rabanete, cru;6401001;RABANETE;1;CRU(A);1.20;auto
+149;Repolho, branco, cru;6700901;REPOLHO;1;CRU(A);0.80;revisar
+150;Repolho, roxo, cru;6700901;REPOLHO;1;CRU(A);0.80;revisar
+151;Repolho, roxo, refogado;6700901;REPOLHO;7;REFOGADO(A);0.80;revisar
+152;Rúcula, crua;6702001;RUCULA;99;NAO SE APLICA;1.20;auto
+153;Salsa, crua;6400303;MANDIOQUINHA SALSA (BATATA BAROA);99;NAO SE APLICA;1.10;auto
+155;Serralha, crua;6701801;SERRALHA;1;CRU(A);1.20;auto
+156;Taioba, crua;6701401;TAIOBA;1;CRU(A);1.20;auto
+157;Tomate, com semente, cru;6705101;TOMATE;99;NAO SE APLICA;0.80;revisar
+159;Tomate, molho industrializado;7004801;MOLHO DE TOMATE;99;NAO SE APLICA;0.85;revisar
+161;Tomate, salada;6705101;TOMATE;99;NAO SE APLICA;0.80;revisar
+162;Vagem, crua;6705201;VAGEM;1;CRU(A);1.20;auto
+163;Abacate, cru;6802701;ABACATE;99;NAO SE APLICA;1.20;auto
+164;Abacaxi, cru;6802601;ABACAXI;99;NAO SE APLICA;1.20;auto
+166;Abiu, cru;6808001;ABIU;99;NAO SE APLICA;1.20;auto
+169;Acerola, crua;6807701;ACEROLA;99;NAO SE APLICA;1.20;auto
+172;Ameixa, crua;6804301;AMEIXA;99;NAO SE APLICA;1.20;auto
+174;Atemóia, crua;6805401;ATEMOIA (FRUTA);99;NAO SE APLICA;1.20;auto
+175;Banana, da terra, crua;6801101;BANANA (OURO, PRATA, D´AGUA, DA TERRA, ETC);1;CRU(A);1.25;auto
+177;Banana, figo, crua;6801101;BANANA (OURO, PRATA, D´AGUA, DA TERRA, ETC);1;CRU(A);1.00;auto
+178;Banana, maçã, crua;6801101;BANANA (OURO, PRATA, D´AGUA, DA TERRA, ETC);1;CRU(A);1.00;auto
+179;Banana, nanica, crua;6801101;BANANA (OURO, PRATA, D´AGUA, DA TERRA, ETC);1;CRU(A);1.00;auto
+180;Banana, ouro, crua;6801101;BANANA (OURO, PRATA, D´AGUA, DA TERRA, ETC);1;CRU(A);1.25;auto
+181;Banana, pacova, crua;6801101;BANANA (OURO, PRATA, D´AGUA, DA TERRA, ETC);1;CRU(A);1.00;auto
+182;Banana, prata, crua;6801101;BANANA (OURO, PRATA, D´AGUA, DA TERRA, ETC);1;CRU(A);1.25;auto
+183;Cacau, cru;6806301;CACAU;99;NAO SE APLICA;1.20;auto
+184;Cajá-Manga, cru;6804601;CAJA MANGA;99;NAO SE APLICA;1.25;auto
+186;Caju, cru;6804401;CAJU;99;NAO SE APLICA;1.20;auto
+189;Caqui, chocolate, cru;6802801;CAQUI;99;NAO SE APLICA;0.80;revisar
+190;Carambola, crua;6804801;CARAMBOLA;99;NAO SE APLICA;1.20;auto
+191;Ciriguela, crua;6806901;CIRIGUELA;99;NAO SE APLICA;1.20;auto
+192;Cupuaçu, cru;6807301;CUPUACU;99;NAO SE APLICA;1.20;auto
+194;Figo, cru;6802901;FIGO;99;NAO SE APLICA;1.20;auto
+196;Fruta-pão, crua;6805901;FRUTA PAO;99;NAO SE APLICA;1.25;auto
+201;Graviola, crua;6805001;GRAVIOLA;99;NAO SE APLICA;1.20;auto
+204;Jaca, crua;6804101;JACA;99;NAO SE APLICA;1.20;auto
+205;Jambo, cru;6805301;JAMBO;99;NAO SE APLICA;1.20;auto
+206;Jamelão, cru;6810201;JAMELAO (JAMBURAO);99;NAO SE APLICA;1.20;auto
+207;Kiwi, cru;6807801;KIWI;99;NAO SE APLICA;1.20;auto
+208;Laranja, baía, crua;6801801;LARANJA (PERA, SELETA, LIMA, DA TERRA, ETC);99;NAO SE APLICA;1.00;auto
+209;Laranja, baía, suco;8500407;SUCO DE LARANJA;99;NAO SE APLICA;0.85;revisar
+210;Laranja, da terra, crua;6801801;LARANJA (PERA, SELETA, LIMA, DA TERRA, ETC);99;NAO SE APLICA;1.25;auto
+211;Laranja, da terra, suco;8500407;SUCO DE LARANJA;99;NAO SE APLICA;0.85;revisar
+212;Laranja, lima, crua;6801801;LARANJA (PERA, SELETA, LIMA, DA TERRA, ETC);99;NAO SE APLICA;1.25;auto
+213;Laranja, lima, suco;8500407;SUCO DE LARANJA;99;NAO SE APLICA;0.85;revisar
+214;Laranja, pêra, crua;6801801;LARANJA (PERA, SELETA, LIMA, DA TERRA, ETC);99;NAO SE APLICA;1.25;auto
+215;Laranja, pêra, suco;8500407;SUCO DE LARANJA;99;NAO SE APLICA;0.85;revisar
+216;Laranja, valência, crua;6801801;LARANJA (PERA, SELETA, LIMA, DA TERRA, ETC);99;NAO SE APLICA;1.00;auto
+217;Laranja, valência, suco;8500407;SUCO DE LARANJA;99;NAO SE APLICA;0.85;revisar
+220;Limão, tahiti, cru;6802001;LIMAO (COMUM, GALEGO, ETC);99;NAO SE APLICA;1.00;auto
+225;Mamão, Formosa, cru;6803101;MAMAO;99;NAO SE APLICA;0.80;revisar
+226;Mamão, Papaia, cru;6803101;MAMAO;99;NAO SE APLICA;0.80;revisar
+228;Manga, Haden, crua;6803201;MANGA;99;NAO SE APLICA;0.80;revisar
+229;Manga, Palmer, crua;6803201;MANGA;99;NAO SE APLICA;0.80;revisar
+232;Maracujá, cru;6803301;MARACUJA;99;NAO SE APLICA;1.20;auto
+235;Melancia, crua;6803401;MELANCIA;99;NAO SE APLICA;1.20;auto
+236;Melão, cru;6803501;MELAO;99;NAO SE APLICA;1.20;auto
+237;Mexerica, Murcote, crua;6802202;MEXERICA;99;NAO SE APLICA;0.80;revisar
+238;Mexerica, Rio, crua;6802202;MEXERICA;99;NAO SE APLICA;0.80;revisar
+239;Morango, cru;6805201;MORANGO;99;NAO SE APLICA;1.20;auto
+240;Nêspera, crua;6805801;NESPERA;99;NAO SE APLICA;1.20;auto
+241;Pequi, cru;6806701;PEQUI;99;NAO SE APLICA;1.20;auto
+242;Pêra, Park, crua;6803601;PERA;99;NAO SE APLICA;0.80;revisar
+243;Pêra, Williams, crua;6803601;PERA;99;NAO SE APLICA;0.80;revisar
+244;Pêssego, Aurora, cru;6803701;PESSEGO;99;NAO SE APLICA;0.80;revisar
+246;Pinha, crua;6803802;PINHA (FRUTA DE CONDE);99;NAO SE APLICA;1.20;auto
+247;Pitanga, crua;6806801;PITANGA;99;NAO SE APLICA;1.20;auto
+249;Romã, crua;6807601;ROMA;99;NAO SE APLICA;1.20;auto
+250;Tamarindo, cru;6806201;TAMARINDO;99;NAO SE APLICA;1.20;auto
+251;Tangerina, Poncã, crua;6802201;TANGERINA;99;NAO SE APLICA;0.80;revisar
+253;Tucumã, cru;6601108;TUCUMA;99;NAO SE APLICA;1.20;auto
+254;Umbu, cru;6807101;UMBU;99;NAO SE APLICA;1.20;auto
+256;Uva, Itália, crua;6803901;UVA;99;NAO SE APLICA;0.80;revisar
+257;Uva, Rubi, crua;6803901;UVA;99;NAO SE APLICA;0.80;revisar
+259;Azeite, de dendê;8400101;AZEITE DE OLIVA;99;NAO SE APLICA;0.70;revisar
+261;Manteiga, com sal;7901501;MANTEIGA COM OU SEM SAL;99;NAO SE APLICA;1.15;auto
+262;Manteiga, sem sal;7901501;MANTEIGA COM OU SEM SAL;99;NAO SE APLICA;1.15;auto
+267;Óleo, de babaçu;8403201;OLEO NAO ESPECIFICADO;99;NAO SE APLICA;1.00;revisar
+268;Óleo, de canola;8403201;OLEO NAO ESPECIFICADO;99;NAO SE APLICA;1.00;revisar
+269;Óleo, de girassol;8403201;OLEO NAO ESPECIFICADO;99;NAO SE APLICA;1.00;revisar
+270;Óleo, de milho;8403201;OLEO NAO ESPECIFICADO;99;NAO SE APLICA;1.00;revisar
+271;Óleo, de pequi;8403201;OLEO NAO ESPECIFICADO;99;NAO SE APLICA;1.00;revisar
+272;Óleo, de soja;8400301;OLEO DE SOJA;99;NAO SE APLICA;1.25;auto
+287;Caranguejo, cozido;7262101;CARANGUEJO;2;COZIDO(A);1.20;auto
+323;Apresuntado;8103601;APRESUNTADO;99;NAO SE APLICA;1.20;auto
+324;Caldo de carne, tablete;8503202;CALDO DE CARNE;99;NAO SE APLICA;0.85;revisar
+328;Carne, bovina, acém, sem gordura, cozido;7100801;ACEM;2;COZIDO(A);0.75;revisar
+329;Carne, bovina, acém, sem gordura, cru;7109101;CARNE BOVINA;1;CRU(A);0.75;revisar
+332;Carne, bovina, bucho, cozido;7101301;COSTELA BOVINA;2;COZIDO(A);0.85;revisar
+333;Carne, bovina, bucho, cru;7109101;CARNE BOVINA;1;CRU(A);0.85;revisar
+338;Carne, bovina, charque, cozido;7101301;COSTELA BOVINA;2;COZIDO(A);0.85;revisar
+339;Carne, bovina, charque, cru;7109101;CARNE BOVINA;1;CRU(A);0.85;revisar
+340;Carne, bovina, contra-filé, à milanesa;7107805;FILE NAO ESPECIFICADO;6;EMPANADO(A)/A MILANESA;0.85;revisar
+343;Carne, bovina, contra-filé, com gordura, cru;7107805;FILE NAO ESPECIFICADO;1;CRU(A);0.75;revisar
+344;Carne, bovina, contra-filé, com gordura, grelhado;7107805;FILE NAO ESPECIFICADO;3;GRELHADO(A)/BRASA/CHURRASCO;0.75;revisar
+345;Carne, bovina, contra-filé, sem gordura, cru;7107805;FILE NAO ESPECIFICADO;1;CRU(A);0.75;revisar
+346;Carne, bovina, contra-filé, sem gordura, grelhado;7107805;FILE NAO ESPECIFICADO;3;GRELHADO(A)/BRASA/CHURRASCO;0.75;revisar
+347;Carne, bovina, costela, assada;7101301;COSTELA BOVINA;4;ASSADO(A);1.30;auto
+348;Carne, bovina, costela, crua;7109101;CARNE BOVINA;1;CRU(A);0.85;revisar
+353;Carne, bovina, cupim, assado;7101301;COSTELA BOVINA;4;ASSADO(A);0.85;revisar
+354;Carne, bovina, cupim, cru;7109101;CARNE BOVINA;1;CRU(A);0.85;revisar
+355;Carne, bovina, fígado, cru;7102501;FIGADO BOVINO;1;CRU(A);0.85;revisar
+356;Carne, bovina, fígado, grelhado;7102501;FIGADO BOVINO;3;GRELHADO(A)/BRASA/CHURRASCO;0.85;revisar
+357;Carne, bovina, filé mingnon, sem gordura, cru;7107805;FILE NAO ESPECIFICADO;1;CRU(A);0.75;revisar
+358;Carne, bovina, filé mingnon, sem gordura, grelhado;7107805;FILE NAO ESPECIFICADO;3;GRELHADO(A)/BRASA/CHURRASCO;0.75;revisar
+359;Carne, bovina, flanco, sem gordura, cozido;7101301;COSTELA BOVINA;2;COZIDO(A);0.75;revisar
+360;Carne, bovina, flanco, sem gordura, cru;7109101;CARNE BOVINA;1;CRU(A);0.75;revisar
+361;Carne, bovina, fraldinha, com gordura, cozida;7101202;FRALDINHA (CAPA DE FILE);2;COZIDO(A);0.75;revisar
+362;Carne, bovina, fraldinha, com gordura, crua;7109101;CARNE BOVINA;1;CRU(A);0.75;revisar
+363;Carne, bovina, lagarto, cozido;7101301;COSTELA BOVINA;2;COZIDO(A);0.85;revisar
+364;Carne, bovina, lagarto, cru;7109101;CARNE BOVINA;1;CRU(A);0.85;revisar
+365;Carne, bovina, língua, cozida;7102701;LINGUA BOVINA;2;COZIDO(A);1.30;auto
+366;Carne, bovina, língua, crua;7109101;CARNE BOVINA;1;CRU(A);0.85;revisar
+367;Carne, bovina, maminha, crua;7109101;CARNE BOVINA;1;CRU(A);0.85;revisar
+368;Carne, bovina, maminha, grelhada;7100303;MAMINHA;3;GRELHADO(A)/BRASA/CHURRASCO;0.85;revisar
+371;Carne, bovina, músculo, sem gordura, cozido;7110801;MUSCULO NAO ESPECIFICADO;2;COZIDO(A);0.95;revisar
+372;Carne, bovina, músculo, sem gordura, cru;7109101;CARNE BOVINA;1;CRU(A);0.75;revisar
+373;Carne, bovina, paleta, com gordura, crua;7109101;CARNE BOVINA;1;CRU(A);0.75;revisar
+374;Carne, bovina, paleta, sem gordura, cozida;7101301;COSTELA BOVINA;2;COZIDO(A);0.75;revisar
+375;Carne, bovina, paleta, sem gordura, crua;7109101;CARNE BOVINA;1;CRU(A);0.75;revisar
+376;Carne, bovina, patinho, sem gordura, cru;7109101;CARNE BOVINA;1;CRU(A);0.75;revisar
+377;Carne, bovina, patinho, sem gordura, grelhado;7100501;PATINHO;3;GRELHADO(A)/BRASA/CHURRASCO;0.75;revisar
+378;Carne, bovina, peito, sem gordura, cozido;7101101;PEITO BOVINO;2;COZIDO(A);0.75;revisar
+379;Carne, bovina, peito, sem gordura, cru;7109101;CARNE BOVINA;1;CRU(A);0.75;revisar
+380;Carne, bovina, picanha, com gordura, crua;7109101;CARNE BOVINA;1;CRU(A);0.75;revisar
+381;Carne, bovina, picanha, com gordura, grelhada;7100304;PICANHA;3;GRELHADO(A)/BRASA/CHURRASCO;0.75;revisar
+382;Carne, bovina, picanha, sem gordura, crua;7109101;CARNE BOVINA;1;CRU(A);0.75;revisar
+383;Carne, bovina, picanha, sem gordura, grelhada;7100304;PICANHA;3;GRELHADO(A)/BRASA/CHURRASCO;0.75;revisar
+384;Carne, bovina, seca, cozida;8100101;CARNE SECA;2;COZIDO(A);0.85;revisar
+386;Coxinha de frango, frita;8500205;COXINHA;99;NAO SE APLICA;0.80;revisar
+388;Croquete, de carne, frito;8500203;CROQUETE;99;NAO SE APLICA;0.80;revisar
+389;Empada de frango, pré-cozida, assada;8500206;EMPADA (QUEIJO, CARNE, CAMARAO, ETC);99;NAO SE APLICA;0.80;revisar
+390;Empada, de frango, pré-cozida;8500206;EMPADA (QUEIJO, CARNE, CAMARAO, ETC);99;NAO SE APLICA;0.80;revisar
+391;Frango, asa, com pele, crua;7800701;ASA DE GALINHA OU FRANGO;1;CRU(A);1.05;auto
+392;Frango, caipira, inteiro, com pele, cozido;7800103;FRANGO INTEIRO;2;COZIDO(A);0.75;revisar
+393;Frango, caipira, inteiro, sem pele, cozido;7800103;FRANGO INTEIRO;2;COZIDO(A);0.75;revisar
+394;Frango, coração, cru;7800301;PARTE DE GALINHA OU FRANGO NAO ESPECIFICADA;1;CRU(A);0.80;revisar
+395;Frango, coração, grelhado;7801202;CORACAO DE FRANGO;3;GRELHADO(A)/BRASA/CHURRASCO;1.25;auto
+396;Frango, coxa, com pele, assada;7800301;PARTE DE GALINHA OU FRANGO NAO ESPECIFICADA;4;ASSADO(A);0.70;revisar
+397;Frango, coxa, com pele, crua;7800301;PARTE DE GALINHA OU FRANGO NAO ESPECIFICADA;1;CRU(A);0.70;revisar
+398;Frango, coxa, sem pele, cozida;7800301;PARTE DE GALINHA OU FRANGO NAO ESPECIFICADA;2;COZIDO(A);0.70;revisar
+399;Frango, coxa, sem pele, crua;7800301;PARTE DE GALINHA OU FRANGO NAO ESPECIFICADA;1;CRU(A);0.70;revisar
+400;Frango, fígado, cru;7800301;PARTE DE GALINHA OU FRANGO NAO ESPECIFICADA;1;CRU(A);0.80;revisar
+401;Frango, filé, à milanesa;7800402;FILE DE FRANGO;6;EMPANADO(A)/A MILANESA;1.25;auto
+402;Frango, inteiro, com pele, cru;7800103;FRANGO INTEIRO;1;CRU(A);1.15;auto
+403;Frango, inteiro, sem pele, assado;7800103;FRANGO INTEIRO;4;ASSADO(A);1.15;auto
+404;Frango, inteiro, sem pele, cozido;7800103;FRANGO INTEIRO;2;COZIDO(A);1.15;auto
+405;Frango, inteiro, sem pele, cru;7800103;FRANGO INTEIRO;1;CRU(A);1.15;auto
+406;Frango, peito, com pele, assado;7800401;PEITO DE GALINHA OU FRANGO;4;ASSADO(A);1.05;auto
+407;Frango, peito, com pele, cru;7800401;PEITO DE GALINHA OU FRANGO;1;CRU(A);1.05;auto
+408;Frango, peito, sem pele, cozido;7800401;PEITO DE GALINHA OU FRANGO;2;COZIDO(A);1.05;auto
+409;Frango, peito, sem pele, cru;7800401;PEITO DE GALINHA OU FRANGO;1;CRU(A);1.05;auto
+410;Frango, peito, sem pele, grelhado;7800401;PEITO DE GALINHA OU FRANGO;3;GRELHADO(A)/BRASA/CHURRASCO;1.05;auto
+411;Frango, sobrecoxa, com pele, assada;7800301;PARTE DE GALINHA OU FRANGO NAO ESPECIFICADA;4;ASSADO(A);0.70;revisar
+412;Frango, sobrecoxa, com pele, crua;7800301;PARTE DE GALINHA OU FRANGO NAO ESPECIFICADA;1;CRU(A);0.70;revisar
+413;Frango, sobrecoxa, sem pele, assada;7800301;PARTE DE GALINHA OU FRANGO NAO ESPECIFICADA;4;ASSADO(A);0.70;revisar
+414;Frango, sobrecoxa, sem pele, crua;7800301;PARTE DE GALINHA OU FRANGO NAO ESPECIFICADA;1;CRU(A);0.70;revisar
+416;Hambúrguer, bovino, frito;8103101;HAMBURGUER NAO ESPECIFICADO;5;FRITO(A);1.00;revisar
+417;Hambúrguer, bovino, grelhado;8103101;HAMBURGUER NAO ESPECIFICADO;3;GRELHADO(A)/BRASA/CHURRASCO;1.00;revisar
+418;Lingüiça, frango, crua;8102207;LINGUICA DE FRANGO;1;CRU(A);1.25;auto
+419;Lingüiça, frango, frita;8102207;LINGUICA DE FRANGO;5;FRITO(A);1.25;auto
+420;Lingüiça, frango, grelhada;8102207;LINGUICA DE FRANGO;3;GRELHADO(A)/BRASA/CHURRASCO;1.25;auto
+421;Lingüiça, porco, crua;8102204;LINGUICA (SUINA, BOVINA, MISTA, ETC);1;CRU(A);1.00;auto
+422;Lingüiça, porco, frita;8102204;LINGUICA (SUINA, BOVINA, MISTA, ETC);5;FRITO(A);1.00;auto
+423;Lingüiça, porco, grelhada;8102204;LINGUICA (SUINA, BOVINA, MISTA, ETC);3;GRELHADO(A)/BRASA/CHURRASCO;1.00;auto
+424;Mortadela;8102601;MORTADELA;99;NAO SE APLICA;1.20;auto
+427;Porco, bisteca, crua;7100205;BISTECA BOVINA;1;CRU(A);1.15;auto
+428;Porco, bisteca, frita;7103305;BISTECA SUINA;5;FRITO(A);1.25;auto
+429;Porco, bisteca, grelhada;7103305;BISTECA SUINA;3;GRELHADO(A)/BRASA/CHURRASCO;1.25;auto
+430;Porco, costela, assada;7103501;COSTELA SUINA;4;ASSADO(A);1.25;auto
+431;Porco, costela, crua;7103501;COSTELA SUINA;1;CRU(A);1.25;auto
+432;Porco, lombo, assado;7103701;LOMBO SUINO;4;ASSADO(A);1.25;auto
+433;Porco, lombo, cru;7110601;LOMBO NAO ESPECIFICADO;1;CRU(A);1.25;revisar
+435;Porco, pernil, assado;7103401;PERNIL SUINO;4;ASSADO(A);1.25;auto
+436;Porco, pernil, cru;7110601;LOMBO NAO ESPECIFICADO;1;CRU(A);1.00;revisar
+438;Presunto, com capa de gordura;8102901;PRESUNTO;99;NAO SE APLICA;0.70;revisar
+439;Presunto, sem capa de gordura;8102901;PRESUNTO;99;NAO SE APLICA;0.70;revisar
+440;Quibe, assado;8500211;QUIBE;99;NAO SE APLICA;1.20;auto
+442;Quibe, frito;8500211;QUIBE;99;NAO SE APLICA;1.20;auto
+443;Salame;8102701;SALAME;99;NAO SE APLICA;1.20;auto
+445;Toucinho, frito;7103801;TOUCINHO;99;NAO SE APLICA;1.20;auto
+446;Bebida láctea, pêssego;7901303;BEBIDA LACTEA;99;NAO SE APLICA;0.85;revisar
+447;Creme de Leite;7901001;CREME DE LEITE;99;NAO SE APLICA;1.25;auto
+448;Iogurte, natural;7901204;IOGURTE NATURAL;99;NAO SE APLICA;1.25;auto
+449;Iogurte, natural, desnatado;7901203;IOGURTE DESNATADO;99;NAO SE APLICA;0.85;revisar
+451;Iogurte, sabor morango;7901201;IOGURTE DE QUALQUER SABOR;99;NAO SE APLICA;0.80;revisar
+452;Iogurte, sabor pêssego;7901201;IOGURTE DE QUALQUER SABOR;99;NAO SE APLICA;0.80;revisar
+453;Leite, condensado;7900901;LEITE CONDENSADO;99;NAO SE APLICA;1.25;auto
+454;Leite, de cabra;7900301;LEITE DE CABRA;99;NAO SE APLICA;1.25;auto
+455;Leite, de vaca, achocolatado;7903102;LEITE ACHOCOLATADO;99;NAO SE APLICA;0.85;revisar
+456;Leite, de vaca, desnatado, pó;7900710;LEITE EM PO DESNATADO;99;NAO SE APLICA;0.90;revisar
+459;Leite, de vaca, integral, pó;7900601;LEITE EM PO INTEGRAL;99;NAO SE APLICA;0.90;revisar
+460;Leite, fermentado;7901304;LEITE FERMENTADO;99;NAO SE APLICA;1.25;auto
+461;Queijo, minas, frescal;7907301;QUEIJO DE MINAS FRESCAL ORGANICO;99;NAO SE APLICA;0.90;revisar
+463;Queijo, mozarela;7903001;QUEIJO NAO ESPECIFICADO;99;NAO SE APLICA;1.00;revisar
+464;Queijo, parmesão;7903001;QUEIJO NAO ESPECIFICADO;99;NAO SE APLICA;1.00;revisar
+465;Queijo, pasteurizado;7903001;QUEIJO NAO ESPECIFICADO;99;NAO SE APLICA;1.00;revisar
+467;Queijo, prato;7901701;QUEIJO PRATO;99;NAO SE APLICA;1.25;auto
+468;Queijo, requeijão, cremoso;7902902;QUEIJO CREMOSO;99;NAO SE APLICA;0.85;revisar
+469;Queijo, ricota;7902201;QUEIJO RICOTA;99;NAO SE APLICA;1.25;auto
+472;Cana, aguardente;6802501;CANA DE ACUCAR;99;NAO SE APLICA;0.70;revisar
+473;Cana, caldo de;8202001;CALDO DE CANA;99;NAO SE APLICA;1.25;auto
+477;Chá, preto, infusão 5%;8206301;CHA (PRETO, CAMOMILA, ERVA CIDREIRA, CAPIM LIMAO, ETC);99;NAO SE APLICA;0.85;revisar
+478;Coco, água de;8202101;AGUA DE COCO;99;NAO SE APLICA;1.25;auto
+479;Refrigerante, tipo água tônica;8203501;REFRIGERANTE NAO ESPECIFICADO;99;NAO SE APLICA;0.80;revisar
+480;Refrigerante, tipo cola;8200101;REFRIGERANTE DE COLA TRADICIONAL;99;NAO SE APLICA;1.15;auto
+481;Refrigerante, tipo guaraná;8200301;REFRIGERANTE DE GUARANA TRADICIONAL;99;NAO SE APLICA;1.15;auto
+482;Refrigerante, tipo laranja;8203501;REFRIGERANTE NAO ESPECIFICADO;99;NAO SE APLICA;1.00;revisar
+483;Refrigerante, tipo limão;8203501;REFRIGERANTE NAO ESPECIFICADO;99;NAO SE APLICA;1.00;revisar
+484;Omelete, de queijo;8506501;OMELETE;99;NAO SE APLICA;0.80;revisar
+485;Ovo, de codorna, inteiro, cru;7803501;OVO DE CODORNA;1;CRU(A);1.15;auto
+488;Ovo, de galinha, inteiro, cozido/10minutos;7803301;OVO DE GALINHA;2;COZIDO(A);0.75;revisar
+489;Ovo, de galinha, inteiro, cru;7803301;OVO DE GALINHA;1;CRU(A);1.15;auto
+490;Ovo, de galinha, inteiro, frito;7803301;OVO DE GALINHA;5;FRITO(A);1.15;auto
+491;Achocolatado, pó;6900821;ACHOCOLATADO EM PO;99;NAO SE APLICA;1.25;auto
+492;Açúcar, cristal;6906602;ACUCAR;99;NAO SE APLICA;0.80;revisar
+493;Açúcar, mascavo;6900304;ACUCAR MASCAVO;99;NAO SE APLICA;1.25;auto
+494;Açúcar, refinado;6906602;ACUCAR;99;NAO SE APLICA;0.80;revisar
+495;Chocolate, ao leite;8507601;CHOCOLATE;99;NAO SE APLICA;0.80;revisar
+499;Cocada branca;6903101;COCADA;99;NAO SE APLICA;0.80;revisar
+501;Doce, de leite, cremoso;6904201;DOCE A BASE DE LEITE;99;NAO SE APLICA;0.75;revisar
+502;Geléia, mocotó, natural;6901101;GELEIA DE MOCOTO;99;NAO SE APLICA;0.85;revisar
+504;Maria mole;6903001;MARIA MOLE;99;NAO SE APLICA;1.25;auto
+506;Marmelada;6901206;MARMELADA;99;NAO SE APLICA;1.20;auto
+507;Mel, de abelha;6901602;MEL;99;NAO SE APLICA;0.80;revisar
+508;Melado;6901501;MELADO;99;NAO SE APLICA;1.20;auto
+509;Quindim;6904105;QUINDIM;99;NAO SE APLICA;1.20;auto
+510;Rapadura;6900401;RAPADURA;99;NAO SE APLICA;1.20;auto
+523;Leite, de coco;7003801;LEITE DE COCO;99;NAO SE APLICA;1.25;auto
+525;Acarajé;8500209;ACARAJE;99;NAO SE APLICA;1.20;auto
+526;Arroz carreteiro;8579002;ARROZ CARRETEIRO;99;NAO SE APLICA;1.25;auto
+530;Bolinho de arroz;8500228;BOLINHO DE AIPIM;99;NAO SE APLICA;0.70;revisar
+531;Camarão à baiana;7260101;CAMARAO;1;CRU(A);0.80;revisar
+532;Charuto, de repolho;8505201;CHARUTO DE REPOLHO PRONTO;99;NAO SE APLICA;1.15;auto
+534;Cuscuz, paulista;8505801;CUSCUZ PAULISTA;99;NAO SE APLICA;1.25;auto
+536;Dobradinha;7102402;DOBRADINHA FRESCA;99;NAO SE APLICA;1.10;auto
+539;Feijão tropeiro mineiro;8506101;FEIJAO TROPEIRO;99;NAO SE APLICA;0.85;revisar
+540;Feijoada;7701901;FEIJOADA;99;NAO SE APLICA;1.20;auto
+541;Frango, com açafrão;7800301;PARTE DE GALINHA OU FRANGO NAO ESPECIFICADA;1;CRU(A);0.80;revisar
+543;Maniçoba;8507201;MANICOBA;99;NAO SE APLICA;1.20;auto
+544;Quibebe;8506701;QUIBEBE;99;NAO SE APLICA;1.20;auto
+545;Salada, de legumes, com maionese;8500802;SALADA DE MAIONESE;99;NAO SE APLICA;0.85;revisar
+547;Salpicão, de frango;8504801;SALPICAO;99;NAO SE APLICA;0.80;revisar
+548;Sarapatel;7103907;SARAPATEL SUINO FRESCO;99;NAO SE APLICA;1.00;auto
+550;Tacacá;8502401;TACACA;99;NAO SE APLICA;1.20;auto
+551;Tapioca, com manteiga;6501515;SAGU DE TAPIOCA;99;NAO SE APLICA;0.70;revisar
+552;Tucupi, com pimenta-de-cheiro;7007101;TUCUPI EM CALDO SEM PIMENTA;99;NAO SE APLICA;0.75;revisar
+553;Vaca atolada;8508301;VACA ATOLADA;99;NAO SE APLICA;1.25;auto
+554;Vatapá;8502801;VATAPA;99;NAO SE APLICA;1.20;auto
+559;Ervilha, em vagem;6705501;ERVILHA EM VAGEM;2;COZIDO(A);0.85;revisar
+561;Feijão, carioca, cozido;6303102;FEIJAO (PRETO, MULATINHO, ROXO, ROSINHA, ETC);99;NAO SE APLICA;1.00;auto
+563;Feijão, fradinho, cozido;6303102;FEIJAO (PRETO, MULATINHO, ROXO, ROSINHA, ETC);99;NAO SE APLICA;1.00;auto
+565;Feijão, jalo, cozido;6303102;FEIJAO (PRETO, MULATINHO, ROXO, ROSINHA, ETC);99;NAO SE APLICA;1.00;auto
+567;Feijão, preto, cozido;6303102;FEIJAO (PRETO, MULATINHO, ROXO, ROSINHA, ETC);99;NAO SE APLICA;1.25;auto
+569;Feijão, rajado, cozido;6303102;FEIJAO (PRETO, MULATINHO, ROXO, ROSINHA, ETC);99;NAO SE APLICA;1.00;auto
+571;Feijão, rosinha, cozido;6303102;FEIJAO (PRETO, MULATINHO, ROXO, ROSINHA, ETC);99;NAO SE APLICA;1.25;auto
+573;Feijão, roxo, cozido;6303102;FEIJAO (PRETO, MULATINHO, ROXO, ROSINHA, ETC);99;NAO SE APLICA;1.25;auto
+575;Grão-de-bico, cru;6300701;MILHO EM GRAO;1;CRU(A);0.70;revisar
+577;Lentilha, cozida;6302901;LENTILHA;99;NAO SE APLICA;1.20;auto
+579;Paçoca, amendoim;6903203;PACOCA;99;NAO SE APLICA;0.80;revisar
+580;Pé-de-moleque, amendoim;6903202;PE DE MOLEQUE;99;NAO SE APLICA;0.85;revisar
+589;Castanha-do-Brasil, crua;6600701;CASTANHA DO PARA;99;NAO SE APLICA;0.80;revisar
+590;Coco, cru;6602401;COCO;99;NAO SE APLICA;1.20;auto
+594;Linhaça, semente;6302001;SEMENTE DE LINHACA;99;NAO SE APLICA;1.25;auto
+595;Pinhão, cozido;6600401;PINHAO;99;NAO SE APLICA;1.20;auto
+596;Pupunha, cozida;6601805;PUPUNHA;99;NAO SE APLICA;1.20;auto
+597;Noz, crua;6601501;NOZ;99;NAO SE APLICA;1.20;auto

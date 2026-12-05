@@ -55,3 +55,6 @@ apps/web/src/data/generated/
 # Python
 __pycache__/
 *.pyc
+
+# TBCA: termos de uso proíbem reprodução; dados só localmente e com autorização
+tools/importer/tbca/dados/
