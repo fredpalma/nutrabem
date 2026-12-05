@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { AppStoreProvider } from "@/application/store";
+import { ConflictBanner } from "@/components/ConflictBanner";
 import { MainNav } from "@/components/MainNav";
 import { UndoToast } from "@/components/UndoToast";
 import "./globals.css";
@@ -25,6 +26,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         </a>
         <AppStoreProvider>
           <MainNav />
+          <ConflictBanner />
           <main id="conteudo" className="mx-auto w-full max-w-5xl px-4 pb-24 pt-4 sm:px-6">
             {children}
           </main>

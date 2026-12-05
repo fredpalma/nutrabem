@@ -7,15 +7,17 @@ packages/core   Domínio puro (TypeScript estrito, zero dependências)
                 ├─ nutrition/     tipos, g/ml/medida → g, nutrientes, porções
                 ├─ iqd/           parâmetros versionados + motor IQD-R
                 └─ anthropometry/ IMC (OMS/Lipschitz) e energia (Mifflin-St Jeor)
-packages/db     Modelo de dados Prisma/PostgreSQL (ativado na fase 2)
+packages/db     Modelo de dados Prisma/PostgreSQL, migrações e cliente do servidor
 apps/web        Next.js (App Router) + React + Tailwind
                 ├─ application/    casos de uso puros (estado → estado), portas
-                ├─ infrastructure/ adaptadores (fase 1: localStorage)
+                ├─ infrastructure/ adaptadores (localStorage, transporte HTTP de sincronização)
+                ├─ server/         só servidor: config, criptografia, autenticação, estado
+                ├─ app/api/        rotas HTTP (auth, estado, exportar, status, saúde)
                 ├─ components/     UI acessível
                 └─ app/            rotas
 ```
 
-Dependências apontam só para dentro: `web → core`. O `core` não conhece React, banco ou rede.
+Dependências apontam só para dentro: `web → core` e `web/server → db`. O `core` não conhece React, banco ou rede.
 
 ## Princípios
 
@@ -45,3 +47,27 @@ Dependências apontam só para dentro: `web → core`. O `core` não conhece Rea
    trechos (moderação).
 
 Detalhes e fontes: [IQD.md](./IQD.md).
+
+## Fase 2b: conta e sincronização (Docker + PostgreSQL)
+
+- **Conta opcional.** Sem conta, o app continua 100% local. Sem `DATABASE_URL`, `AUTH_SECRET` e
+  `FIELD_ENCRYPTION_KEY`, o servidor nem expõe login (modo local).
+- **Autenticação:** [Better Auth](https://better-auth.com) (o Auth.js passou a ser mantido pelo
+  mesmo time e o next-auth v5 nunca saiu do beta). E-mail e senha (mínimo de 10 caracteres, hash
+  scrypt), sessão em banco com cookie httpOnly, limites de tentativas por IP em memória. Não
+  pedimos nome; IP e user-agent nunca são gravados na sessão.
+- **Dados de saúde cifrados na aplicação.** O estado do app (diário, combos, receitas, pesos,
+  perfil) é validado com zod, serializado e cifrado com AES-256-GCM (`FIELD_ENCRYPTION_KEY`), com
+  AAD amarrado ao id do usuário. O banco guarda só `iv`, `authTag` e `ciphertext` em
+  `UserStateDocument`. As tabelas normalizadas (DiaryDay, Combo...) ficam para a fase 3
+  (pesquisa, com pseudonimização e consentimento específico).
+- **Offline primeiro.** O navegador continua sendo a fonte imediata (localStorage). Alterações são
+  enviadas 1,2 s depois, com `baseRevision` (concorrência otimista). Sem conexão, o app avisa e
+  reenvia quando a rede volta.
+- **Conflito sem perda silenciosa.** Se outro dispositivo gravou antes, o servidor responde 409 e
+  a pessoa escolhe, vendo um resumo das duas versões, qual manter (`application/sync.ts`).
+- **Sair limpa o navegador** (dispositivos podem ser compartilhados); os dados seguem na conta.
+- **LGPD:** consentimento `USO_DO_APP` com versão do termo no cadastro; exportação completa
+  (`/api/conta/exportar`); exclusão de conta com senha, em cascata; `AuditLog` com
+  `actorHash` (HMAC) em vez do id, para sobreviver à exclusão sem identificar a pessoa.
+- **Implantação:** veja [IMPLANTACAO.md](./IMPLANTACAO.md).

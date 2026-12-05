@@ -18,6 +18,18 @@ jobs:
     timeout-minutes: 15
     env:
       NEXT_TELEMETRY_DISABLED: "1"
+      TEST_DATABASE_URL: postgresql://nutrabem:nutrabem-ci@localhost:5432/nutrabem_test
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_DB: nutrabem_test
+          POSTGRES_USER: nutrabem
+          POSTGRES_PASSWORD: nutrabem-ci
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U nutrabem" --health-interval 5s --health-timeout 5s
+          --health-retries 20
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -32,7 +44,21 @@ jobs:
         run: pnpm lint
       - name: Tipagem estrita
         run: pnpm typecheck
-      - name: Testes (core com cobertura mínima de 95%)
+      - name: Migrações no PostgreSQL de teste
+        run: pnpm --filter @nutrabem/db migrate:deploy
+        env:
+          DATABASE_URL: ${{ env.TEST_DATABASE_URL }}
+      - name: Testes (core com cobertura mínima de 95%; integração com PostgreSQL)
         run: pnpm test
       - name: Build
         run: pnpm build
+
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Imagem do app e do migrador
+        run: |
+          docker build --target runner -t nutrabem-web .
+          docker build --target migrate -t nutrabem-migrate .

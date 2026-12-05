@@ -3,8 +3,8 @@
 Nova geração do NutraBem (origem: UNIFESP): diário alimentar com **Índice de Qualidade da Dieta
 Revisado (IQD-R)**, cálculo determinístico e auditável, UX sem culpa e privacidade por padrão.
 
-> ⚠️ Fase 1: a base de alimentos é **ilustrativa**. Não use para avaliação nutricional real até a
-> importação da TACO/TBCA (fase 2).
+> ⚠️ Base de alimentos: TACO 4ª ed. (NEPA/UNICAMP, 2011) com classificação de grupos do IQD-R
+> feita por regras; 151 itens aguardam revisão de nutricionista (ver `tools/importer/taco`).
 
 ## Rodando
 
@@ -15,13 +15,22 @@ pnpm dev                 # http://localhost:3000
 pnpm verify              # formatação, lint, tipos, testes e build (o mesmo que o CI)
 ```
 
-Requer Node 22+. Copie `.env.example` para `apps/web/.env.local` quando a fase 2 for ativada.
+Requer Node 22+. Sem banco configurado o app roda no modo local (dados só no navegador).
+
+### Com conta e banco (Docker)
+
+```bash
+cp .env.docker.example .env   # preencha os segredos
+docker compose up -d --build  # PostgreSQL + migrações + app em http://127.0.0.1:3000
+```
+
+Detalhes de produção (HTTPS, backup, chave de criptografia): [IMPLANTACAO.md](docs/IMPLANTACAO.md).
 
 ## Estrutura
 
 - `packages/core` — motor de cálculo puro (porções, IQD-R, IMC, energia) e testes.
-- `packages/db` — esquema Prisma/PostgreSQL.
+- `packages/db` — esquema Prisma/PostgreSQL, migrações e cliente.
 - `apps/web` — aplicação Next.js.
 
 Documentação: [arquitetura](docs/ARQUITETURA.md) · [IQD-R e fontes](docs/IQD.md) ·
-[roadmap](docs/ROADMAP.md).
+[roadmap](docs/ROADMAP.md) · [implantação](docs/IMPLANTACAO.md).
