@@ -1,0 +1,40 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+
+const LINKS = [
+  { href: "/diario", label: "Diário" },
+  { href: "/iqd", label: "Qualidade da dieta" },
+  { href: "/perfil", label: "Perfil e metas" },
+  { href: "/privacidade", label: "Meus dados" },
+] as const;
+
+export function MainNav() {
+  const pathname = usePathname();
+  return (
+    <header className="border-b border-stone-200 bg-white">
+      <nav
+        aria-label="Principal"
+        className="mx-auto flex max-w-5xl flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3 sm:px-6"
+      >
+        <Link href="/" className="mr-auto text-lg font-bold text-brand-700">
+          NutraBem
+        </Link>
+        {LINKS.map((l) => {
+          const active = pathname?.startsWith(l.href) ?? false;
+          return (
+            <Link
+              key={l.href}
+              href={l.href}
+              aria-current={active ? "page" : undefined}
+              className={`rounded px-2 py-1 text-sm ${active ? "bg-brand-50 font-semibold text-brand-700" : "text-stone-700 hover:text-brand-700"}`}
+            >
+              {l.label}
+            </Link>
+          );
+        })}
+      </nav>
+    </header>
+  );
+}

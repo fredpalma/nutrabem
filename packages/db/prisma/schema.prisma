@@ -1,0 +1,382 @@
+// Modelo de dados do NutraBem.
+// Princípios LGPD (dados pessoais sensíveis de saúde — art. 11):
+// - Identidade (User/Account) separada de dados de saúde (Profile e registros), ligados
+//   por chave opaca; estudos usam apenas `pseudonymId`.
+// - Campos marcados "/// @encrypted" são cifrados na aplicação (AES-256-GCM, FIELD_ENCRYPTION_KEY).
+// - Exclusão de conta remove em cascata todos os dados de saúde; AuditLog não guarda PII.
+// - Resultados de IQD guardam versão do motor e dos parâmetros (reprodutibilidade).
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ---------------------------------------------------------------- Identidade
+
+enum Role {
+  USUARIO
+  PROFISSIONAL
+  PESQUISADOR
+  ADMIN
+}
+
+model User {
+  id            String    @id @default(cuid())
+  email         String    @unique
+  emailVerified DateTime?
+  name          String?
+  role          Role      @default(USUARIO)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  deletedAt     DateTime? // soft delete curto antes do expurgo definitivo
+
+  accounts Account[]
+  sessions Session[]
+  profile  Profile?
+  consents Consent[]
+
+  ownedStudies Study[] @relation("StudyOwner")
+}
+
+// Tabelas compatíveis com Auth.js (fase 2).
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String?
+  access_token      String?
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String?
+  session_state     String?
+  user              User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+enum ConsentPurpose {
+  USO_DO_APP // tratamento necessário para o serviço
+  PESQUISA // participação em estudo (consentimento específico, revogável)
+  ASSISTENTE_IA // envio de texto livre ao assistente opcional
+  COMPARTILHAR_PROFISSIONAL
+}
+
+model Consent {
+  id          String         @id @default(cuid())
+  userId      String
+  purpose     ConsentPurpose
+  termVersion String // versão do termo aceito
+  grantedAt   DateTime       @default(now())
+  revokedAt   DateTime?
+  studyId     String?
+  user        User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  study       Study?         @relation(fields: [studyId], references: [id], onDelete: SetNull)
+
+  @@index([userId, purpose])
+}
+
+// ---------------------------------------------------------------- Perfil e metas
+
+enum EquationSex {
+  FEMININO
+  MASCULINO
+}
+
+enum EnergyTargetSource {
+  SUGESTAO_EQUACAO // Mifflin-St Jeor + fator de atividade
+  MANUAL
+  PRESCRICAO_PROFISSIONAL
+}
+
+model Profile {
+  id          String       @id @default(cuid())
+  userId      String       @unique
+  pseudonymId String       @unique @default(cuid()) // usado em exportações de pesquisa
+  birthYear   Int? /// @encrypted (armazenado cifrado via campo *Enc em produção)
+  equationSex EquationSex?
+  heightCm    Decimal?     @db.Decimal(5, 1)
+  timezone    String       @default("America/Sao_Paulo")
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+  user        User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  measurements      BodyMeasurement[]
+  energyTargets     EnergyTarget[]
+  hydrationLogs     HydrationLog[]
+  diaryDays         DiaryDay[]
+  combos            Combo[]
+  recipes           Recipe[]
+  customFoods       Food[]
+  iqdSnapshots      IqdSnapshot[]
+  studyParticipants StudyParticipant[]
+}
+
+model BodyMeasurement {
+  id         String   @id @default(cuid())
+  profileId  String
+  measuredOn DateTime @db.Date
+  weightKg   Decimal  @db.Decimal(5, 2)
+  heightCm   Decimal? @db.Decimal(5, 1)
+  createdAt  DateTime @default(now())
+  profile    Profile  @relation(fields: [profileId], references: [id], onDelete: Cascade)
+
+  @@index([profileId, measuredOn])
+}
+
+model EnergyTarget {
+  id             String             @id @default(cuid())
+  profileId      String
+  kcalPerDay     Int
+  source         EnergyTargetSource
+  method         String? // ex.: "MIFFLIN_ST_JEOR_1990"
+  activityFactor Decimal?           @db.Decimal(4, 3)
+  prescribedById String? // User.id do profissional
+  validFrom      DateTime           @db.Date
+  createdAt      DateTime           @default(now())
+  profile        Profile            @relation(fields: [profileId], references: [id], onDelete: Cascade)
+
+  @@index([profileId, validFrom])
+}
+
+model HydrationLog {
+  id        String   @id @default(cuid())
+  profileId String
+  loggedOn  DateTime @db.Date
+  volumeMl  Int
+  createdAt DateTime @default(now())
+  profile   Profile  @relation(fields: [profileId], references: [id], onDelete: Cascade)
+
+  @@index([profileId, loggedOn])
+}
+
+// ---------------------------------------------------------------- Composição de alimentos
+
+model FoodTable {
+  id         String   @id @default(cuid())
+  code       String // "TACO", "TBCA", "CUSTOM"
+  version    String // ex.: "4ª edição (2011)", "7.2"
+  citation   String
+  importedAt DateTime @default(now())
+  checksum   String? // hash do arquivo de origem importado
+  foods      Food[]
+
+  @@unique([code, version])
+}
+
+model Food {
+  id            String     @id @default(cuid())
+  tableId       String?
+  sourceCode    String? // código do alimento na tabela de origem
+  ownerId       String? // Profile.id para alimentos personalizados
+  name          String
+  searchName    String // normalizado (sem acento, minúsculas) para busca
+  densityGPerMl Decimal?   @db.Decimal(6, 4)
+  isActive      Boolean    @default(true)
+  createdAt     DateTime   @default(now())
+  table         FoodTable? @relation(fields: [tableId], references: [id])
+  owner         Profile?   @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+
+  nutrients    FoodNutrient[]
+  allocations  FoodGroupAllocation[]
+  measures     HouseholdMeasure[]
+  diaryItems   DiaryItem[]
+  comboItems   ComboItem[]
+  ingredientOf RecipeIngredient[]
+  recipe       Recipe?               @relation("RecipeFood")
+
+  @@unique([tableId, sourceCode])
+  @@index([searchName])
+}
+
+model FoodNutrient {
+  foodId   String
+  nutrient String // ex.: "energy_kcal", "protein_g", "sodium_mg", "sofaas_kcal", "iron_mg"
+  per100g  Decimal @db.Decimal(10, 4)
+  food     Food    @relation(fields: [foodId], references: [id], onDelete: Cascade)
+
+  @@id([foodId, nutrient])
+}
+
+/// Transparência de agrupamento: fração da energia do alimento por grupo + justificativa.
+model FoodGroupAllocation {
+  foodId      String
+  group       String // FoodGroup do @nutrabem/core
+  energyShare Decimal @db.Decimal(5, 4)
+  rationale   String
+  curatedBy   String? // responsável técnico pela classificação
+  food        Food    @relation(fields: [foodId], references: [id], onDelete: Cascade)
+
+  @@id([foodId, group])
+}
+
+model HouseholdMeasure {
+  id     String  @id @default(cuid())
+  foodId String
+  label  String
+  grams  Decimal @db.Decimal(8, 2)
+  food   Food    @relation(fields: [foodId], references: [id], onDelete: Cascade)
+}
+
+model Recipe {
+  id          String             @id @default(cuid())
+  ownerId     String
+  name        String
+  yieldGrams  Decimal            @db.Decimal(8, 2) // rendimento final (cocção)
+  foodId      String?            @unique // alimento derivado, calculado a partir dos ingredientes
+  owner       Profile            @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  food        Food?              @relation("RecipeFood", fields: [foodId], references: [id])
+  ingredients RecipeIngredient[]
+}
+
+model RecipeIngredient {
+  id       String  @id @default(cuid())
+  recipeId String
+  foodId   String
+  grams    Decimal @db.Decimal(8, 2)
+  recipe   Recipe  @relation(fields: [recipeId], references: [id], onDelete: Cascade)
+  food     Food    @relation(fields: [foodId], references: [id])
+}
+
+// ---------------------------------------------------------------- Diário e Combos
+
+enum MealType {
+  CAFE_DA_MANHA
+  LANCHE_MANHA
+  ALMOCO
+  LANCHE_TARDE
+  JANTAR
+  CEIA
+}
+
+enum QuantityUnit {
+  G
+  ML
+  MEDIDA
+}
+
+model DiaryDay {
+  id        String      @id @default(cuid())
+  profileId String
+  date      DateTime    @db.Date
+  notes     String? /// @encrypted
+  items     DiaryItem[]
+  profile   Profile     @relation(fields: [profileId], references: [id], onDelete: Cascade)
+
+  @@unique([profileId, date])
+}
+
+model DiaryItem {
+  id        String       @id @default(cuid())
+  dayId     String
+  meal      MealType
+  foodId    String
+  unit      QuantityUnit
+  amount    Decimal      @db.Decimal(10, 3)
+  measureId String?
+  grams     Decimal      @db.Decimal(10, 3) // gramas resolvidas (snapshot)
+  position  Int          @default(0)
+  fromCombo String? // Combo.id de origem, se inserido por combo
+  createdAt DateTime     @default(now())
+  updatedAt DateTime     @updatedAt
+  day       DiaryDay     @relation(fields: [dayId], references: [id], onDelete: Cascade)
+  food      Food         @relation(fields: [foodId], references: [id])
+
+  @@index([dayId, meal])
+}
+
+model Combo {
+  id             String      @id @default(cuid())
+  ownerId        String
+  name           String
+  defaultMeal    MealType?
+  prescribedById String? // quando criado por profissional
+  usageCount     Int         @default(0)
+  createdAt      DateTime    @default(now())
+  owner          Profile     @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  items          ComboItem[]
+}
+
+model ComboItem {
+  id        String       @id @default(cuid())
+  comboId   String
+  foodId    String
+  unit      QuantityUnit
+  amount    Decimal      @db.Decimal(10, 3)
+  measureId String?
+  combo     Combo        @relation(fields: [comboId], references: [id], onDelete: Cascade)
+  food      Food         @relation(fields: [foodId], references: [id])
+}
+
+/// Escore calculado e congelado (auditoria/pesquisa). Recalcular gera novo snapshot.
+model IqdSnapshot {
+  id                String   @id @default(cuid())
+  profileId         String
+  periodStart       DateTime @db.Date
+  periodEnd         DateTime @db.Date
+  totalScore        Decimal  @db.Decimal(6, 3)
+  totalKcal         Decimal  @db.Decimal(8, 2)
+  components        Json // ComponentResult[]
+  engineVersion     String
+  parametersId      String
+  parametersVersion String
+  computedAt        DateTime @default(now())
+  profile           Profile  @relation(fields: [profileId], references: [id], onDelete: Cascade)
+
+  @@index([profileId, periodStart])
+}
+
+// ---------------------------------------------------------------- NutraBem Pro (pesquisa)
+
+model Study {
+  id           String             @id @default(cuid())
+  ownerId      String
+  title        String
+  protocolCode String? // ex.: CAAE / parecer CEP
+  termVersion  String
+  createdAt    DateTime           @default(now())
+  closedAt     DateTime?
+  owner        User               @relation("StudyOwner", fields: [ownerId], references: [id])
+  participants StudyParticipant[]
+  consents     Consent[]
+}
+
+model StudyParticipant {
+  id        String    @id @default(cuid())
+  studyId   String
+  profileId String
+  code      String // código de participante exibido ao pesquisador (sem PII)
+  joinedAt  DateTime  @default(now())
+  leftAt    DateTime?
+  study     Study     @relation(fields: [studyId], references: [id], onDelete: Cascade)
+  profile   Profile   @relation(fields: [profileId], references: [id], onDelete: Cascade)
+
+  @@unique([studyId, profileId])
+  @@unique([studyId, code])
+}
+
+/// Trilha de auditoria sem PII nem dados de saúde (apenas ids opacos e ação).
+model AuditLog {
+  id         String   @id @default(cuid())
+  actorId    String?
+  action     String // ex.: "EXPORT_DATA", "DELETE_ACCOUNT", "STUDY_EXPORT"
+  targetType String?
+  targetId   String?
+  createdAt  DateTime @default(now())
+
+  @@index([action, createdAt])
+}
