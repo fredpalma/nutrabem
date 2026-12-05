@@ -22,5 +22,9 @@
 
 - ✓ Estudos/coortes com TCLE versionado, códigos de participante e exportação pseudonimizada.
 - ✓ Vínculo profissional–paciente e prescrição de combos e metas (aceita pelo paciente).
-- Assistente de IA opcional (texto livre → itens para revisão; nunca calcula).
-- Auditoria WCAG AA com axe/Playwright, PWA offline, i18n.
+- ✓ Assistente de IA opcional (texto livre → itens para revisão; nunca calcula). Veja
+  [ASSISTENTE.md](ASSISTENTE.md).
+- ✓ Auditoria WCAG 2.2 AA automática com axe/Playwright no CI (desktop e celular).
+- ✓ PWA: instalável e funciona sem internet (páginas e arquivos estáticos em cache; API nunca).
+- Pendentes: auditoria manual com leitor de tela (NVDA/TalkBack), axe nas telas Pro
+  autenticadas, i18n.

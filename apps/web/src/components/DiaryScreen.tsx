@@ -7,6 +7,7 @@ import { MEALS } from "@/application/types";
 import { useCatalog } from "@/application/useCatalog";
 import { useSelectedDate } from "@/lib/useSelectedDate";
 import { energyTargetFor } from "@/application/profile";
+import { AssistantPanel } from "./AssistantPanel";
 import { DateNav } from "./DateNav";
 import { HydrationCard } from "./HydrationCard";
 import { IqdSummary } from "./IqdSummary";
@@ -31,6 +32,7 @@ export function DiaryScreen() {
           <IqdSummary result={result} {...(target ? { energyTargetKcal: target.kcal } : {})} />
           <HydrationCard date={date} />
         </div>
+        <AssistantPanel date={date} />
         <div className="grid gap-4 md:grid-cols-2">
           {MEALS.map((m) => (
             <MealSection

@@ -13,9 +13,11 @@ corepack enable          # pnpm 10
 pnpm install
 pnpm dev                 # http://localhost:3000
 pnpm verify              # formatação, lint, tipos, testes e build (o mesmo que o CI)
+pnpm e2e                 # depois do build: acessibilidade WCAG AA (axe) e PWA offline
 ```
 
 Requer Node 22+. Sem banco configurado o app roda no modo local (dados só no navegador).
+O app é instalável (PWA) e abre sem internet depois do primeiro acesso.
 
 ### Com conta e banco (Docker)
 
@@ -33,4 +35,5 @@ Detalhes de produção (HTTPS, backup, chave de criptografia): [IMPLANTACAO.md](
 - `apps/web` — aplicação Next.js.
 
 Documentação: [arquitetura](docs/ARQUITETURA.md) · [IQD-R e fontes](docs/IQD.md) ·
-[roadmap](docs/ROADMAP.md) · [implantação](docs/IMPLANTACAO.md) · [Pro e pesquisa](docs/PRO.md).
+[roadmap](docs/ROADMAP.md) · [implantação](docs/IMPLANTACAO.md) · [Pro e pesquisa](docs/PRO.md) ·
+[assistente de IA](docs/ASSISTENTE.md).

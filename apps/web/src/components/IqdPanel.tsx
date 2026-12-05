@@ -10,6 +10,7 @@ import { fmt } from "@/lib/format";
 import { useSelectedDate } from "@/lib/useSelectedDate";
 import { DateNav } from "./DateNav";
 import { StatusGate } from "./StatusGate";
+import { ScrollRegion } from "./ScrollRegion";
 
 const UNIT_LABEL: Record<ComponentResult["unit"], string> = {
   "porções/1000kcal": "porções/1.000 kcal",
@@ -115,7 +116,7 @@ export function IqdPanel() {
               <p className="text-sm text-stone-600">
                 Em qual grupo cada alimento entrou, com quantas porções e por quê.
               </p>
-              <div className="mt-3 overflow-x-auto">
+              <ScrollRegion label="Tabela de agrupamento dos alimentos" className="mt-3">
                 <table className="w-full text-left text-sm">
                   <caption className="sr-only">Alimentos registrados e seus grupos</caption>
                   <thead className="border-b border-stone-200 text-stone-600">
@@ -177,7 +178,7 @@ export function IqdPanel() {
                     )}
                   </tbody>
                 </table>
-              </div>
+              </ScrollRegion>
               {result.legumeReallocation.excessKcal > 0 && (
                 <p className="mt-3 text-sm text-stone-700">
                   Regra das leguminosas:{" "}

@@ -12,6 +12,8 @@ import { PrismaStateStore } from "./prisma-state-store";
 import type { StateDeps } from "./state-service";
 import { TACO_FOODS } from "@/data/taco";
 import type { CareDeps } from "./care-service";
+import { createClaudeExtractor, createRateLimiter } from "./assistant-service";
+import type { Extractor } from "./assistant-service";
 import type { ResearchDeps } from "./research-service";
 
 /** Versão do termo de uso/privacidade aceito no cadastro (registrada em Consent). */
@@ -122,6 +124,11 @@ export interface Runtime {
   readonly passwordResetEnabled: boolean;
   readonly research: ResearchDeps;
   readonly care: CareDeps;
+  /** Assistente de IA opcional; `null` = desligado (padrão). */
+  readonly assistant: {
+    readonly extract: Extractor;
+    readonly allow: (userId: string) => boolean;
+  } | null;
   audit(action: string, userId: string): Promise<unknown>;
 }
 
@@ -146,9 +153,21 @@ export function getRuntime(): Runtime | null {
     timeZone: process.env.TZ_APP?.trim() || "America/Sao_Paulo",
     now: () => new Date(),
   };
+  const aiKey = process.env.ANTHROPIC_API_KEY?.trim();
+  const assistant =
+    process.env.FEATURE_AI_ASSISTANT?.trim() === "true" && aiKey
+      ? {
+          extract: createClaudeExtractor(
+            aiKey,
+            process.env.ASSISTANT_MODEL?.trim() || "claude-opus-5-5",
+          ),
+          allow: createRateLimiter(),
+        }
+      : null;
   const runtime: Runtime = {
     cfg,
     db,
+    assistant,
     research: base,
     care: { ...base, keyring: cfg.keyring },
     auth: createAuth(cfg, db, mailer),
