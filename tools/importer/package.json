@@ -9,7 +9,8 @@
     "typecheck": "tsc --noEmit",
     "lint": "eslint src --max-warnings=0",
     "test": "tsx src/cli.ts --composicao examples/composicao.exemplo.csv --mapeamento examples/mapeamento.exemplo.json --curadoria examples/curadoria.exemplo.csv --tabela EXEMPLO --versao 1 --saida /tmp/nutrabem-import-exemplo.json",
-    "build": "tsc --noEmit"
+    "build": "tsc --noEmit",
+    "test:tbca": "python3 -I tbca/tbca_paginas_para_csv.py tbca/exemplo /tmp/nutrabem-tbca.csv && python3 -I tbca/curadoria_regras_tbca.py /tmp/nutrabem-tbca.csv /tmp/nutrabem-tbca-cur.csv && tsx src/cli.ts --composicao /tmp/nutrabem-tbca.csv --mapeamento tbca/mapeamento-tbca.json --curadoria /tmp/nutrabem-tbca-cur.csv --tabela TBCA-SINTETICA --versao teste --saida /tmp/nutrabem-tbca.json"
   },
   "dependencies": {
     "@nutrabem/core": "workspace:*"

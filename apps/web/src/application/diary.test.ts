@@ -128,4 +128,32 @@ describe("base TACO e combos de exemplo", () => {
     expect(TACO_META.sourceSha256).toMatch(/^[0-9a-f]{64}$/);
     expect(TACO_FOODS.length).toBeGreaterThan(580);
   });
+
+  it("traz medidas caseiras da POF 2008-2009 com origem e ids estáveis", async () => {
+    const { TACO_FOODS, TACO_META } = await import("@/data/taco");
+    const byId = new Map(TACO_FOODS.map((f) => [f.id, f]));
+    const arroz = byId.get("TACO:3"); // Arroz, tipo 1, cozido ↔ POF 6300101 "ARROZ (POLIDO, PARBOILIZADO)"
+    expect(arroz?.measures).toContainEqual({
+      id: "pof-colher-de-arroz-servir",
+      label: "Colher de arroz/servir",
+      grams: 45,
+      source: "POF 2008-2009",
+    });
+    for (const f of TACO_FOODS) {
+      expect(new Set(f.measures.map((m) => m.id)).size).toBe(f.measures.length);
+      for (const m of f.measures) expect(m.grams).toBeGreaterThan(0);
+    }
+    expect(TACO_META.measureSources[0]?.sha256).toMatch(/^[0-9a-f]{64}$/);
+  });
+
+  it("registra referência, versão e checksum de todas as fontes de dados", async () => {
+    const { DATA_SOURCES } = await import("@/data/fontes");
+    expect(DATA_SOURCES.map((s) => s.id)).toEqual(["TACO", "POF-2008-2009-MEDIDAS"]);
+    for (const s of DATA_SOURCES) {
+      expect(s.citation.length).toBeGreaterThan(40);
+      expect(s.version).not.toBe("");
+      for (const f of s.files) expect(f.sha256).toMatch(/^[0-9a-f]{64}$/);
+    }
+    expect(DATA_SOURCES[1]?.files).toHaveLength(2);
+  });
 });

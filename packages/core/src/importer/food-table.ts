@@ -133,6 +133,76 @@ export function parseCurationRecords(records: readonly Record<string, string>[])
   return { curation, issues };
 }
 
+/** Identificador estável de medida a partir do rótulo ("Colher de sopa" → "colher-de-sopa"). */
+export function measureSlug(label: string): string {
+  return label
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+}
+
+/**
+ * Acrescenta medidas caseiras de uma fonte externa (ex.: POF 2008-2009) à curadoria.
+ * Entrada: registros `code;measures(label=g|...)`. Medidas já presentes na curadoria (mesmo
+ * rótulo) prevalecem; ids são estáveis (`<prefixo>-<rótulo>`) para não quebrar registros salvos.
+ */
+export function mergeMeasureRecords(
+  curation: ReadonlyMap<string, CurationRecord>,
+  records: readonly Record<string, string>[],
+  source: { readonly label: string; readonly idPrefix: string },
+): { curation: Map<string, CurationRecord>; issues: ImportIssue[]; merged: number } {
+  const out = new Map(curation);
+  const issues: ImportIssue[] = [];
+  let merged = 0;
+  records.forEach((r, idx) => {
+    const code = (r["code"] ?? "").trim();
+    const line = idx + 2;
+    const cur = out.get(code);
+    if (!cur) {
+      issues.push({
+        line,
+        code,
+        kind: "SEM_CURADORIA",
+        detail: "Medidas para código sem curadoria.",
+      });
+      return;
+    }
+    const existing = cur.measures ?? [];
+    const taken = new Set(existing.map((m) => measureSlug(m.label)));
+    const added: HouseholdMeasure[] = [];
+    for (const part of (r["measures"] ?? "").split("|")) {
+      if (part.trim() === "") continue;
+      const [label = "", grams = ""] = part.split("=");
+      const g = parseNumberCell(grams);
+      const slug = measureSlug(label);
+      if (typeof g !== "number" || g <= 0 || slug === "") {
+        issues.push({
+          line,
+          code,
+          kind: "CURADORIA_INVALIDA",
+          detail: `Medida inválida: "${part}".`,
+        });
+        continue;
+      }
+      if (taken.has(slug)) continue;
+      taken.add(slug);
+      added.push({
+        id: `${source.idPrefix}-${slug}`,
+        label: label.trim(),
+        grams: g,
+        source: source.label,
+      });
+    }
+    if (added.length) {
+      merged++;
+      out.set(code, { ...cur, measures: [...existing, ...added] });
+    }
+  });
+  return { curation: out, issues, merged };
+}
+
 export function importFoodTable(input: {
   readonly table: string;
   readonly version: string;

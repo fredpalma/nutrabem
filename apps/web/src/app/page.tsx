@@ -21,7 +21,8 @@ export default function Home() {
         Abrir meu diário
       </Link>
       <p className="rounded-md border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">
-        Composição dos alimentos: TACO 4ª edição (NEPA/UNICAMP, 2011). A classificação de parte dos
+        Composição dos alimentos: TACO 4ª edição (NEPA/UNICAMP, 2011). Medidas caseiras: POF
+        2008-2009 (IBGE, 2011). Referências completas em Relatórios. A classificação de parte dos
         alimentos nos grupos do IQD está em revisão técnica e o NutraBem não substitui avaliação
         profissional.
       </p>

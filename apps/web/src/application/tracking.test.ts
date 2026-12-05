@@ -204,6 +204,9 @@ describe("relatórios", () => {
     expect(json.daily).toHaveLength(2);
     expect(json.parameters).toEqual({ id: "IQD-R", version: "2011.1" });
     expect(JSON.stringify(json)).not.toMatch(/email|nome/i);
+    expect(json.dataSources).toEqual([]);
+    const withSources = reportJson(r, period, new Date(), [{ id: "TACO" }]);
+    expect(withSources.dataSources).toEqual([{ id: "TACO" }]);
   });
 
   it("IQD diário em CSV sem nenhum dia com registro", () => {

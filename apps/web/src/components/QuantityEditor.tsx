@@ -55,7 +55,7 @@ export function QuantityEditor({
         {food.densityGPerMl !== undefined && <option value="ml">ml</option>}
         {food.measures.map((m) => (
           <option key={m.id} value={`m:${m.id}`}>
-            {m.label} ({m.grams} g)
+            {m.label} ({m.grams} g){m.source ? ` · ${m.source}` : ""}
           </option>
         ))}
       </select>

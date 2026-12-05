@@ -8,10 +8,11 @@ import { useAppStore } from "@/application/store";
 import { iqdForPeriod, lastNDays } from "@/application/tracking";
 import { useCatalog } from "@/application/useCatalog";
 import { downloadText } from "@/lib/download";
-import { TACO_CITATION } from "@/data/taco";
 import { fmt } from "@/lib/format";
 import { PeriodFilter } from "./PeriodFilter";
 import type { PeriodPreset } from "./PeriodFilter";
+import { DATA_SOURCES } from "@/data/fontes";
+import { DataSources } from "./DataSources";
 import { StatusGate } from "./StatusGate";
 
 const br = (iso: string) => iso.split("-").reverse().join("/");
@@ -68,7 +69,7 @@ export function ReportsScreen() {
             onClick={() =>
               downloadText(
                 `nutrabem-relatorio-${suffix}.json`,
-                JSON.stringify(reportJson(result, period, new Date()), null, 2),
+                JSON.stringify(reportJson(result, period, new Date(), DATA_SOURCES), null, 2),
                 "application/json",
               )
             }
@@ -163,7 +164,10 @@ export function ReportsScreen() {
           <footer className="border-t border-stone-200 pt-3 text-xs text-stone-500">
             Cálculo determinístico: motor {pooled.engineVersion}, parâmetros {pooled.parametersId}{" "}
             {pooled.parametersVersion}. {IQD_R_2011.reference}. O relatório não contém nome nem
-            dados de identificação. Composição: {TACO_CITATION}
+            dados de identificação.
+            <div className="mt-3">
+              <DataSources />
+            </div>
           </footer>
         </article>
       </StatusGate>

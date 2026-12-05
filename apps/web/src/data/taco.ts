@@ -20,4 +20,11 @@ export const TACO_META = {
   version: taco.version,
   sourceSha256: taco.sourceSha256,
   stats: taco.stats,
+  /** Medidas caseiras de fontes externas (ex.: POF 2008-2009) mescladas na importação. */
+  measureSources: (taco.measureSources ?? []) as readonly {
+    label: string;
+    file: string;
+    sha256: string;
+    foods: number;
+  }[],
 } as const;
