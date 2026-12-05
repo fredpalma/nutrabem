@@ -1,0 +1,13 @@
+{
+  "code": "codigo",
+  "name": "descricao",
+  "nutrients": {
+    "energyKcal": "kcal",
+    "proteinG": "proteina_g",
+    "carbohydrateG": "carboidrato_g",
+    "totalFatG": "lipideos_g",
+    "saturatedFatG": "saturados_g",
+    "fiberG": "fibra_g",
+    "sodiumMg": "sodio_mg"
+  }
+}

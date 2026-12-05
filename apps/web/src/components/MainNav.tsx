@@ -6,6 +6,10 @@ import { usePathname } from "next/navigation";
 const LINKS = [
   { href: "/diario", label: "Diário" },
   { href: "/iqd", label: "Qualidade da dieta" },
+  { href: "/historico", label: "Histórico" },
+  { href: "/receitas", label: "Receitas" },
+  { href: "/combos", label: "Combos" },
+  { href: "/relatorios", label: "Relatórios" },
   { href: "/perfil", label: "Perfil e metas" },
   { href: "/privacidade", label: "Meus dados" },
 ] as const;
@@ -13,10 +17,10 @@ const LINKS = [
 export function MainNav() {
   const pathname = usePathname();
   return (
-    <header className="border-b border-stone-200 bg-white">
+    <header className="border-b border-stone-200 bg-white print:hidden">
       <nav
         aria-label="Principal"
-        className="mx-auto flex max-w-5xl flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3 sm:px-6"
+        className="mx-auto flex max-w-5xl items-center gap-x-3 overflow-x-auto whitespace-nowrap px-4 py-3 sm:flex-wrap sm:px-6"
       >
         <Link href="/" className="mr-auto text-lg font-bold text-brand-700">
           NutraBem

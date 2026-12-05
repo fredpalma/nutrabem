@@ -74,7 +74,7 @@ export function MealSection({
             if (!food) return null;
             return (
               <li key={e.id} className="flex flex-wrap items-center justify-between gap-2 py-2">
-                <span className="min-w-0 flex-1">
+                <span className="min-w-0 basis-full sm:basis-0 sm:flex-1">
                   {food.name}
                   <span className="ml-2 text-xs text-stone-500">
                     {fmt(entryKcal(food, e))} kcal

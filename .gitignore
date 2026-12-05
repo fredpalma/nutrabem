@@ -48,3 +48,6 @@ Thumbs.db
 
 # Prisma client gerado
 packages/db/generated/
+
+# Bases de composição importadas (verificar licença antes de versionar)
+apps/web/src/data/generated/

@@ -5,7 +5,7 @@ import { FOOD_GROUP_LABELS, IQD_R_2011, roundTo } from "@nutrabem/core";
 import type { ComponentResult } from "@nutrabem/core";
 import { iqdForDate } from "@/application/diary";
 import { useAppStore } from "@/application/store";
-import { DEMO_FOODS_BY_ID } from "@/data/demo-foods";
+import { useCatalog } from "@/application/useCatalog";
 import { fmt } from "@/lib/format";
 import { useSelectedDate } from "@/lib/useSelectedDate";
 import { DateNav } from "./DateNav";
@@ -52,7 +52,8 @@ function ComponentRow({ c }: { c: ComponentResult }) {
 export function IqdPanel() {
   const { state } = useAppStore();
   const [date, setDate] = useSelectedDate();
-  const result = useMemo(() => iqdForDate(state, date, DEMO_FOODS_BY_ID), [state, date]);
+  const catalog = useCatalog();
+  const result = useMemo(() => iqdForDate(state, date, catalog.byId), [state, date, catalog]);
 
   return (
     <div className="space-y-6">
@@ -179,10 +180,12 @@ export function IqdPanel() {
               </div>
               {result.legumeReallocation.excessKcal > 0 && (
                 <p className="mt-3 text-sm text-stone-700">
-                  Regra das leguminosas: {fmt(result.legumeReallocation.usedForMeatKcal)} kcal de
-                  leguminosas completaram o grupo de carnes; o excedente (
-                  {fmt(result.legumeReallocation.excessAsVegetablePortions, 2)} porção) contou como
-                  vegetal.
+                  Regra das leguminosas:{" "}
+                  {result.legumeReallocation.usedForMeatKcal > 0
+                    ? `${fmt(result.legumeReallocation.usedForMeatKcal)} kcal de leguminosas completaram o grupo de carnes e o excedente`
+                    : "o grupo de carnes já estava completo, então as leguminosas"}{" "}
+                  ({fmt(result.legumeReallocation.excessAsVegetablePortions, 2)} porção) contaram
+                  como vegetal.
                 </p>
               )}
             </section>

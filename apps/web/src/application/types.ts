@@ -44,7 +44,26 @@ export interface ProfileData {
   readonly activity?: ActivityLevel;
   /** Meta energética definida manualmente ou por prescrição (sobrepõe a sugestão). */
   readonly manualEnergyKcal?: number;
-  readonly hydrationMlByDate?: Readonly<Record<IsoDate, number>>;
+}
+
+export interface WeightRecord {
+  readonly date: IsoDate;
+  readonly weightKg: number;
+}
+
+export interface RecipeIngredientDraft {
+  readonly foodId: string;
+  readonly grams: number;
+}
+
+export interface RecipeDef {
+  readonly id: string;
+  readonly name: string;
+  readonly ingredients: readonly RecipeIngredientDraft[];
+  /** Peso final da preparação (g); vazio = soma dos ingredientes. */
+  readonly yieldGrams?: number;
+  /** Porção caseira sugerida (g). */
+  readonly portionGrams?: number;
 }
 
 export interface FoodUsage {
@@ -58,4 +77,7 @@ export interface AppState {
   readonly combos: readonly Combo[];
   readonly profile: ProfileData;
   readonly usage: Readonly<Record<string, FoodUsage>>;
+  readonly weights: readonly WeightRecord[];
+  readonly hydrationMlByDate: Readonly<Record<IsoDate, number>>;
+  readonly recipes: readonly RecipeDef[];
 }

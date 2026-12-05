@@ -6,7 +6,10 @@ import { useAppStore } from "@/application/store";
 export function UndoToast() {
   const { undo } = useAppStore();
   return (
-    <div aria-live="polite" className="fixed inset-x-0 bottom-4 z-40 flex justify-center px-4">
+    <div
+      aria-live="polite"
+      className="fixed inset-x-0 bottom-4 z-40 flex justify-center px-4 print:hidden"
+    >
       {undo && (
         <div
           role="status"
