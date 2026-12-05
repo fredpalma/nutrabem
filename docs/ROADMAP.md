@@ -14,6 +14,7 @@
 - Receitas por ingredientes (rendimento/cocção).
 - Fase 2b: conta opcional (Better Auth), PostgreSQL via Prisma em Docker, estado cifrado com
   AES-256-GCM, sincronização offline com revisão e escolha explícita em conflito.
+- Recuperação de senha por e-mail (SMTP opcional) e rotação da chave de criptografia.
 - IQD por período (média de dias), histórico de peso/IMC/hidratação com filtros.
 - Relatórios CSV/JSON/imprimível; exportação e exclusão de conta no servidor.
 
@@ -22,5 +23,4 @@
 - Estudos/coortes com consentimento específico, códigos de participante, exportação pseudonimizada.
 - Prescrição de combos e metas pelo profissional.
 - Assistente de IA opcional (texto livre → itens para revisão; nunca calcula).
-- Recuperação de senha por e-mail (SMTP) e rotação da chave de criptografia.
 - Auditoria WCAG AA com axe/Playwright, PWA offline, i18n.

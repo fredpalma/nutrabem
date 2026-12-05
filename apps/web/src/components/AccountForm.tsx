@@ -146,6 +146,13 @@ export function AccountForm() {
           {busy ? "Aguarde…" : mode === "entrar" ? "Entrar" : "Criar conta"}
         </button>
       </form>
+      {mode === "entrar" && account.passwordResetEnabled ? (
+        <p className="text-sm">
+          <Link href="/recuperar-senha" className="text-brand-700 underline">
+            Esqueci minha senha
+          </Link>
+        </p>
+      ) : null}
       <p className="text-sm text-stone-600">
         A conta é opcional. Sem ela, tudo continua funcionando só neste navegador.
       </p>

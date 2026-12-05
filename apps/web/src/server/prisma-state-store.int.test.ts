@@ -1,6 +1,7 @@
 import { randomBytes } from "node:crypto";
 import { createPrismaClient } from "@nutrabem/db";
 import { EMPTY_STATE } from "@/application/diary";
+import { createKeyring } from "./keyring";
 import { PrismaStateStore } from "./prisma-state-store";
 import { readState, writeState } from "./state-service";
 
@@ -12,7 +13,10 @@ const url = process.env.TEST_DATABASE_URL;
 
 describe.skipIf(!url)("PrismaStateStore (PostgreSQL)", () => {
   const db = createPrismaClient(url ?? "");
-  const deps = { store: new PrismaStateStore(db), key: randomBytes(32) };
+  const deps = {
+    store: new PrismaStateStore(db),
+    keyring: createKeyring(1, new Map([[1, randomBytes(32)]])),
+  };
   const userId = `teste-${Date.now()}`;
 
   beforeAll(async () => {

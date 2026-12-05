@@ -6,13 +6,17 @@ import type { PrismaClient } from "@nutrabem/db";
 import { actorHash } from "./crypto";
 import { readServerConfig } from "./env";
 import type { ServerConfig } from "./env";
+import { createSmtpMailer, resetPasswordEmail } from "./mailer";
+import type { Mailer } from "./mailer";
 import { PrismaStateStore } from "./prisma-state-store";
 import type { StateDeps } from "./state-service";
 
 /** Versão do termo de uso/privacidade aceito no cadastro (registrada em Consent). */
 export const TERM_VERSION = "2026-12-05";
 
-function createAuth(cfg: ServerConfig, db: PrismaClient) {
+const RESET_TOKEN_MINUTES = 60;
+
+function createAuth(cfg: ServerConfig, db: PrismaClient, mailer: Mailer | null) {
   const audit = (action: string, userId: string) =>
     db.auditLog.create({ data: { action, actorHash: actorHash(cfg.authSecret, userId) } });
 
@@ -28,6 +32,28 @@ function createAuth(cfg: ServerConfig, db: PrismaClient) {
       minPasswordLength: 10,
       maxPasswordLength: 128,
       autoSignIn: true,
+      // Recuperação de senha só existe com SMTP configurado. Os dados de saúde não dependem
+      // da senha (a chave fica no servidor), então trocar a senha não perde registros.
+      ...(mailer
+        ? {
+            resetPasswordTokenExpiresIn: RESET_TOKEN_MINUTES * 60,
+            revokeSessionsOnPasswordReset: true,
+            sendResetPassword: async ({ user, url }: { user: { email: string }; url: string }) => {
+              try {
+                await mailer.send({
+                  to: user.email,
+                  ...resetPasswordEmail(url, RESET_TOKEN_MINUTES),
+                });
+              } catch {
+                // Sem detalhes (evita PII em log); a resposta ao cliente é sempre a mesma.
+                process.stderr.write("Falha ao enviar e-mail de redefinição de senha.\n");
+              }
+            },
+            onPasswordReset: async ({ user }: { user: { id: string } }) => {
+              await audit("PASSWORD_RESET", user.id);
+            },
+          }
+        : {}),
     },
     session: { expiresIn: 60 * 60 * 24 * 30, updateAge: 60 * 60 * 24 },
     user: {
@@ -47,6 +73,8 @@ function createAuth(cfg: ServerConfig, db: PrismaClient) {
         "/sign-in/email": { window: 60, max: 5 },
         "/sign-up/email": { window: 60, max: 3 },
         "/delete-user": { window: 60, max: 3 },
+        "/request-password-reset": { window: 300, max: 3 },
+        "/reset-password": { window: 60, max: 5 },
       },
     },
     advanced: { useSecureCookies: cfg.authUrl.startsWith("https://") },
@@ -83,6 +111,7 @@ interface Runtime {
   readonly db: PrismaClient;
   readonly auth: Auth;
   readonly state: StateDeps;
+  readonly passwordResetEnabled: boolean;
   audit(action: string, userId: string): Promise<unknown>;
 }
 
@@ -97,11 +126,13 @@ export function getRuntime(): Runtime | null {
     return null;
   }
   const db = createPrismaClient(cfg.databaseUrl);
+  const mailer = cfg.mail ? createSmtpMailer(cfg.mail) : null;
   const runtime: Runtime = {
     cfg,
     db,
-    auth: createAuth(cfg, db),
-    state: { store: new PrismaStateStore(db), key: cfg.encryptionKey },
+    auth: createAuth(cfg, db, mailer),
+    passwordResetEnabled: mailer !== null,
+    state: { store: new PrismaStateStore(db), keyring: cfg.keyring },
     audit: (action, userId) =>
       db.auditLog.create({ data: { action, actorHash: actorHash(cfg.authSecret, userId) } }),
   };
