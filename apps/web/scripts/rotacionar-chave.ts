@@ -28,10 +28,15 @@ async function main(): Promise<number> {
   const onlyCheck = process.argv.includes("--verificar");
   const db = createPrismaClient(url);
   try {
-    const byVersion = await db.userStateDocument.groupBy({
-      by: ["keyVersion"],
-      _count: { _all: true },
-    });
+    const [states, prescriptions] = await Promise.all([
+      db.userStateDocument.groupBy({ by: ["keyVersion"], _count: { _all: true } }),
+      db.prescription.groupBy({ by: ["keyVersion"], _count: { _all: true } }),
+    ]);
+    const counts = new Map<number, number>();
+    for (const g of [...states, ...prescriptions]) {
+      counts.set(g.keyVersion, (counts.get(g.keyVersion) ?? 0) + g._count._all);
+    }
+    const byVersion = [...counts].map(([keyVersion, n]) => ({ keyVersion, _count: { _all: n } }));
     out(
       `Chave atual: versão ${keyring.currentVersion}. Versões no chaveiro: ${keyring.versions.join(", ")}.`,
     );
@@ -80,6 +85,29 @@ async function main(): Promise<number> {
         }
       }
       cursor = rows.at(-1)?.userId;
+    }
+    // Prescrições (cifradas com o id do paciente).
+    const presc = await db.prescription.findMany({
+      where: { keyVersion: { not: keyring.currentVersion } },
+      include: { link: { select: { patientId: true } } },
+    });
+    for (const row of presc) {
+      try {
+        const next = reseal(keyring, row.link.patientId, row, "prescricao");
+        if (!next) continue;
+        await db.prescription.update({
+          where: { id: row.id },
+          data: {
+            keyVersion: next.keyVersion,
+            iv: next.iv,
+            authTag: next.authTag,
+            ciphertext: next.ciphertext,
+          },
+        });
+        rotated += 1;
+      } catch {
+        failed += 1;
+      }
     }
     out(`Recifrados: ${rotated}. Atualizados pelo app durante a rotação: ${changedMeanwhile}.`);
     out(`Falhas: ${failed}.`);

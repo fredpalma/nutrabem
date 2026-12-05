@@ -72,6 +72,20 @@ services:
     networks: [interna]
     security_opt: ["no-new-privileges:true"]
 
+  # Administração: define o papel de uma conta (PROFISSIONAL, PESQUISADOR, ADMIN).
+  #   docker compose --profile manutencao run --rm definir-papel pessoa@exemplo.org PESQUISADOR
+  definir-papel:
+    profiles: [manutencao]
+    build: { context: ., target: migrate }
+    working_dir: /app/apps/web
+    entrypoint: ["./node_modules/.bin/tsx", "scripts/definir-papel.ts"]
+    environment:
+      DATABASE_URL: postgresql://nutrabem:${POSTGRES_PASSWORD}@db:5432/nutrabem?schema=public
+    depends_on:
+      db: { condition: service_healthy }
+    networks: [interna]
+    security_opt: ["no-new-privileges:true"]
+
   # Só para testes: caixa de e-mail falsa em http://127.0.0.1:8025.
   #   SMTP_URL=smtp://mailpit:1025 docker compose --profile email-teste up -d
   mailpit:

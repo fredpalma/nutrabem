@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useAppStore } from "@/application/store";
 import { AccountSection } from "./AccountSection";
+import { SharingSection } from "./SharingSection";
 
 export function PrivacyScreen() {
   const { exportData, eraseAll, account } = useAppStore();
@@ -42,6 +43,7 @@ export function PrivacyScreen() {
         </p>
       </section>
       <AccountSection />
+      <SharingSection />
       <section className="space-y-2 rounded-xl border border-stone-200 bg-white p-4">
         <h2 className="text-lg font-semibold">Exportar (portabilidade)</h2>
         <button

@@ -6,7 +6,11 @@ import type { AppState } from "@/application/types";
 export interface AccountStatus {
   readonly syncEnabled: boolean;
   readonly passwordResetEnabled?: boolean;
-  readonly user: { readonly id: string; readonly email: string } | null;
+  readonly user: {
+    readonly id: string;
+    readonly email: string;
+    readonly role?: "USUARIO" | "PROFISSIONAL" | "PESQUISADOR" | "ADMIN";
+  } | null;
 }
 
 export type PushResult =

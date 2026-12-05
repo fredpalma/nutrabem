@@ -10,7 +10,8 @@
     "typecheck": "tsc --noEmit",
     "lint": "eslint . --max-warnings=0",
     "test": "vitest run",
-    "rotacionar-chave": "tsx scripts/rotacionar-chave.ts"
+    "rotacionar-chave": "tsx scripts/rotacionar-chave.ts",
+    "definir-papel": "tsx scripts/definir-papel.ts"
   },
   "dependencies": {
     "@nutrabem/core": "workspace:*",

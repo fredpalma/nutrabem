@@ -1,4 +1,4 @@
-import { getRuntime } from "@/server/runtime";
+import { getRuntime, sessionUser } from "@/server/runtime";
 import { json } from "../../http";
 
 export const dynamic = "force-dynamic";
@@ -7,10 +7,10 @@ export const dynamic = "force-dynamic";
 export async function GET(request: Request): Promise<Response> {
   const rt = getRuntime();
   if (!rt) return json({ syncEnabled: false, passwordResetEnabled: false, user: null });
-  const session = await rt.auth.api.getSession({ headers: request.headers });
+  const user = await sessionUser(rt, request.headers);
   return json({
     syncEnabled: true,
     passwordResetEnabled: rt.passwordResetEnabled,
-    user: session ? { id: session.user.id, email: session.user.email } : null,
+    user: user ? { id: user.id, email: user.email, role: user.role } : null,
   });
 }

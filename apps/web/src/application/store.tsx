@@ -40,6 +40,7 @@ export interface AccountState {
   readonly syncEnabled: boolean;
   readonly passwordResetEnabled: boolean;
   readonly email: string | null;
+  readonly role: "USUARIO" | "PROFISSIONAL" | "PESQUISADOR" | "ADMIN";
   readonly sync: SyncStatus;
   /** Em conflito: versão do servidor, para a pessoa decidir. */
   readonly conflict: { readonly server: AppState; readonly revision: number } | null;
@@ -80,6 +81,7 @@ const LOCAL_ONLY: AccountState = {
   syncEnabled: false,
   passwordResetEnabled: false,
   email: null,
+  role: "USUARIO",
   sync: "local",
   conflict: null,
 };
@@ -161,7 +163,7 @@ export function AppStoreProvider({
           await connectRef.current();
         } else {
           userRef.current = null;
-          setAccount((a) => ({ ...a, email: null, sync: "local" }));
+          setAccount((a) => ({ ...a, email: null, role: "USUARIO", sync: "local" }));
         }
       } catch (e) {
         setSync(e instanceof OfflineError ? "offline" : "erro");
@@ -230,6 +232,7 @@ export function AppStoreProvider({
       syncEnabled: s.syncEnabled,
       passwordResetEnabled: s.passwordResetEnabled ?? false,
       email: s.user?.email ?? null,
+      role: s.user?.role ?? "USUARIO",
       sync: s.user ? "sincronizando" : "local",
       conflict: null,
     });
@@ -312,7 +315,7 @@ export function AppStoreProvider({
     conflictRef.current = false;
     // Os dados continuam na conta; o navegador é limpo (dispositivo pode ser compartilhado).
     resetLocal();
-    setAccount((a) => ({ ...a, email: null, sync: "local", conflict: null }));
+    setAccount((a) => ({ ...a, email: null, role: "USUARIO", sync: "local", conflict: null }));
   }, [transport, resetLocal]);
 
   const deleteAccount = useCallback<StoreValue["deleteAccount"]>(
@@ -329,7 +332,7 @@ export function AppStoreProvider({
       userRef.current = null;
       conflictRef.current = false;
       resetLocal();
-      setAccount((a) => ({ ...a, email: null, sync: "local", conflict: null }));
+      setAccount((a) => ({ ...a, email: null, role: "USUARIO", sync: "local", conflict: null }));
       return null;
     },
     [transport, resetLocal],

@@ -33,4 +33,4 @@ Detalhes de produção (HTTPS, backup, chave de criptografia): [IMPLANTACAO.md](
 - `apps/web` — aplicação Next.js.
 
 Documentação: [arquitetura](docs/ARQUITETURA.md) · [IQD-R e fontes](docs/IQD.md) ·
-[roadmap](docs/ROADMAP.md) · [implantação](docs/IMPLANTACAO.md).
+[roadmap](docs/ROADMAP.md) · [implantação](docs/IMPLANTACAO.md) · [Pro e pesquisa](docs/PRO.md).

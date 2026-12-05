@@ -20,7 +20,7 @@
 
 ## Fase 3 — NutraBem Pro, pesquisa e refinamentos
 
-- Estudos/coortes com consentimento específico, códigos de participante, exportação pseudonimizada.
-- Prescrição de combos e metas pelo profissional.
+- ✓ Estudos/coortes com TCLE versionado, códigos de participante e exportação pseudonimizada.
+- ✓ Vínculo profissional–paciente e prescrição de combos e metas (aceita pelo paciente).
 - Assistente de IA opcional (texto livre → itens para revisão; nunca calcula).
 - Auditoria WCAG AA com axe/Playwright, PWA offline, i18n.
