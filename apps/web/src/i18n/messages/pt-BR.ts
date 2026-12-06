@@ -138,6 +138,7 @@ export const ptBR = {
     placeholder: "Ex.: arroz, feijão, banana…",
     recent: "Recentes e frequentes",
     results: "Resultados da busca",
+    found: (n: number) => (n === 1 ? "1 alimento encontrado." : `${n} alimentos encontrados.`),
     none: (q: string) => `Nenhum alimento encontrado para “${q}”. Tente outro termo.`,
   },
   comboPicker: {
@@ -357,6 +358,7 @@ export const ptBR = {
   },
   reports: {
     title: "Relatórios",
+    tableRegion: "Tabela de componentes do IQD-R",
     diaryCsv: "Diário (CSV)",
     iqdCsv: "IQD por dia (CSV)",
     json: "Relatório (JSON)",
@@ -443,7 +445,7 @@ export const ptBR = {
   chart: {
     empty: "Sem registros no período.",
     noRecord: "sem registro",
-    arrows: "Use as setas para navegar pelos dias.",
+    arrows: "Use as setas para navegar pelos dias; Home e End vão ao primeiro e ao último.",
     asTable: "Ver como tabela",
     date: "Data",
   },

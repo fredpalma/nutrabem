@@ -32,7 +32,10 @@ describe("DiaryScreen", () => {
 
     expect(within(almoco).getByText("Feijão, carioca, cozido")).toBeInTheDocument();
     expect(screen.getByRole("meter", { name: "Pontuação do IQD-R" })).toBeInTheDocument();
-    expect(screen.getByRole("status")).toHaveTextContent("Feijão, carioca, cozido adicionado.");
+    const announced = screen
+      .getAllByRole("status")
+      .find((el) => el.textContent?.includes("Feijão, carioca, cozido adicionado."));
+    expect(announced).toBeDefined();
   });
 
   it("remove item e permite desfazer", async () => {

@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import { useAppStore } from "@/application/store";
 import type { AppState } from "@/application/types";
 import type { Messages } from "@/i18n";
@@ -15,15 +16,31 @@ function summary(s: AppState, m: Messages["conflict"]): string {
 
 /**
  * Conflito de sincronização: nunca mesclamos em silêncio. A pessoa vê um resumo das
- * duas versões e escolhe qual manter.
+ * duas versões e escolhe qual manter. Como todo alertdialog, recebe o foco ao aparecer
+ * (senão o leitor de tela fica em silêncio) e o devolve a quem o tinha depois da escolha.
  */
 export function ConflictBanner() {
   const { account, state, resolveConflict } = useAppStore();
   const { t } = useI18n();
   const m = t.conflict;
+  const open = account.conflict !== null;
+  const ref = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const previous = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    ref.current?.focus();
+    return () => {
+      if (previous?.isConnected) previous.focus();
+      else document.getElementById("conteudo")?.focus();
+    };
+  }, [open]);
+
   if (!account.conflict) return null;
   return (
     <section
+      ref={ref}
+      tabIndex={-1}
       role="alertdialog"
       aria-labelledby="conflito-titulo"
       aria-describedby="conflito-desc"
@@ -37,12 +54,24 @@ export function ConflictBanner() {
       </p>
       <dl className="mt-3 grid gap-2 text-sm sm:grid-cols-2">
         <div className="rounded-md bg-white p-2">
-          <dt className="font-semibold">{m.here}</dt>
-          <dd>{summary(state, m)}</dd>
+          <dt className="font-semibold">
+            {m.here}
+            <span className="sr-only">: </span>
+          </dt>
+          <dd>
+            {summary(state, m)}
+            <span className="sr-only">. </span>
+          </dd>
         </div>
         <div className="rounded-md bg-white p-2">
-          <dt className="font-semibold">{m.account}</dt>
-          <dd>{summary(account.conflict.server, m)}</dd>
+          <dt className="font-semibold">
+            {m.account}
+            <span className="sr-only">: </span>
+          </dt>
+          <dd>
+            {summary(account.conflict.server, m)}
+            <span className="sr-only">. </span>
+          </dd>
         </div>
       </dl>
       <div className="mt-3 flex flex-wrap gap-2">

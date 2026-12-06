@@ -57,7 +57,11 @@ export default async function RootLayout({
             <MainNav />
             <ConflictBanner />
             <PrescriptionInbox />
-            <main id="conteudo" className="mx-auto w-full max-w-5xl px-4 pb-24 pt-4 sm:px-6">
+            <main
+              id="conteudo"
+              tabIndex={-1}
+              className="mx-auto w-full max-w-5xl px-4 pb-24 pt-4 focus:outline-none sm:px-6"
+            >
               {children}
             </main>
             <footer className="mx-auto w-full max-w-5xl px-4 pb-24 sm:px-6 print:hidden">

@@ -17,6 +17,10 @@ const SERIES = "#1f7a4d"; // validado: contraste ≥ 3:1 sobre branco
 /**
  * Linha temporal de série única (sem legenda: o título nomeia a série).
  * Crosshair que encaixa no dia mais próximo, navegação por setas e tabela alternativa.
+ * Para o leitor de tela o gráfico é um controle deslizante (role="slider") que percorre os
+ * dias: é um papel interativo, então NVDA, JAWS, Orca, TalkBack e VoiceOver entregam as
+ * setas, Home e End ao gráfico (com role="img" elas ficavam presas na leitura da página),
+ * e cada dia é falado pelo aria-valuetext, sem depender de região viva.
  */
 export function TrendChart({
   title,
@@ -82,12 +86,17 @@ export function TrendChart({
   };
   const onKey = (e: KeyboardEvent<SVGSVGElement>) => {
     if (e.key === "ArrowRight") setActive((a) => Math.min(points.length - 1, (a ?? -1) + 1));
+    else if (e.key === "Home") setActive(0);
+    else if (e.key === "End") setActive(points.length - 1);
     else if (e.key === "ArrowLeft") setActive((a) => Math.max(0, (a ?? points.length) - 1));
     else if (e.key === "Escape") setActive(null);
     else return;
     e.preventDefault();
   };
   const ap = active !== null ? points[active] : undefined;
+  const focusIndex = active ?? points.length - 1;
+  const dayText = (p: TrendPoint) =>
+    `${shortDate(p.date)}: ${p.value === null ? m.noRecord : `${fmt(p.value, decimals)} ${unit}`}`;
 
   return (
     <figure className="rounded-xl border border-stone-200 bg-white p-4">
@@ -98,11 +107,17 @@ export function TrendChart({
         <svg
           viewBox={`0 0 ${W} ${H}`}
           className="mt-2 h-auto w-full"
-          role="img"
+          role="slider"
+          aria-orientation="horizontal"
           aria-labelledby={`${id}-t`}
-          aria-describedby={`${id}-live`}
+          aria-describedby={`${id}-help`}
+          aria-valuemin={0}
+          aria-valuemax={points.length - 1}
+          aria-valuenow={focusIndex}
+          aria-valuetext={points[focusIndex] ? dayText(points[focusIndex]) : undefined}
           tabIndex={0}
           onKeyDown={onKey}
+          onFocus={() => setActive((a) => a ?? points.length - 1)}
           onBlur={() => setActive(null)}
         >
           {ticks.map((tick) => (
@@ -189,10 +204,8 @@ export function TrendChart({
           </div>
         )}
       </div>
-      <p id={`${id}-live`} className="sr-only" aria-live="polite">
-        {ap
-          ? `${shortDate(ap.date)}: ${ap.value === null ? m.noRecord : `${fmt(ap.value, decimals)} ${unit}`}`
-          : m.arrows}
+      <p id={`${id}-help`} className="sr-only">
+        {m.arrows}
       </p>
       <details className="mt-2 text-sm">
         <summary className="cursor-pointer text-brand-700">{m.asTable}</summary>

@@ -13,6 +13,7 @@ import type { PeriodPreset } from "./PeriodFilter";
 import { DATA_SOURCES } from "@/data/fontes";
 import { DataSources } from "./DataSources";
 import { StatusGate } from "./StatusGate";
+import { ScrollRegion } from "./ScrollRegion";
 import { useI18n } from "@/i18n/I18nProvider";
 
 export function ReportsScreen() {
@@ -119,44 +120,46 @@ export function ReportsScreen() {
                   </dd>
                 </div>
               </dl>
-              <table className="w-full text-left text-sm">
-                <caption className="mb-2 text-left font-semibold">{m.componentsCaption}</caption>
-                <thead className="border-b border-stone-300">
-                  <tr>
-                    <th scope="col" className="py-1">
-                      {m.component}
-                    </th>
-                    <th scope="col" className="py-1 text-right">
-                      {m.intake}
-                    </th>
-                    <th scope="col" className="py-1 text-right">
-                      {m.reference}
-                    </th>
-                    <th scope="col" className="py-1 text-right">
-                      {m.points}
-                    </th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-stone-100">
-                  {pooled.components.map((c) => (
-                    <tr key={c.id}>
-                      <th scope="row" className="py-1 font-normal">
-                        {t.iqdComponents[c.id]}
+              <ScrollRegion label={m.tableRegion}>
+                <table className="w-full text-left text-sm">
+                  <caption className="mb-2 text-left font-semibold">{m.componentsCaption}</caption>
+                  <thead className="border-b border-stone-300">
+                    <tr>
+                      <th scope="col" className="py-1">
+                        {m.component}
                       </th>
-                      <td className="py-1 text-right tabular-nums">
-                        {fmt(c.observed, 2)} {t.units[c.unit]}
-                      </td>
-                      <td className="py-1 text-right tabular-nums">
-                        {c.kind === "adequacao" ? "≥ " : "≤ "}
-                        {fmt(c.reference, 2)}
-                      </td>
-                      <td className="py-1 text-right tabular-nums">
-                        {fmt(roundTo(c.score, 1), 1)} / {c.maxScore}
-                      </td>
+                      <th scope="col" className="py-1 text-right">
+                        {m.intake}
+                      </th>
+                      <th scope="col" className="py-1 text-right">
+                        {m.reference}
+                      </th>
+                      <th scope="col" className="py-1 text-right">
+                        {m.points}
+                      </th>
                     </tr>
-                  ))}
-                </tbody>
-              </table>
+                  </thead>
+                  <tbody className="divide-y divide-stone-100">
+                    {pooled.components.map((c) => (
+                      <tr key={c.id}>
+                        <th scope="row" className="py-1 font-normal">
+                          {t.iqdComponents[c.id]}
+                        </th>
+                        <td className="py-1 text-right tabular-nums">
+                          {fmt(c.observed, 2)} {t.units[c.unit]}
+                        </td>
+                        <td className="py-1 text-right tabular-nums">
+                          {c.kind === "adequacao" ? "≥ " : "≤ "}
+                          {fmt(c.reference, 2)}
+                        </td>
+                        <td className="py-1 text-right tabular-nums">
+                          {fmt(roundTo(c.score, 1), 1)} / {c.maxScore}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </ScrollRegion>
             </>
           )}
           <footer className="border-t border-stone-200 pt-3 text-xs text-stone-500">
