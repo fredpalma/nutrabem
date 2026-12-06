@@ -43,6 +43,8 @@ function fakeServer(initial: { revision: number; state: AppState | null }) {
     signOut: vi.fn(async () => {}),
     deleteAccount: async () => null,
     exportAccount: async () => "{}",
+    requestPasswordReset: async () => null,
+    resetPassword: async () => null,
   };
   return { server, transport };
 }

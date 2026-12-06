@@ -1,10 +1,12 @@
 import { createCipheriv, createDecipheriv, createHmac, randomBytes } from "node:crypto";
 
+import type { Keyring } from "./keyring";
+
 /**
  * Criptografia de dados de saúde na aplicação (AES-256-GCM). O AAD amarra o texto cifrado
- * ao usuário: um registro copiado para outra conta não decifra.
+ * ao usuário: um registro copiado para outra conta não decifra. Cada registro guarda a
+ * versão da chave usada, o que permite rotação sem indisponibilidade.
  */
-export const CURRENT_KEY_VERSION = 1;
 
 export interface Sealed {
   readonly keyVersion: number;
@@ -23,23 +25,22 @@ function bytes(b: Buffer): Uint8Array<ArrayBuffer> {
   return out;
 }
 
-export function seal(key: Buffer, userId: string, plaintext: string): Sealed {
+export function seal(keyring: Keyring, userId: string, plaintext: string): Sealed {
   const iv = randomBytes(12);
-  const cipher = createCipheriv("aes-256-gcm", key, iv);
+  const cipher = createCipheriv("aes-256-gcm", keyring.current, iv);
   cipher.setAAD(aad(userId));
   const ciphertext = Buffer.concat([cipher.update(plaintext, "utf8"), cipher.final()]);
   return {
-    keyVersion: CURRENT_KEY_VERSION,
+    keyVersion: keyring.currentVersion,
     iv: bytes(iv),
     authTag: bytes(cipher.getAuthTag()),
     ciphertext: bytes(ciphertext),
   };
 }
 
-export function open(key: Buffer, userId: string, sealed: Sealed): string {
-  if (sealed.keyVersion !== CURRENT_KEY_VERSION) {
-    throw new Error("Versão de chave desconhecida.");
-  }
+export function open(keyring: Keyring, userId: string, sealed: Sealed): string {
+  const key = keyring.get(sealed.keyVersion);
+  if (!key) throw new Error(`Versão de chave desconhecida: ${sealed.keyVersion}.`);
   const decipher = createDecipheriv("aes-256-gcm", key, sealed.iv);
   decipher.setAAD(aad(userId));
   decipher.setAuthTag(sealed.authTag);
@@ -49,4 +50,10 @@ export function open(key: Buffer, userId: string, sealed: Sealed): string {
 /** Pseudônimo estável e não reversível para trilhas de auditoria. */
 export function actorHash(secret: string, userId: string): string {
   return createHmac("sha256", secret).update(`audit:${userId}`).digest("hex");
+}
+
+/** Recifra com a chave atual (rotação). Retorna `null` se já estiver na chave atual. */
+export function reseal(keyring: Keyring, userId: string, sealed: Sealed): Sealed | null {
+  if (sealed.keyVersion === keyring.currentVersion) return null;
+  return seal(keyring, userId, open(keyring, userId, sealed));
 }

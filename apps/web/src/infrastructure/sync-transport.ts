@@ -5,6 +5,7 @@ import type { AppState } from "@/application/types";
 
 export interface AccountStatus {
   readonly syncEnabled: boolean;
+  readonly passwordResetEnabled?: boolean;
   readonly user: { readonly id: string; readonly email: string } | null;
 }
 
@@ -25,6 +26,8 @@ export interface SyncTransport {
   signOut(): Promise<void>;
   deleteAccount(password: string): Promise<string | null>;
   exportAccount(): Promise<string>;
+  requestPasswordReset(email: string): Promise<string | null>;
+  resetPassword(token: string, newPassword: string): Promise<string | null>;
 }
 
 async function call(input: string, init?: RequestInit): Promise<Response> {
@@ -43,6 +46,8 @@ const MESSAGES: Record<string, string> = {
   PASSWORD_TOO_LONG: "A senha é longa demais.",
   INVALID_EMAIL: "Informe um e-mail válido.",
   INVALID_PASSWORD: "Senha incorreta.",
+  INVALID_TOKEN: "O link de redefinição expirou ou já foi usado. Peça um novo.",
+  RESET_PASSWORD_DISABLED: "A recuperação de senha não está ativa neste servidor.",
 };
 
 function message(error: { code?: string | undefined; status: number } | null): string | null {
@@ -92,6 +97,14 @@ export function createHttpTransport(): SyncTransport {
     },
     async deleteAccount(password) {
       const { error } = await auth.deleteUser({ password });
+      return message(error);
+    },
+    async requestPasswordReset(email) {
+      const { error } = await auth.requestPasswordReset({ email, redirectTo: "/redefinir-senha" });
+      return message(error);
+    },
+    async resetPassword(token, newPassword) {
+      const { error } = await auth.resetPassword({ token, newPassword });
       return message(error);
     },
     async exportAccount() {

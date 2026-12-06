@@ -41,6 +41,10 @@ services:
       AUTH_SECRET: ${AUTH_SECRET:?defina AUTH_SECRET no .env}
       AUTH_URL: ${AUTH_URL:-http://localhost:3000}
       FIELD_ENCRYPTION_KEY: ${FIELD_ENCRYPTION_KEY:?defina FIELD_ENCRYPTION_KEY no .env}
+      FIELD_ENCRYPTION_KEY_VERSION: ${FIELD_ENCRYPTION_KEY_VERSION:-1}
+      FIELD_ENCRYPTION_KEYS_PREVIOUS: ${FIELD_ENCRYPTION_KEYS_PREVIOUS:-}
+      SMTP_URL: ${SMTP_URL:-}
+      MAIL_FROM: ${MAIL_FROM:-}
     ports:
       - "127.0.0.1:${WEB_PORT:-3000}:3000"
     depends_on:
@@ -50,6 +54,32 @@ services:
     tmpfs: [/tmp, /app/apps/web/.next/cache]
     cap_drop: [ALL]
     security_opt: ["no-new-privileges:true"]
+
+  # Manutenção: recifra dados após trocar a chave (veja docs/IMPLANTACAO.md).
+  #   docker compose --profile manutencao run --rm rotacionar-chave
+  rotacionar-chave:
+    profiles: [manutencao]
+    build: { context: ., target: migrate }
+    working_dir: /app/apps/web
+    entrypoint: ["./node_modules/.bin/tsx", "scripts/rotacionar-chave.ts"]
+    environment:
+      DATABASE_URL: postgresql://nutrabem:${POSTGRES_PASSWORD}@db:5432/nutrabem?schema=public
+      FIELD_ENCRYPTION_KEY: ${FIELD_ENCRYPTION_KEY:?defina FIELD_ENCRYPTION_KEY no .env}
+      FIELD_ENCRYPTION_KEY_VERSION: ${FIELD_ENCRYPTION_KEY_VERSION:-1}
+      FIELD_ENCRYPTION_KEYS_PREVIOUS: ${FIELD_ENCRYPTION_KEYS_PREVIOUS:-}
+    depends_on:
+      db: { condition: service_healthy }
+    networks: [interna]
+    security_opt: ["no-new-privileges:true"]
+
+  # Só para testes: caixa de e-mail falsa em http://127.0.0.1:8025.
+  #   SMTP_URL=smtp://mailpit:1025 docker compose --profile email-teste up -d
+  mailpit:
+    profiles: [email-teste]
+    image: axllent/mailpit:v1.29
+    ports:
+      - "127.0.0.1:8025:8025"
+    networks: [interna, externa]
 
 networks:
   interna:

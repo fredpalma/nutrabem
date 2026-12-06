@@ -38,6 +38,7 @@ export type SyncStatus =
 
 export interface AccountState {
   readonly syncEnabled: boolean;
+  readonly passwordResetEnabled: boolean;
   readonly email: string | null;
   readonly sync: SyncStatus;
   /** Em conflito: versão do servidor, para a pessoa decidir. */
@@ -75,7 +76,13 @@ function withDemoCombos(s: AppState): AppState {
   return missing.length ? { ...s, combos: [...missing, ...s.combos] } : s;
 }
 
-const LOCAL_ONLY: AccountState = { syncEnabled: false, email: null, sync: "local", conflict: null };
+const LOCAL_ONLY: AccountState = {
+  syncEnabled: false,
+  passwordResetEnabled: false,
+  email: null,
+  sync: "local",
+  conflict: null,
+};
 
 export function AppStoreProvider({
   children,
@@ -221,6 +228,7 @@ export function AppStoreProvider({
     userRef.current = s.user?.id ?? null;
     setAccount({
       syncEnabled: s.syncEnabled,
+      passwordResetEnabled: s.passwordResetEnabled ?? false,
       email: s.user?.email ?? null,
       sync: s.user ? "sincronizando" : "local",
       conflict: null,

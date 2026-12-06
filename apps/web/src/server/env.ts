@@ -1,4 +1,7 @@
 import "server-only";
+import { parseKeyring } from "./keyring";
+import type { Keyring } from "./keyring";
+import type { MailConfig } from "./mailer";
 
 /**
  * Configuração do servidor. A sincronização com conta só liga quando banco, segredo de
@@ -9,12 +12,9 @@ export interface ServerConfig {
   readonly databaseUrl: string;
   readonly authSecret: string;
   readonly authUrl: string;
-  readonly encryptionKey: Buffer;
-}
-
-export function decodeKey(b64: string): Buffer | null {
-  const key = Buffer.from(b64, "base64");
-  return key.length === 32 ? key : null;
+  readonly keyring: Keyring;
+  /** SMTP para recuperação de senha; ausente = recuperação desativada. */
+  readonly mail: MailConfig | null;
 }
 
 export function readServerConfig(env: NodeJS.ProcessEnv = process.env): ServerConfig | null {
@@ -23,13 +23,15 @@ export function readServerConfig(env: NodeJS.ProcessEnv = process.env): ServerCo
   const keyB64 = env.FIELD_ENCRYPTION_KEY?.trim();
   if (!databaseUrl || !authSecret || !keyB64) return null;
   if (authSecret.length < 32) throw new Error("AUTH_SECRET deve ter ao menos 32 caracteres.");
-  const encryptionKey = decodeKey(keyB64);
-  if (!encryptionKey) throw new Error("FIELD_ENCRYPTION_KEY deve ser 32 bytes em base64.");
+  const smtpUrl = env.SMTP_URL?.trim();
   return {
     databaseUrl,
     authSecret,
     authUrl: env.AUTH_URL?.trim() || "http://localhost:3000",
-    encryptionKey,
+    keyring: parseKeyring(env),
+    mail: smtpUrl
+      ? { smtpUrl, from: env.MAIL_FROM?.trim() || "NutraBem <nao-responda@localhost>" }
+      : null,
   };
 }
 

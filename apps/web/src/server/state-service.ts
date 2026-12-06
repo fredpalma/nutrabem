@@ -1,11 +1,12 @@
 import { MAX_STATE_BYTES, parseAppState } from "@/application/state-schema";
 import type { AppState } from "@/application/types";
 import { open, seal } from "./crypto";
+import type { Keyring } from "./keyring";
 import type { StateStore } from "./state-store";
 
 export interface StateDeps {
   readonly store: StateStore;
-  readonly key: Buffer;
+  readonly keyring: Keyring;
 }
 
 export interface StateSnapshot {
@@ -16,7 +17,7 @@ export interface StateSnapshot {
 export async function readState(deps: StateDeps, userId: string): Promise<StateSnapshot> {
   const doc = await deps.store.get(userId);
   if (!doc) return { revision: 0, state: null };
-  const state = parseAppState(JSON.parse(open(deps.key, userId, doc.sealed)));
+  const state = parseAppState(JSON.parse(open(deps.keyring, userId, doc.sealed)));
   if (!state) throw new Error("Estado armazenado inválido.");
   return { revision: doc.revision, state };
 }
@@ -51,7 +52,7 @@ export async function writeState(
   const revision = await deps.store.put(
     userId,
     baseRevision,
-    seal(deps.key, userId, JSON.stringify(parsed)),
+    seal(deps.keyring, userId, JSON.stringify(parsed)),
   );
   if (revision === null) {
     const current = await deps.store.get(userId);
