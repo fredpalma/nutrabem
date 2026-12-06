@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useAppStore } from "@/application/store";
 import { SyncIndicator } from "./SyncIndicator";
 
 const LINKS = [
@@ -17,6 +18,11 @@ const LINKS = [
 
 export function MainNav() {
   const pathname = usePathname();
+  const { account } = useAppStore();
+  const links =
+    account.email && account.role !== "USUARIO"
+      ? [...LINKS, { href: "/pro", label: "Pro" } as const]
+      : LINKS;
   return (
     <header className="border-b border-stone-200 bg-white print:hidden">
       <nav
@@ -26,7 +32,7 @@ export function MainNav() {
         <Link href="/" className="mr-auto text-lg font-bold text-brand-700">
           NutraBem
         </Link>
-        {LINKS.map((l) => {
+        {links.map((l) => {
           const active = pathname?.startsWith(l.href) ?? false;
           return (
             <Link

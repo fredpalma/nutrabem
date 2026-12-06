@@ -10,6 +10,9 @@ import { createSmtpMailer, resetPasswordEmail } from "./mailer";
 import type { Mailer } from "./mailer";
 import { PrismaStateStore } from "./prisma-state-store";
 import type { StateDeps } from "./state-service";
+import { TACO_FOODS } from "@/data/taco";
+import type { CareDeps } from "./care-service";
+import type { ResearchDeps } from "./research-service";
 
 /** Versão do termo de uso/privacidade aceito no cadastro (registrada em Consent). */
 export const TERM_VERSION = "2026-12-05";
@@ -57,6 +60,11 @@ function createAuth(cfg: ServerConfig, db: PrismaClient, mailer: Mailer | null) 
     },
     session: { expiresIn: 60 * 60 * 24 * 30, updateAge: 60 * 60 * 24 },
     user: {
+      // Papel (USUARIO, PROFISSIONAL, PESQUISADOR, ADMIN): só o administrador altera,
+      // pelo script definir-papel; nunca vem do cliente.
+      additionalFields: {
+        role: { type: "string", required: false, input: false, defaultValue: "USUARIO" },
+      },
       deleteUser: {
         enabled: true,
         // A exclusão remove em cascata sessões, consentimentos e o estado cifrado.
@@ -106,12 +114,14 @@ function createAuth(cfg: ServerConfig, db: PrismaClient, mailer: Mailer | null) 
 
 export type Auth = ReturnType<typeof createAuth>;
 
-interface Runtime {
+export interface Runtime {
   readonly cfg: ServerConfig;
   readonly db: PrismaClient;
   readonly auth: Auth;
   readonly state: StateDeps;
   readonly passwordResetEnabled: boolean;
+  readonly research: ResearchDeps;
+  readonly care: CareDeps;
   audit(action: string, userId: string): Promise<unknown>;
 }
 
@@ -127,12 +137,23 @@ export function getRuntime(): Runtime | null {
   }
   const db = createPrismaClient(cfg.databaseUrl);
   const mailer = cfg.mail ? createSmtpMailer(cfg.mail) : null;
+  const state: StateDeps = { store: new PrismaStateStore(db), keyring: cfg.keyring };
+  const base = {
+    db,
+    state,
+    baseFoods: TACO_FOODS,
+    baseById: new Map(TACO_FOODS.map((f) => [f.id, f])),
+    timeZone: process.env.TZ_APP?.trim() || "America/Sao_Paulo",
+    now: () => new Date(),
+  };
   const runtime: Runtime = {
     cfg,
     db,
+    research: base,
+    care: { ...base, keyring: cfg.keyring },
     auth: createAuth(cfg, db, mailer),
     passwordResetEnabled: mailer !== null,
-    state: { store: new PrismaStateStore(db), keyring: cfg.keyring },
+    state,
     audit: (action, userId) =>
       db.auditLog.create({ data: { action, actorHash: actorHash(cfg.authSecret, userId) } }),
   };
@@ -144,4 +165,27 @@ export function getRuntime(): Runtime | null {
 export async function sessionUserId(rt: Runtime, headers: Headers): Promise<string | null> {
   const session = await rt.auth.api.getSession({ headers });
   return session?.user.id ?? null;
+}
+
+export type Role = "USUARIO" | "PROFISSIONAL" | "PESQUISADOR" | "ADMIN";
+
+export interface SessionUser {
+  readonly id: string;
+  readonly email: string;
+  readonly role: Role;
+}
+
+export async function sessionUser(rt: Runtime, headers: Headers): Promise<SessionUser | null> {
+  const session = await rt.auth.api.getSession({ headers });
+  if (!session) return null;
+  const role = (session.user as { role?: string }).role;
+  return {
+    id: session.user.id,
+    email: session.user.email,
+    role: role === "PROFISSIONAL" || role === "PESQUISADOR" || role === "ADMIN" ? role : "USUARIO",
+  };
+}
+
+export function hasRole(user: SessionUser, ...roles: Role[]): boolean {
+  return user.role === "ADMIN" || roles.includes(user.role);
 }

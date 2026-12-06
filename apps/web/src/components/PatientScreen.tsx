@@ -1,0 +1,374 @@
+"use client";
+
+import { useCallback, useEffect, useMemo, useState } from "react";
+import type { FormEvent } from "react";
+import Link from "next/link";
+import { useSearchParams } from "next/navigation";
+import type { Food } from "@nutrabem/core";
+import { normalize } from "@/application/diary";
+import type { DayRow } from "@/application/research";
+import { MEALS } from "@/application/types";
+import type { MealType } from "@/application/types";
+import { TACO_FOODS } from "@/data/taco";
+import { api } from "@/infrastructure/api";
+import { fmt as formatNumber } from "@/lib/format";
+import { card, input, primary } from "./ui";
+
+interface Summary {
+  readonly patient: string;
+  readonly profile: Record<string, string | number | null>;
+  readonly days: readonly DayRow[];
+  readonly pendingPrescriptions: number;
+}
+
+interface DraftItem {
+  readonly food: Food;
+  readonly grams: number;
+}
+
+function FoodPicker({ onPick }: { onPick: (f: Food) => void }) {
+  const [q, setQ] = useState("");
+  const results = useMemo(() => {
+    const n = normalize(q);
+    if (n.length < 2) return [];
+    return TACO_FOODS.filter((f) => normalize(f.name).includes(n)).slice(0, 8);
+  }, [q]);
+  return (
+    <div>
+      <label className="block text-sm font-medium">
+        Buscar alimento (TACO)
+        <input
+          type="search"
+          value={q}
+          onChange={(e) => setQ(e.target.value)}
+          autoComplete="off"
+          className={input}
+        />
+      </label>
+      {results.length > 0 ? (
+        <ul className="mt-1 flex flex-wrap gap-1">
+          {results.map((f) => (
+            <li key={f.id}>
+              <button
+                type="button"
+                onClick={() => {
+                  onPick(f);
+                  setQ("");
+                }}
+                className="rounded border border-stone-300 px-2 py-1 text-sm hover:bg-brand-50"
+              >
+                + {f.name}
+              </button>
+            </li>
+          ))}
+        </ul>
+      ) : null}
+    </div>
+  );
+}
+
+function PrescriptionForm({ linkId, onSent }: { linkId: string; onSent: () => void }) {
+  const [kcal, setKcal] = useState("");
+  const [note, setNote] = useState("");
+  const [comboName, setComboName] = useState("");
+  const [meal, setMeal] = useState<MealType | "">("");
+  const [items, setItems] = useState<DraftItem[]>([]);
+  const [msg, setMsg] = useState<{ kind: "ok" | "erro"; text: string } | null>(null);
+
+  const submit = async (e: FormEvent) => {
+    e.preventDefault();
+    const body = {
+      ...(kcal.trim() ? { energyKcal: Number(kcal) } : {}),
+      ...(note.trim() ? { note } : {}),
+      combos:
+        items.length > 0
+          ? [
+              {
+                name: comboName.trim() || "Combo prescrito",
+                ...(meal ? { defaultMeal: meal } : {}),
+                items: items.map((i) => ({ foodId: i.food.id, grams: i.grams })),
+              },
+            ]
+          : [],
+    };
+    const r = await api(`/api/pro/pacientes/${encodeURIComponent(linkId)}`, {
+      method: "POST",
+      body,
+    });
+    if (!r.ok) return setMsg({ kind: "erro", text: r.error });
+    setMsg({ kind: "ok", text: "Prescrição enviada. O paciente vai revisar e decidir." });
+    setKcal("");
+    setNote("");
+    setComboName("");
+    setItems([]);
+    onSent();
+  };
+
+  return (
+    <form onSubmit={(e) => void submit(e)} className={card} aria-labelledby="prescrever">
+      <h2 id="prescrever" className="text-lg font-semibold">
+        Enviar prescrição
+      </h2>
+      <label className="block text-sm font-medium">
+        Meta de energia (kcal/dia), opcional
+        <input
+          type="number"
+          inputMode="numeric"
+          min={800}
+          max={6000}
+          value={kcal}
+          onChange={(e) => setKcal(e.target.value)}
+          className={`${input} max-w-40`}
+        />
+      </label>
+      <fieldset className="space-y-2 rounded-md border border-stone-200 p-3">
+        <legend className="px-1 text-sm font-semibold">Combo (opcional)</legend>
+        <div className="grid gap-2 sm:grid-cols-2">
+          <label className="block text-sm font-medium">
+            Nome do combo
+            <input
+              value={comboName}
+              onChange={(e) => setComboName(e.target.value)}
+              className={input}
+            />
+          </label>
+          <label className="block text-sm font-medium">
+            Refeição
+            <select
+              value={meal}
+              onChange={(e) => setMeal(e.target.value as MealType | "")}
+              className={input}
+            >
+              <option value="">Qualquer</option>
+              {MEALS.map((m) => (
+                <option key={m.id} value={m.id}>
+                  {m.label}
+                </option>
+              ))}
+            </select>
+          </label>
+        </div>
+        <FoodPicker
+          onPick={(food) =>
+            setItems((xs) =>
+              xs.some((x) => x.food.id === food.id) ? xs : [...xs, { food, grams: 100 }],
+            )
+          }
+        />
+        {items.length > 0 ? (
+          <ul className="space-y-1">
+            {items.map((it) => (
+              <li key={it.food.id} className="flex flex-wrap items-center gap-2 text-sm">
+                <span className="min-w-48 flex-1">{it.food.name}</span>
+                <label className="flex items-center gap-1">
+                  <span className="sr-only">Gramas de {it.food.name}</span>
+                  <input
+                    type="number"
+                    min={1}
+                    max={5000}
+                    value={it.grams}
+                    onChange={(e) =>
+                      setItems((xs) =>
+                        xs.map((x) =>
+                          x.food.id === it.food.id ? { ...x, grams: Number(e.target.value) } : x,
+                        ),
+                      )
+                    }
+                    className="w-24 rounded-md border border-stone-300 px-2 py-1"
+                  />
+                  g
+                </label>
+                <button
+                  type="button"
+                  onClick={() => setItems((xs) => xs.filter((x) => x.food.id !== it.food.id))}
+                  className="text-red-800 underline"
+                >
+                  remover<span className="sr-only"> {it.food.name}</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        ) : null}
+      </fieldset>
+      <label className="block text-sm font-medium">
+        Mensagem ao paciente (opcional)
+        <textarea
+          rows={2}
+          maxLength={1000}
+          value={note}
+          onChange={(e) => setNote(e.target.value)}
+          className={input}
+        />
+      </label>
+      <button type="submit" disabled={!kcal.trim() && items.length === 0} className={primary}>
+        Enviar
+      </button>
+      <p
+        role={msg?.kind === "erro" ? "alert" : "status"}
+        className={`text-sm ${msg?.kind === "erro" ? "text-red-700" : "text-brand-700"}`}
+      >
+        {msg?.text ?? ""}
+      </p>
+    </form>
+  );
+}
+
+const PROFILE_LABELS: [string, string][] = [
+  ["weightKg", "Peso (kg)"],
+  ["heightCm", "Altura (cm)"],
+  ["ageYears", "Idade"],
+  ["sex", "Sexo (equação)"],
+  ["bmi", "IMC"],
+  ["bmiCategory", "Classificação"],
+  ["energyTargetKcal", "Meta de energia (kcal)"],
+  ["energyTargetSource", "Origem da meta"],
+];
+
+export function PatientScreen() {
+  const linkId = useSearchParams().get("vinculo") ?? "";
+  const [days, setDays] = useState(14);
+  const [summary, setSummary] = useState<Summary | null>(null);
+  const [error, setError] = useState("");
+
+  const load = useCallback(async () => {
+    const r = await api<Summary>(`/api/pro/pacientes/${encodeURIComponent(linkId)}?dias=${days}`);
+    if (r.ok) {
+      setSummary(r.data);
+      setError("");
+    } else setError(r.error);
+  }, [linkId, days]);
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- carga vinda do servidor
+    void load();
+  }, [load]);
+
+  if (error) {
+    return (
+      <p role="alert" className={card}>
+        {error}{" "}
+        <Link href="/pro" className="text-brand-700 underline">
+          Voltar
+        </Link>
+      </p>
+    );
+  }
+  if (!summary) return <p role="status">Carregando registros…</p>;
+
+  const withData = summary.days.filter((d) => d.status === "ok");
+  const mean =
+    withData.length > 0
+      ? withData.reduce((s, d) => s + (d.iqdTotal ?? 0), 0) / withData.length
+      : null;
+
+  return (
+    <div className="space-y-6">
+      <p>
+        <Link href="/pro" className="text-brand-700 underline">
+          ← Pacientes
+        </Link>
+      </p>
+      <h1 className="text-2xl font-bold">{summary.patient}</h1>
+      <section className={card} aria-labelledby="perfil-paciente">
+        <h2 id="perfil-paciente" className="text-lg font-semibold">
+          Perfil
+        </h2>
+        <dl className="grid grid-cols-2 gap-x-4 gap-y-1 text-sm sm:grid-cols-4">
+          {PROFILE_LABELS.map(([k, label]) => (
+            <div key={k}>
+              <dt className="text-stone-600">{label}</dt>
+              <dd className="font-medium">{summary.profile[k] ?? "—"}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+      <section className={card} aria-labelledby="dias-paciente">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 id="dias-paciente" className="text-lg font-semibold">
+            Últimos dias
+          </h2>
+          <label className="text-sm">
+            Período{" "}
+            <select
+              value={days}
+              onChange={(e) => setDays(Number(e.target.value))}
+              className="rounded-md border border-stone-300 px-2 py-1"
+            >
+              {[7, 14, 30, 90].map((d) => (
+                <option key={d} value={d}>
+                  {d} dias
+                </option>
+              ))}
+            </select>
+          </label>
+        </div>
+        <p className="text-sm">
+          {withData.length} de {summary.days.length} dias com registro
+          {mean !== null ? ` · média dos escores diários do IQD-R: ${formatNumber(mean, 1)}` : ""}
+          {summary.pendingPrescriptions > 0
+            ? ` · ${summary.pendingPrescriptions} prescrição(ões) aguardando o paciente`
+            : ""}
+        </p>
+        <div className="overflow-x-auto">
+          <table className="w-full text-left text-sm">
+            <caption className="sr-only">Totais diários do paciente</caption>
+            <thead>
+              <tr className="border-b border-stone-300">
+                <th scope="col" className="py-1 pr-2">
+                  Data
+                </th>
+                <th scope="col" className="py-1 pr-2 text-right">
+                  Energia (kcal)
+                </th>
+                <th scope="col" className="py-1 pr-2 text-right">
+                  Proteína (g)
+                </th>
+                <th scope="col" className="py-1 pr-2 text-right">
+                  Fibra (g)
+                </th>
+                <th scope="col" className="py-1 pr-2 text-right">
+                  Sódio (mg)
+                </th>
+                <th scope="col" className="py-1 text-right">
+                  IQD-R
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {[...summary.days].reverse().map((d) => (
+                <tr key={d.date} className="border-b border-stone-100">
+                  <th scope="row" className="py-1 pr-2 font-normal">
+                    {new Date(`${d.date}T12:00:00`).toLocaleDateString("pt-BR")}
+                  </th>
+                  {d.status === "ok" && d.nutrients ? (
+                    <>
+                      <td className="py-1 pr-2 text-right">
+                        {formatNumber(d.nutrients.energyKcal, 0)}
+                      </td>
+                      <td className="py-1 pr-2 text-right">
+                        {formatNumber(d.nutrients.proteinG, 1)}
+                      </td>
+                      <td className="py-1 pr-2 text-right">
+                        {formatNumber(d.nutrients.fiberG, 1)}
+                      </td>
+                      <td className="py-1 pr-2 text-right">
+                        {formatNumber(d.nutrients.sodiumMg, 0)}
+                      </td>
+                      <td className="py-1 text-right font-semibold">
+                        {formatNumber(d.iqdTotal ?? 0, 1)}
+                      </td>
+                    </>
+                  ) : (
+                    <td colSpan={5} className="py-1 text-stone-500">
+                      sem registro
+                    </td>
+                  )}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <PrescriptionForm linkId={linkId} onSent={() => void load()} />
+    </div>
+  );
+}

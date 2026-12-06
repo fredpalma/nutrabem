@@ -45,7 +45,11 @@ model User {
   consents Consent[]
   state    UserStateDocument?
 
-  ownedStudies Study[] @relation("StudyOwner")
+  ownedStudies       Study[]            @relation("StudyOwner")
+  studyParticipation StudyParticipant[]
+  careInvites        CareInvite[]
+  careAsProfessional CareLink[]         @relation("CareProfessional")
+  careAsPatient      CareLink[]         @relation("CarePatient")
 }
 
 // Tabelas no formato do Better Auth (sucessor do Auth.js). Senhas: hash scrypt do Better Auth.
@@ -155,15 +159,14 @@ model Profile {
   updatedAt   DateTime     @updatedAt
   user        User         @relation(fields: [userId], references: [id], onDelete: Cascade)
 
-  measurements      BodyMeasurement[]
-  energyTargets     EnergyTarget[]
-  hydrationLogs     HydrationLog[]
-  diaryDays         DiaryDay[]
-  combos            Combo[]
-  recipes           Recipe[]
-  customFoods       Food[]
-  iqdSnapshots      IqdSnapshot[]
-  studyParticipants StudyParticipant[]
+  measurements  BodyMeasurement[]
+  energyTargets EnergyTarget[]
+  hydrationLogs HydrationLog[]
+  diaryDays     DiaryDay[]
+  combos        Combo[]
+  recipes       Recipe[]
+  customFoods   Food[]
+  iqdSnapshots  IqdSnapshot[]
 }
 
 model BodyMeasurement {
@@ -382,31 +385,82 @@ model IqdSnapshot {
 
 // ---------------------------------------------------------------- NutraBem Pro (pesquisa)
 
+/// Estudo/coorte. A pessoa entra com o código de convite, lê o termo (TCLE) e consente.
+/// Exportações usam apenas o código do participante (pseudonimização, LGPD art. 13).
 model Study {
   id           String             @id @default(cuid())
   ownerId      String
   title        String
+  description  String?
   protocolCode String? // ex.: CAAE / parecer CEP
   termVersion  String
+  termText     String // texto integral do TCLE apresentado ao participante
+  inviteCode   String             @unique
   createdAt    DateTime           @default(now())
   closedAt     DateTime?
-  owner        User               @relation("StudyOwner", fields: [ownerId], references: [id])
+  owner        User               @relation("StudyOwner", fields: [ownerId], references: [id], onDelete: Cascade)
   participants StudyParticipant[]
   consents     Consent[]
 }
 
 model StudyParticipant {
-  id        String    @id @default(cuid())
-  studyId   String
-  profileId String
-  code      String // código de participante exibido ao pesquisador (sem PII)
-  joinedAt  DateTime  @default(now())
-  leftAt    DateTime?
-  study     Study     @relation(fields: [studyId], references: [id], onDelete: Cascade)
-  profile   Profile   @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  id       String    @id @default(cuid())
+  studyId  String
+  userId   String
+  code     String // código exibido ao pesquisador (sem PII)
+  joinedAt DateTime  @default(now())
+  leftAt   DateTime?
+  study    Study     @relation(fields: [studyId], references: [id], onDelete: Cascade)
+  user     User      @relation(fields: [userId], references: [id], onDelete: Cascade)
 
-  @@unique([studyId, profileId])
+  @@unique([studyId, userId])
   @@unique([studyId, code])
+}
+
+// ---------------------------------------------------------------- Acompanhamento profissional
+
+/// Código que o profissional entrega ao paciente para criar o vínculo (validade curta).
+model CareInvite {
+  code           String   @id
+  professionalId String
+  expiresAt      DateTime
+  createdAt      DateTime @default(now())
+  professional   User     @relation(fields: [professionalId], references: [id], onDelete: Cascade)
+
+  @@index([professionalId])
+}
+
+/// Vínculo profissional ↔ paciente, criado pelo paciente com consentimento
+/// COMPARTILHAR_PROFISSIONAL e revogável por ele a qualquer momento.
+model CareLink {
+  id             String         @id @default(cuid())
+  professionalId String
+  patientId      String
+  createdAt      DateTime       @default(now())
+  revokedAt      DateTime?
+  professional   User           @relation("CareProfessional", fields: [professionalId], references: [id], onDelete: Cascade)
+  patient        User           @relation("CarePatient", fields: [patientId], references: [id], onDelete: Cascade)
+  prescriptions  Prescription[]
+
+  @@unique([professionalId, patientId])
+  @@index([patientId])
+}
+
+/// Prescrição (meta energética e/ou combos) cifrada como o estado do paciente. O app do
+/// paciente mostra e só aplica depois que ele aceita.
+model Prescription {
+  id         String    @id @default(cuid())
+  linkId     String
+  keyVersion Int       @default(1)
+  iv         Bytes
+  authTag    Bytes
+  ciphertext Bytes
+  createdAt  DateTime  @default(now())
+  decidedAt  DateTime?
+  accepted   Boolean?
+  link       CareLink  @relation(fields: [linkId], references: [id], onDelete: Cascade)
+
+  @@index([linkId, decidedAt])
 }
 
 /// Trilha de auditoria sem PII nem dados de saúde. `actorHash` é HMAC-SHA256 do id do

@@ -1,5 +1,5 @@
 import { randomBytes } from "node:crypto";
-import { actorHash, open, reseal, seal } from "./crypto";
+import { actorHash, open, reseal, seal, shortCode } from "./crypto";
 import { createKeyring, parseKeyring } from "./keyring";
 
 const k1 = randomBytes(32);
@@ -98,5 +98,21 @@ describe("parseKeyring", () => {
     [{ FIELD_ENCRYPTION_KEY: b64(k1), FIELD_ENCRYPTION_KEYS_PREVIOUS: `1:${b64(k2)}` }, /repetida/],
   ])("rejeita configuração inválida %#", (env, err) => {
     expect(() => parseKeyring(env)).toThrow(err);
+  });
+});
+
+describe("finalidade no AAD", () => {
+  it("prescrição não decifra como estado", () => {
+    const s = seal(ring1, "u1", "x", "prescricao");
+    expect(open(ring1, "u1", s, "prescricao")).toBe("x");
+    expect(() => open(ring1, "u1", s)).toThrow();
+  });
+});
+
+describe("shortCode", () => {
+  it("gera códigos sem caracteres ambíguos", () => {
+    const c = shortCode(200);
+    expect(c).toHaveLength(200);
+    expect(c).not.toMatch(/[01OIL]/);
   });
 });
