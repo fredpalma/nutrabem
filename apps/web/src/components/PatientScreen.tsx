@@ -13,6 +13,7 @@ import { TACO_FOODS } from "@/data/taco";
 import { api } from "@/infrastructure/api";
 import { fmt as formatNumber } from "@/lib/format";
 import { card, input, primary } from "./ui";
+import { ScrollRegion } from "./ScrollRegion";
 
 interface Summary {
   readonly patient: string;
@@ -308,7 +309,7 @@ export function PatientScreen() {
             ? ` · ${summary.pendingPrescriptions} prescrição(ões) aguardando o paciente`
             : ""}
         </p>
-        <div className="overflow-x-auto">
+        <ScrollRegion label="Tabela de totais diários">
           <table className="w-full text-left text-sm">
             <caption className="sr-only">Totais diários do paciente</caption>
             <thead>
@@ -366,7 +367,7 @@ export function PatientScreen() {
               ))}
             </tbody>
           </table>
-        </div>
+        </ScrollRegion>
       </section>
       <PrescriptionForm linkId={linkId} onSent={() => void load()} />
     </div>

@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useAppStore } from "@/application/store";
 import { api } from "@/infrastructure/api";
 import { card, input, primary } from "./ui";
+import { ScrollRegion } from "./ScrollRegion";
 
 interface Patient {
   readonly linkId: string;
@@ -147,7 +148,7 @@ function Studies() {
         Estudos
       </h2>
       {studies.length > 0 ? (
-        <div className="overflow-x-auto">
+        <ScrollRegion label="Tabela de estudos">
           <table className="w-full text-left text-sm">
             <caption className="sr-only">Seus estudos</caption>
             <thead>
@@ -199,7 +200,7 @@ function Studies() {
               ))}
             </tbody>
           </table>
-        </div>
+        </ScrollRegion>
       ) : null}
       <details className="rounded-md border border-stone-200 p-3">
         <summary className="cursor-pointer font-semibold">Criar estudo</summary>
