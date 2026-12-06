@@ -125,8 +125,8 @@ describe.skipIf(!url)("Pro (PostgreSQL)", () => {
       termVersion: "2.0",
       termText: "x".repeat(60),
     });
-    expect((await joinStudy(db, ids.pac, study.inviteCode, "1.0")).ok).toBe(false);
-    const j = await joinStudy(db, ids.pac, study.inviteCode, "2.0");
+    expect((await joinStudy(db, ids.pac, study.inviteCode, "1.0", now)).ok).toBe(false);
+    const j = await joinStudy(db, ids.pac, study.inviteCode, "2.0", now);
     expect(j.ok && j.code).toMatch(/^P-/);
     expect(await myStudies(db, ids.pac)).toHaveLength(1);
 

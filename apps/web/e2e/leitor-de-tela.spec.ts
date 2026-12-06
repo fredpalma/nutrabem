@@ -106,13 +106,40 @@ test.describe("estrutura para leitor de tela", () => {
     `);
   });
 
-  test("gráfico tem alternativa em tabela e navegação por setas", async ({ page }) => {
+  test("busca anuncia quantos alimentos achou e devolve o foco ao campo", async ({ page }) => {
+    await page.goto("/diario?data=2026-12-05");
+    const lunch = page.getByRole("region", { name: "Almoço" });
+    const field = lunch.getByLabel("Adicionar alimento em Almoço");
+    await field.fill("feijão");
+    await expect(lunch.getByRole("status")).toHaveText(/^\d+ alimentos encontrados\.$/);
+    await field.fill("xyzw");
+    await expect(lunch.getByRole("status")).toHaveText(/Nenhum alimento encontrado/);
+    await field.fill("banana");
+    await lunch.getByRole("button", { name: "+ Banana, prata, crua" }).click();
+    // O botão escolhido some da lista; o foco não pode cair no <body>.
+    await expect(field).toBeFocused();
+  });
+
+  test("gráfico recebe as setas do leitor de tela e tem alternativa em tabela", async ({
+    page,
+  }) => {
+    await page.goto("/diario");
+    const lunch = page.getByRole("region", { name: "Almoço" });
+    await lunch.getByLabel("Adicionar alimento em Almoço").fill("banana");
+    await lunch.getByRole("button", { name: "+ Banana, prata, crua" }).click();
     await page.goto("/historico");
-    const chart = page.getByRole("img", { name: /IQD-R por dia/ });
-    if ((await chart.count()) === 0) {
-      await expect(page.getByText("Sem registros no período.").first()).toBeVisible();
-      return;
-    }
+    // Controle deslizante pelos dias: papel interativo, então o leitor de tela entrega as
+    // setas ao gráfico (com role="img" elas ficavam presas no modo de navegação do leitor).
+    const chart = page.getByRole("slider", { name: /IQD-R por dia/ });
+    await expect(chart).toHaveAccessibleDescription(/Use as setas/);
+    await chart.focus();
+    // Ao receber o foco, já fala o dia mais recente (hoje, com registro).
+    await expect(chart).toHaveAttribute("aria-valuetext", /^\d{2}\/\d{2}: \d+,\d pontos$/);
+    await page.keyboard.press("Home");
+    await expect(chart).toHaveAttribute("aria-valuetext", /^\d{2}\/\d{2}: sem registro$/);
+    await expect(chart).toHaveAttribute("aria-valuenow", "0");
+    await page.keyboard.press("End");
+    await expect(chart).toHaveAttribute("aria-valuetext", /pontos$/);
     await expect(page.getByText("Ver como tabela").first()).toBeVisible();
   });
 });

@@ -79,7 +79,7 @@ export function IqdPanel() {
               </p>
               <div className="mt-2 grid gap-x-8 md:grid-cols-2">
                 <div>
-                  <h3 className="mt-2 text-sm font-semibold uppercase tracking-wide text-stone-500">
+                  <h3 className="mt-2 text-sm font-semibold tracking-wide text-stone-600">
                     {m.adequacy}
                   </h3>
                   <ul className="divide-y divide-stone-100">
@@ -91,7 +91,7 @@ export function IqdPanel() {
                   </ul>
                 </div>
                 <div>
-                  <h3 className="mt-2 text-sm font-semibold uppercase tracking-wide text-stone-500">
+                  <h3 className="mt-2 text-sm font-semibold tracking-wide text-stone-600">
                     {m.moderation}
                   </h3>
                   <ul className="divide-y divide-stone-100">

@@ -82,6 +82,7 @@ function Patients() {
                 className="text-brand-700 underline"
               >
                 {m.viewPatient}
+                <span className="sr-only">: {p.patient}</span>
               </Link>
             </li>
           ))}

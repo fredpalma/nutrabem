@@ -150,6 +150,7 @@ export const es: Messages = {
     placeholder: "Ej.: arroz, feijão, banana… (nombres en portugués)",
     recent: "Recientes y frecuentes",
     results: "Resultados de la búsqueda",
+    found: (n: number) => (n === 1 ? "1 alimento encontrado." : `${n} alimentos encontrados.`),
     none: (q: string) =>
       `No se encontró ningún alimento para “${q}”. Prueba otro término (los nombres están en portugués).`,
   },
@@ -372,6 +373,7 @@ export const es: Messages = {
   },
   reports: {
     title: "Informes",
+    tableRegion: "Tabla de componentes del IQD-R",
     diaryCsv: "Diario (CSV)",
     iqdCsv: "IQD por día (CSV)",
     json: "Informe (JSON)",
@@ -458,7 +460,7 @@ export const es: Messages = {
   chart: {
     empty: "Sin registros en el período.",
     noRecord: "sin registro",
-    arrows: "Usa las flechas para moverte entre los días.",
+    arrows: "Usa las flechas para moverte entre los días; Inicio y Fin van al primero y al último.",
     asTable: "Ver como tabla",
     date: "Fecha",
   },
