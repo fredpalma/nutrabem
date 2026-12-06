@@ -95,12 +95,16 @@ export async function studyByInvite(db: PrismaClient, code: string) {
 export type JoinResult =
   { readonly ok: true; readonly code: string } | { readonly ok: false; readonly error: string };
 
-/** Entrada no estudo com consentimento específico (TCLE na versão exibida). */
+/**
+ * Entrada no estudo com consentimento específico (TCLE na versão exibida). `now` marca o
+ * início da participação (dia 1 nas exportações); injetável para testes.
+ */
 export async function joinStudy(
   db: PrismaClient,
   userId: string,
   inviteCode: string,
   acceptedTermVersion: string,
+  now: Date = new Date(),
 ): Promise<JoinResult> {
   const study = await studyByInvite(db, inviteCode);
   if (!study) return { ok: false, error: "Código de estudo inválido ou estudo encerrado." };
@@ -118,12 +122,12 @@ export async function joinStudy(
     if (existing) {
       await tx.studyParticipant.update({
         where: { id: existing.id },
-        data: { leftAt: null, joinedAt: new Date() },
+        data: { leftAt: null, joinedAt: now },
       });
       return { ok: true as const, code: existing.code };
     }
     const code = `P-${shortCode(6)}`;
-    await tx.studyParticipant.create({ data: { studyId: study.id, userId, code } });
+    await tx.studyParticipant.create({ data: { studyId: study.id, userId, code, joinedAt: now } });
     return { ok: true as const, code };
   });
 }
