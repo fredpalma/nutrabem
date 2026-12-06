@@ -11,6 +11,7 @@ import type { Keyring } from "./keyring";
 import { localDate } from "./research-service";
 import { readState } from "./state-service";
 import type { StateDeps } from "./state-service";
+import { API_ERRORS } from "@/i18n/api-errors";
 
 export const CARE_TERM_VERSION = "2026-12-05";
 const INVITE_DAYS = 7;
@@ -182,7 +183,10 @@ export async function prescribe(
   const link = await activeLink(deps.db, professionalId, linkId);
   if (!link) return { ok: false, error: "Vínculo não encontrado ou revogado." };
   const parsed = prescriptionSchema.safeParse(body);
-  if (!parsed.success) return { ok: false, error: parsed.error.issues[0]?.message ?? "Inválido." };
+  if (!parsed.success) {
+    const custom = parsed.error.issues.find((i) => i.message === API_ERRORS.prescriptionEmpty);
+    return { ok: false, error: custom ? API_ERRORS.prescriptionEmpty : API_ERRORS.invalidData };
+  }
   const unknownFood = parsed.data.combos
     .flatMap((c) => c.items)
     .find((i) => !deps.baseById.has(i.foodId));

@@ -2,7 +2,7 @@
 
 import { useId, useState } from "react";
 import type { KeyboardEvent, PointerEvent } from "react";
-import { fmt } from "@/lib/format";
+import { useI18n } from "@/i18n/I18nProvider";
 
 export interface TrendPoint {
   readonly date: string;
@@ -13,11 +13,6 @@ const W = 640;
 const H = 190;
 const PAD = { top: 16, right: 16, bottom: 28, left: 44 };
 const SERIES = "#1f7a4d"; // validado: contraste ≥ 3:1 sobre branco
-
-function shortDate(iso: string): string {
-  const [, m, d] = iso.split("-");
-  return `${d}/${m}`;
-}
 
 /**
  * Linha temporal de série única (sem legenda: o título nomeia a série).
@@ -39,6 +34,9 @@ export function TrendChart({
   yMax?: number;
 }) {
   const id = useId();
+  const { t, fmt, fmtDate } = useI18n();
+  const m = t.chart;
+  const shortDate = (iso: string) => fmtDate(iso, { day: "2-digit", month: "2-digit" });
   const [active, setActive] = useState<number | null>(null);
   const values = points.flatMap((p) => (p.value === null ? [] : [p.value]));
 
@@ -46,7 +44,7 @@ export function TrendChart({
     return (
       <figure className="rounded-xl border border-stone-200 bg-white p-4">
         <figcaption className="font-semibold">{title}</figcaption>
-        <p className="mt-2 text-sm text-stone-600">Sem registros no período.</p>
+        <p className="mt-2 text-sm text-stone-600">{m.empty}</p>
       </figure>
     );
   }
@@ -107,18 +105,18 @@ export function TrendChart({
           onKeyDown={onKey}
           onBlur={() => setActive(null)}
         >
-          {ticks.map((t) => (
-            <g key={t}>
+          {ticks.map((tick) => (
+            <g key={tick}>
               <line
                 x1={PAD.left}
                 x2={W - PAD.right}
-                y1={y(t)}
-                y2={y(t)}
+                y1={y(tick)}
+                y2={y(tick)}
                 stroke="#e7e5e4"
                 strokeWidth={1}
               />
-              <text x={PAD.left - 6} y={y(t) + 4} textAnchor="end" fontSize={11} fill="#57534e">
-                {fmt(t, decimals)}
+              <text x={PAD.left - 6} y={y(tick) + 4} textAnchor="end" fontSize={11} fill="#57534e">
+                {fmt(tick, decimals)}
               </text>
             </g>
           ))}
@@ -185,7 +183,7 @@ export function TrendChart({
             style={{ left: `${(x(active) / W) * 100}%`, transform: "translateX(-50%)" }}
           >
             <strong className="block">
-              {ap.value === null ? "sem registro" : `${fmt(ap.value, decimals)} ${unit}`}
+              {ap.value === null ? m.noRecord : `${fmt(ap.value, decimals)} ${unit}`}
             </strong>
             <span className="text-stone-600">{shortDate(ap.date)}</span>
           </div>
@@ -193,15 +191,15 @@ export function TrendChart({
       </div>
       <p id={`${id}-live`} className="sr-only" aria-live="polite">
         {ap
-          ? `${shortDate(ap.date)}: ${ap.value === null ? "sem registro" : `${fmt(ap.value, decimals)} ${unit}`}`
-          : "Use as setas para navegar pelos dias."}
+          ? `${shortDate(ap.date)}: ${ap.value === null ? m.noRecord : `${fmt(ap.value, decimals)} ${unit}`}`
+          : m.arrows}
       </p>
       <details className="mt-2 text-sm">
-        <summary className="cursor-pointer text-brand-700">Ver como tabela</summary>
+        <summary className="cursor-pointer text-brand-700">{m.asTable}</summary>
         <table className="mt-2 w-full text-left">
           <thead>
             <tr>
-              <th scope="col">Data</th>
+              <th scope="col">{m.date}</th>
               <th scope="col" className="text-right">
                 {unit}
               </th>

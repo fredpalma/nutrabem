@@ -13,9 +13,11 @@ import { HydrationCard } from "./HydrationCard";
 import { IqdSummary } from "./IqdSummary";
 import { MealSection } from "./MealSection";
 import { StatusGate } from "./StatusGate";
+import { useI18n } from "@/i18n/I18nProvider";
 
 export function DiaryScreen() {
   const { state } = useAppStore();
+  const { t, locale } = useI18n();
   const [date, setDate] = useSelectedDate();
   const catalog = useCatalog();
   const result = useMemo(() => iqdForDate(state, date, catalog.byId), [state, date, catalog]);
@@ -24,9 +26,12 @@ export function DiaryScreen() {
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-2xl font-bold">Diário alimentar</h1>
+        <h1 className="text-2xl font-bold">{t.diary.title}</h1>
         <DateNav date={date} onChange={setDate} />
       </div>
+      {locale !== "pt-BR" ? (
+        <p className="text-sm text-stone-600">{t.common.foodNamesNote}</p>
+      ) : null}
       <StatusGate>
         <div className="grid gap-4 md:grid-cols-[2fr_1fr]">
           <IqdSummary result={result} {...(target ? { energyTargetKcal: target.kcal } : {})} />
@@ -39,7 +44,7 @@ export function DiaryScreen() {
               key={m.id}
               date={date}
               meal={m.id}
-              label={m.label}
+              label={t.meals[m.id]}
               entries={entriesFor(state, date, m.id)}
               foods={catalog.foods}
               foodsById={catalog.byId}

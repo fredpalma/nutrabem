@@ -2,6 +2,7 @@
 
 import { useId } from "react";
 import type { Food, Quantity } from "@nutrabem/core";
+import { useI18n } from "@/i18n/I18nProvider";
 
 /** Edição inline de quantidade: número + unidade (g, ml quando houver densidade, medidas caseiras). */
 export function QuantityEditor({
@@ -14,6 +15,7 @@ export function QuantityEditor({
   onChange: (q: Quantity) => void;
 }) {
   const id = useId();
+  const { t } = useI18n();
   const unitKey = value.unit === "measure" ? `m:${value.measureId}` : value.unit;
 
   const setAmount = (raw: string) => {
@@ -30,7 +32,7 @@ export function QuantityEditor({
   return (
     <div className="flex items-center gap-1">
       <label htmlFor={`${id}-q`} className="sr-only">
-        Quantidade de {food.name}
+        {t.quantity.amountOf(food.name)}
       </label>
       <input
         id={`${id}-q`}
@@ -43,7 +45,7 @@ export function QuantityEditor({
         className="w-20 rounded border border-stone-300 px-2 py-1 text-right"
       />
       <label htmlFor={`${id}-u`} className="sr-only">
-        Unidade de {food.name}
+        {t.quantity.unitOf(food.name)}
       </label>
       <select
         id={`${id}-u`}

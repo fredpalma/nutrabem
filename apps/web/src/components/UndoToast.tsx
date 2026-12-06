@@ -1,10 +1,12 @@
 "use client";
 
 import { useAppStore } from "@/application/store";
+import { useI18n } from "@/i18n/I18nProvider";
 
 /** Região viva (aria-live) com ação de desfazer: erros são reversíveis, sem culpa. */
 export function UndoToast() {
   const { undo } = useAppStore();
+  const { t } = useI18n();
   return (
     <div
       aria-live="polite"
@@ -21,12 +23,12 @@ export function UndoToast() {
             onClick={undo.run}
             className="font-semibold text-brand-100 underline"
           >
-            Desfazer
+            {t.undo.undo}
           </button>
           <button
             type="button"
             onClick={undo.dismiss}
-            aria-label="Fechar aviso"
+            aria-label={t.undo.close}
             className="text-stone-300"
           >
             ✕

@@ -25,13 +25,14 @@ export interface SyncTransport {
   status(): Promise<AccountStatus>;
   pull(): Promise<ServerSnapshot>;
   push(baseRevision: number, state: AppState): Promise<PushResult>;
-  signIn(email: string, password: string): Promise<string | null>;
-  signUp(email: string, password: string): Promise<string | null>;
+  signIn(email: string, password: string): Promise<AuthErrorCode | null>;
+  signUp(email: string, password: string): Promise<AuthErrorCode | null>;
   signOut(): Promise<void>;
-  deleteAccount(password: string): Promise<string | null>;
+  deleteAccount(password: string): Promise<AuthErrorCode | null>;
   exportAccount(): Promise<string>;
-  requestPasswordReset(email: string): Promise<string | null>;
-  resetPassword(token: string, newPassword: string): Promise<string | null>;
+  /** redirectTo: caminho da página de nova senha no idioma da pessoa (ex.: /en/redefinir-senha). */
+  requestPasswordReset(email: string, redirectTo?: string): Promise<AuthErrorCode | null>;
+  resetPassword(token: string, newPassword: string): Promise<AuthErrorCode | null>;
 }
 
 async function call(input: string, init?: RequestInit): Promise<Response> {
@@ -42,22 +43,39 @@ async function call(input: string, init?: RequestInit): Promise<Response> {
   }
 }
 
-const MESSAGES: Record<string, string> = {
-  INVALID_EMAIL_OR_PASSWORD: "E-mail ou senha incorretos.",
-  USER_ALREADY_EXISTS: "Já existe uma conta com este e-mail. Tente entrar.",
-  USER_ALREADY_EXISTS_USE_ANOTHER_EMAIL: "Já existe uma conta com este e-mail. Tente entrar.",
-  PASSWORD_TOO_SHORT: "A senha precisa ter ao menos 10 caracteres.",
-  PASSWORD_TOO_LONG: "A senha é longa demais.",
-  INVALID_EMAIL: "Informe um e-mail válido.",
-  INVALID_PASSWORD: "Senha incorreta.",
-  INVALID_TOKEN: "O link de redefinição expirou ou já foi usado. Peça um novo.",
-  RESET_PASSWORD_DISABLED: "A recuperação de senha não está ativa neste servidor.",
+/** Erros de conta como códigos; o texto vem do dicionário do idioma (t.authErrors). */
+export type AuthErrorCode =
+  | "INVALID_EMAIL_OR_PASSWORD"
+  | "USER_EXISTS"
+  | "PASSWORD_TOO_SHORT"
+  | "PASSWORD_TOO_LONG"
+  | "INVALID_EMAIL"
+  | "INVALID_PASSWORD"
+  | "INVALID_TOKEN"
+  | "RESET_DISABLED"
+  | "RATE_LIMITED"
+  | "SYNC_UNAVAILABLE"
+  | "OFFLINE"
+  | "GENERIC";
+
+const CODES: Record<string, AuthErrorCode> = {
+  INVALID_EMAIL_OR_PASSWORD: "INVALID_EMAIL_OR_PASSWORD",
+  USER_ALREADY_EXISTS: "USER_EXISTS",
+  USER_ALREADY_EXISTS_USE_ANOTHER_EMAIL: "USER_EXISTS",
+  PASSWORD_TOO_SHORT: "PASSWORD_TOO_SHORT",
+  PASSWORD_TOO_LONG: "PASSWORD_TOO_LONG",
+  INVALID_EMAIL: "INVALID_EMAIL",
+  INVALID_PASSWORD: "INVALID_PASSWORD",
+  INVALID_TOKEN: "INVALID_TOKEN",
+  RESET_PASSWORD_DISABLED: "RESET_DISABLED",
 };
 
-function message(error: { code?: string | undefined; status: number } | null): string | null {
+function errorCode(
+  error: { code?: string | undefined; status: number } | null,
+): AuthErrorCode | null {
   if (!error) return null;
-  if (error.status === 429) return "Muitas tentativas. Aguarde um minuto e tente de novo.";
-  return (error.code && MESSAGES[error.code]) || "Não foi possível concluir. Tente de novo.";
+  if (error.status === 429) return "RATE_LIMITED";
+  return (error.code && CODES[error.code]) || "GENERIC";
 }
 
 export function createHttpTransport(): SyncTransport {
@@ -90,26 +108,26 @@ export function createHttpTransport(): SyncTransport {
     },
     async signIn(email, password) {
       const { error } = await auth.signIn.email({ email, password });
-      return message(error);
+      return errorCode(error);
     },
     async signUp(email, password) {
       const { error } = await auth.signUp.email({ email, password, name: "" });
-      return message(error);
+      return errorCode(error);
     },
     async signOut() {
       await auth.signOut();
     },
     async deleteAccount(password) {
       const { error } = await auth.deleteUser({ password });
-      return message(error);
+      return errorCode(error);
     },
-    async requestPasswordReset(email) {
-      const { error } = await auth.requestPasswordReset({ email, redirectTo: "/redefinir-senha" });
-      return message(error);
+    async requestPasswordReset(email, redirectTo = "/redefinir-senha") {
+      const { error } = await auth.requestPasswordReset({ email, redirectTo });
+      return errorCode(error);
     },
     async resetPassword(token, newPassword) {
       const { error } = await auth.resetPassword({ token, newPassword });
-      return message(error);
+      return errorCode(error);
     },
     async exportAccount() {
       const res = await call("/api/conta/exportar");

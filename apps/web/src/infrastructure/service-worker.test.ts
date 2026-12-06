@@ -19,3 +19,28 @@ describe("service worker", () => {
     }
   });
 });
+
+describe("service worker em vários idiomas", () => {
+  it("pré-carrega as páginas de todos os idiomas", () => {
+    expect(APP_SHELL).toEqual(expect.arrayContaining(["/diario", "/en/diario", "/es/iqd", "/es"]));
+  });
+
+  it("não guarda áreas sensíveis em nenhum idioma", () => {
+    const src = serviceWorkerSource("v1");
+    const neverCache = new Function(
+      `${src.slice(src.indexOf("const NEVER"), src.indexOf("self.addEventListener"))}; return neverCache;`,
+    )() as (url: URL) => boolean;
+    for (const p of [
+      "/en/pro",
+      "/es/entrar",
+      "/pro/paciente",
+      "/api/estado",
+      "/es/redefinir-senha",
+    ]) {
+      expect(neverCache(new URL(`https://x${p}`))).toBe(true);
+    }
+    for (const p of ["/en/diario", "/es", "/privacidade", "/es/privacidade"]) {
+      expect(neverCache(new URL(`https://x${p}`))).toBe(false);
+    }
+  });
+});

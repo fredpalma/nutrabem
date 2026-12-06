@@ -1,6 +1,7 @@
 import { z } from "zod";
 import type { Deps } from "./diary";
 import type { AppState, Combo } from "./types";
+import { API_ERRORS } from "@/i18n/api-errors";
 
 /**
  * Prescrição do profissional: meta energética e/ou combos. Só entra no estado do
@@ -32,7 +33,7 @@ export const prescriptionSchema = z
       .default([]),
   })
   .refine((p) => p.energyKcal !== undefined || p.combos.length > 0, {
-    message: "Informe uma meta energética ou ao menos um combo.",
+    message: API_ERRORS.prescriptionEmpty,
   });
 
 export type PrescriptionPayload = z.infer<typeof prescriptionSchema>;

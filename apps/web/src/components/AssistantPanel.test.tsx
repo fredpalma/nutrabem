@@ -94,13 +94,11 @@ describe("AssistantPanel", () => {
     // Feijão veio sem gramas: a IA não estima, então ainda não entra.
     expect(within(revisao).getByLabelText(/^Gramas de feijão/)).toHaveValue(null);
     expect(
-      within(revisao).getByRole("button", { name: "Adicionar 1 item(ns) ao diário" }),
+      within(revisao).getByRole("button", { name: "Adicionar 1 item ao diário" }),
     ).toBeEnabled();
 
     await user.type(within(revisao).getByLabelText(/^Gramas de feijão/), "80");
-    await user.click(
-      within(revisao).getByRole("button", { name: "Adicionar 2 item(ns) ao diário" }),
-    );
-    expect(await screen.findByText("2 item(ns) adicionado(s).")).toBeInTheDocument();
+    await user.click(within(revisao).getByRole("button", { name: "Adicionar 2 itens ao diário" }));
+    expect(await screen.findByText("2 itens adicionados.")).toBeInTheDocument();
   });
 });

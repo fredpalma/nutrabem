@@ -13,14 +13,16 @@ import {
   removeWeight,
 } from "@/application/tracking";
 import { useCatalog } from "@/application/useCatalog";
-import { fmt } from "@/lib/format";
 import { PeriodFilter } from "./PeriodFilter";
 import type { PeriodPreset } from "./PeriodFilter";
 import { StatusGate } from "./StatusGate";
 import { TrendChart } from "./TrendChart";
+import { useI18n } from "@/i18n/I18nProvider";
 
 export function HistoryScreen() {
   const { state, dispatch } = useAppStore();
+  const { t, fmt, fmtDate } = useI18n();
+  const m = t.history;
   const catalog = useCatalog();
   const [preset, setPreset] = useState<PeriodPreset>(30);
   const today = todayLocal(new Date());
@@ -45,31 +47,29 @@ export function HistoryScreen() {
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-2xl font-bold">Histórico</h1>
+        <h1 className="text-2xl font-bold">{m.title}</h1>
         <PeriodFilter value={preset} onChange={setPreset} />
       </div>
       <StatusGate>
         <div className="grid gap-4 sm:grid-cols-3">
           <div className="rounded-xl border border-stone-200 bg-white p-4">
-            <p className="text-sm text-stone-600">IQD-R do período (consumo agregado)</p>
+            <p className="text-sm text-stone-600">{m.periodIqd}</p>
             <p className="text-3xl font-bold text-brand-700">
               {iqd.pooled.status === "ok" ? fmt(roundTo(iqd.pooled.totalScore, 1), 1) : "—"}
             </p>
             <p className="text-xs text-stone-500">
-              {iqd.daysWithIntake} de {iqd.daysInPeriod} dias com registro
+              {m.daysWith(iqd.daysWithIntake, iqd.daysInPeriod)}
             </p>
           </div>
           <div className="rounded-xl border border-stone-200 bg-white p-4">
-            <p className="text-sm text-stone-600">Peso mais recente</p>
+            <p className="text-sm text-stone-600">{m.latestWeight}</p>
             <p className="text-3xl font-bold">{latest ? `${fmt(latest.weightKg, 1)} kg` : "—"}</p>
             <p className="text-xs text-stone-500">
-              {bmi
-                ? `IMC ${fmt(roundTo(bmi.bmi, 1), 1)} kg/m²`
-                : "Informe altura e idade no perfil para o IMC."}
+              {bmi ? m.bmi(fmt(roundTo(bmi.bmi, 1), 1)) : m.bmiMissing}
             </p>
           </div>
           <div className="rounded-xl border border-stone-200 bg-white p-4">
-            <p className="text-sm text-stone-600">Água: média nos dias registrados</p>
+            <p className="text-sm text-stone-600">{m.waterAvg}</p>
             <p className="text-3xl font-bold text-sky-900">
               {waterAvg === null ? "—" : `${fmt(waterAvg)} ml`}
             </p>
@@ -77,8 +77,8 @@ export function HistoryScreen() {
         </div>
 
         <TrendChart
-          title="IQD-R por dia (pontos de 0 a 100)"
-          unit="pontos"
+          title={m.chartIqd}
+          unit={m.points}
           yMin={0}
           yMax={100}
           points={iqd.daily.map((d) => ({
@@ -87,12 +87,12 @@ export function HistoryScreen() {
           }))}
         />
         <TrendChart
-          title="Peso (kg)"
+          title={m.chartWeight}
           unit="kg"
           points={dates.map((d) => ({ date: d, value: weightByDate.get(d) ?? null }))}
         />
         <TrendChart
-          title="Água por dia (ml)"
+          title={m.chartWater}
           unit="ml"
           decimals={0}
           yMin={0}
@@ -101,19 +101,19 @@ export function HistoryScreen() {
 
         <section aria-labelledby="peso" className="rounded-xl border border-stone-200 bg-white p-4">
           <h2 id="peso" className="text-lg font-semibold">
-            Registrar peso
+            {m.recordWeight}
           </h2>
           <form
             className="mt-2 flex flex-wrap items-end gap-3"
             onSubmit={(e) => {
               e.preventDefault();
               const kg = Number(wKg.replace(",", "."));
-              dispatch((s) => recordWeight(s, wDate, kg), "Peso registrado.");
+              dispatch((s) => recordWeight(s, wDate, kg), m.weightSaved);
               setWKg("");
             }}
           >
             <label className="text-sm">
-              Data
+              {m.date}
               <input
                 type="date"
                 value={wDate}
@@ -123,7 +123,7 @@ export function HistoryScreen() {
               />
             </label>
             <label className="text-sm">
-              Peso (kg)
+              {m.weightKg}
               <input
                 inputMode="decimal"
                 required
@@ -136,7 +136,7 @@ export function HistoryScreen() {
               type="submit"
               className="rounded-md bg-brand-600 px-4 py-2 font-semibold text-white hover:bg-brand-700"
             >
-              Salvar
+              {t.common.save}
             </button>
           </form>
           {state.weights.length > 0 && (
@@ -147,15 +147,13 @@ export function HistoryScreen() {
                 .map((w) => (
                   <li key={w.date} className="flex items-center justify-between py-2">
                     <span>
-                      {w.date.split("-").reverse().join("/")} · {fmt(w.weightKg, 1)} kg
+                      {fmtDate(w.date)} · {fmt(w.weightKg, 1)} kg
                     </span>
                     <button
                       type="button"
                       className="text-stone-500 hover:text-stone-800"
-                      aria-label={`Remover peso de ${w.date.split("-").reverse().join("/")}`}
-                      onClick={() =>
-                        dispatch((s) => removeWeight(s, w.date), "Registro de peso removido.")
-                      }
+                      aria-label={m.removeWeight(fmtDate(w.date))}
+                      onClick={() => dispatch((s) => removeWeight(s, w.date), m.weightRemoved)}
                     >
                       ✕
                     </button>

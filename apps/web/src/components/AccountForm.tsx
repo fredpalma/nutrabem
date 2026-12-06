@@ -2,15 +2,18 @@
 
 import { useId, useState } from "react";
 import type { FormEvent } from "react";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useAppStore } from "@/application/store";
+import { Link } from "@/i18n/Link";
+import { useI18n } from "@/i18n/I18nProvider";
 
 type Mode = "entrar" | "criar";
 
 export function AccountForm() {
   const { transport, refreshAccount, account, status } = useAppStore();
   const router = useRouter();
+  const { t, href } = useI18n();
+  const m = t.account;
   const [mode, setMode] = useState<Mode>("entrar");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -22,16 +25,16 @@ export function AccountForm() {
   if (status === "pronto" && !account.syncEnabled) {
     return (
       <p className="rounded-md border border-stone-200 bg-white p-4 text-stone-700">
-        Este servidor funciona só no modo local: seus dados ficam neste navegador e não há contas.
+        {m.localOnly}
       </p>
     );
   }
   if (account.email) {
     return (
       <p className="rounded-md border border-stone-200 bg-white p-4">
-        Você está conectado como <strong>{account.email}</strong>.{" "}
+        {m.signedInAs} <strong>{account.email}</strong>.{" "}
         <Link href="/diario" className="text-brand-700 underline">
-          Ir para o diário
+          {m.goToDiary}
         </Link>
       </p>
     );
@@ -41,7 +44,7 @@ export function AccountForm() {
     e.preventDefault();
     if (!transport || busy) return;
     if (mode === "criar" && !accepted) {
-      setError("Para criar a conta, é preciso concordar com o tratamento dos dados.");
+      setError(m.mustAgree);
       return;
     }
     setBusy(true);
@@ -52,14 +55,14 @@ export function AccountForm() {
           ? await transport.signIn(email.trim(), password)
           : await transport.signUp(email.trim(), password);
       if (err) {
-        setError(err);
+        setError(t.authErrors[err]);
         return;
       }
       setPassword("");
       await refreshAccount();
-      router.push("/diario");
+      router.push(href("/diario"));
     } catch {
-      setError("Sem conexão com o servidor. Tente de novo.");
+      setError(t.authErrors.OFFLINE);
     } finally {
       setBusy(false);
     }
@@ -70,7 +73,7 @@ export function AccountForm() {
 
   return (
     <div className="max-w-md space-y-4">
-      <div role="tablist" aria-label="Acesso" className="flex gap-2">
+      <div role="tablist" aria-label={m.tabs} className="flex gap-2">
         {(["entrar", "criar"] as const).map((m) => (
           <button
             key={m}
@@ -83,7 +86,7 @@ export function AccountForm() {
             }}
             className={`rounded-md px-3 py-1.5 text-sm ${mode === m ? "bg-brand-600 font-semibold text-white" : "border border-stone-300"}`}
           >
-            {m === "entrar" ? "Entrar" : "Criar conta"}
+            {m === "entrar" ? t.account.signIn : t.account.signUp}
           </button>
         ))}
       </div>
@@ -94,7 +97,7 @@ export function AccountForm() {
         className="space-y-3 rounded-xl border border-stone-200 bg-white p-4"
       >
         <label className="block text-sm font-medium">
-          E-mail
+          {m.email}
           <input
             type="email"
             autoComplete="email"
@@ -105,7 +108,7 @@ export function AccountForm() {
           />
         </label>
         <label className="block text-sm font-medium">
-          Senha {mode === "criar" ? "(mínimo de 10 caracteres)" : ""}
+          {mode === "criar" ? m.passwordNew : m.password}
           <input
             type="password"
             autoComplete={mode === "entrar" ? "current-password" : "new-password"}
@@ -125,11 +128,9 @@ export function AccountForm() {
               className="mt-1"
             />
             <span>
-              Concordo que o NutraBem guarde meus registros alimentares e medidas, cifrados, para
-              sincronizar entre meus dispositivos. Posso exportar ou excluir tudo a qualquer momento
-              em{" "}
+              {m.consentBefore}
               <Link href="/privacidade" className="text-brand-700 underline">
-                Meus dados
+                {m.consentLink}
               </Link>
               .
             </span>
@@ -143,19 +144,17 @@ export function AccountForm() {
           disabled={busy}
           className="w-full rounded-md bg-brand-600 px-4 py-2 font-semibold text-white hover:bg-brand-700 disabled:opacity-60"
         >
-          {busy ? "Aguarde…" : mode === "entrar" ? "Entrar" : "Criar conta"}
+          {busy ? m.wait : mode === "entrar" ? m.signIn : m.signUp}
         </button>
       </form>
       {mode === "entrar" && account.passwordResetEnabled ? (
         <p className="text-sm">
           <Link href="/recuperar-senha" className="text-brand-700 underline">
-            Esqueci minha senha
+            {m.forgot}
           </Link>
         </p>
       ) : null}
-      <p className="text-sm text-stone-600">
-        A conta é opcional. Sem ela, tudo continua funcionando só neste navegador.
-      </p>
+      <p className="text-sm text-stone-600">{m.optional}</p>
     </div>
   );
 }

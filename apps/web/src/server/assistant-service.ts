@@ -12,9 +12,11 @@ export const ASSISTANT_TERM_VERSION = "2026-12-05";
 
 export type Extractor = (text: string) => Promise<Extracted | "recusado">;
 
-const SYSTEM = `Você extrai itens de uma descrição de refeição em português do Brasil.
-Para cada alimento ou bebida citado, devolva: a descrição curta do alimento (sem a quantidade),
-a quantidade e a unidade se a pessoa informou, e a refeição se ela citou.
+const SYSTEM = `Você extrai itens de uma descrição de refeição. O texto pode estar em português,
+inglês ou espanhol. Para cada alimento ou bebida citado, devolva: a descrição curta do alimento
+em português do Brasil, como aparece em tabelas brasileiras de composição (ex.: "rice" ou
+"arroz blanco" viram "arroz"; "beans" ou "frijoles" viram "feijão"), sem a quantidade; a
+quantidade e a unidade se a pessoa informou; e a refeição se ela citou.
 Não estime calorias, nutrientes, porções nem gramas que a pessoa não escreveu.
 Não invente itens. Se o texto não descrever alimentos, devolva a lista vazia.`;
 

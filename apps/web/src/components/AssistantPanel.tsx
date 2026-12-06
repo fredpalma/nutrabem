@@ -9,6 +9,7 @@ import { MEALS } from "@/application/types";
 import type { IsoDate, MealType } from "@/application/types";
 import { api } from "@/infrastructure/api";
 import { input, primary, secondary } from "./ui";
+import { useI18n } from "@/i18n/I18nProvider";
 
 interface Row {
   readonly s: Suggestion;
@@ -24,6 +25,8 @@ interface Row {
  */
 export function AssistantPanel({ date }: { date: IsoDate }) {
   const { account, dispatch } = useAppStore();
+  const { t } = useI18n();
+  const m = t.assistant;
   const [status, setStatus] = useState<{ enabled: boolean; consented: boolean } | null>(null);
   const [text, setText] = useState("");
   const [rows, setRows] = useState<Row[]>([]);
@@ -58,7 +61,7 @@ export function AssistantPanel({ date }: { date: IsoDate }) {
     setBusy(false);
     if (!r.ok) return setMsg({ kind: "erro", text: r.error });
     if (r.data.suggestions.length === 0) {
-      return setMsg({ kind: "erro", text: "Não encontrei alimentos no texto." });
+      return setMsg({ kind: "erro", text: m.noneFound });
     }
     setRows(
       r.data.suggestions.map((s) => ({
@@ -92,58 +95,49 @@ export function AssistantPanel({ date }: { date: IsoDate }) {
             ),
           s,
         ),
-      `${ready.length} item(ns) adicionado(s) pelo assistente.`,
+      m.addedUndo(ready.length),
     );
     setRows([]);
     setText("");
-    setMsg({ kind: "ok", text: `${ready.length} item(ns) adicionado(s).` });
+    setMsg({ kind: "ok", text: m.added(ready.length) });
   };
 
   return (
     <details className="rounded-xl border border-stone-200 bg-white p-4">
-      <summary className="cursor-pointer font-semibold">
-        Descrever a refeição em texto (assistente opcional)
-      </summary>
+      <summary className="cursor-pointer font-semibold">{m.summary}</summary>
       {!status.consented ? (
         <div className="mt-3 space-y-2 text-sm text-stone-700">
-          <p>
-            O assistente usa um modelo de IA da Anthropic (Claude), fora do Brasil, para separar os
-            itens do que você escrever. Só o texto digitado é enviado: nada do seu perfil, histórico
-            ou identidade. A IA não calcula calorias, porções nem IQD; você revisa tudo antes de
-            salvar. Você pode desativar quando quiser.
-          </p>
+          <p>{m.consentText}</p>
           <button type="button" onClick={() => void setConsent(true)} className={primary}>
-            Concordo, ativar o assistente
+            {m.consent}
           </button>
         </div>
       ) : (
         <div className="mt-3 space-y-3">
           <form onSubmit={(e) => void interpret(e)} className="space-y-2">
             <label className="block text-sm font-medium">
-              O que você comeu?
+              {m.question}
               <textarea
                 rows={3}
                 maxLength={1000}
                 value={text}
                 onChange={(e) => setText(e.target.value)}
-                placeholder="Ex.: no almoço, 150 g de arroz, uma concha de feijão e salada de alface"
+                placeholder={m.placeholder}
                 className={input}
               />
             </label>
             <div className="flex flex-wrap gap-2">
               <button type="submit" disabled={busy || text.trim().length < 3} className={primary}>
-                {busy ? "Interpretando…" : "Interpretar"}
+                {busy ? m.interpreting : m.interpret}
               </button>
               <button type="button" onClick={() => void setConsent(false)} className={secondary}>
-                Desativar assistente
+                {m.disable}
               </button>
             </div>
           </form>
           {rows.length > 0 ? (
             <fieldset className="space-y-2">
-              <legend className="text-sm font-semibold">
-                Revise antes de salvar (marque, escolha o alimento e informe as gramas)
-              </legend>
+              <legend className="text-sm font-semibold">{m.review}</legend>
               {rows.map((r, i) => (
                 <div
                   key={`${r.s.descricao}-${i}`}
@@ -160,15 +154,13 @@ export function AssistantPanel({ date }: { date: IsoDate }) {
                     </span>
                   </label>
                   <label>
-                    <span className="sr-only">Alimento para {r.s.descricao}</span>
+                    <span className="sr-only">{m.foodFor(r.s.descricao)}</span>
                     <select
                       value={r.foodId}
                       onChange={(e) => update(i, { foodId: e.target.value })}
                       className="w-full rounded-md border border-stone-300 px-2 py-1"
                     >
-                      {r.s.candidatos.length === 0 ? (
-                        <option value="">Nada encontrado</option>
-                      ) : null}
+                      {r.s.candidatos.length === 0 ? <option value="">{m.nothing}</option> : null}
                       {r.s.candidatos.map((c) => (
                         <option key={c.id} value={c.id}>
                           {c.name}
@@ -177,7 +169,7 @@ export function AssistantPanel({ date }: { date: IsoDate }) {
                     </select>
                   </label>
                   <label className="flex items-center gap-1">
-                    <span className="sr-only">Gramas de {r.s.descricao}</span>
+                    <span className="sr-only">{m.gramsOf(r.s.descricao)}</span>
                     <input
                       type="number"
                       min={1}
@@ -190,15 +182,15 @@ export function AssistantPanel({ date }: { date: IsoDate }) {
                     g
                   </label>
                   <label>
-                    <span className="sr-only">Refeição de {r.s.descricao}</span>
+                    <span className="sr-only">{m.mealOf(r.s.descricao)}</span>
                     <select
                       value={r.meal}
                       onChange={(e) => update(i, { meal: e.target.value as MealType })}
                       className="w-full rounded-md border border-stone-300 px-2 py-1"
                     >
-                      {MEALS.map((m) => (
-                        <option key={m.id} value={m.id}>
-                          {m.label}
+                      {MEALS.map((ml) => (
+                        <option key={ml.id} value={ml.id}>
+                          {t.meals[ml.id]}
                         </option>
                       ))}
                     </select>
@@ -211,7 +203,7 @@ export function AssistantPanel({ date }: { date: IsoDate }) {
                 onClick={save}
                 className={primary}
               >
-                Adicionar {ready.length} item(ns) ao diário
+                {m.addButton(ready.length)}
               </button>
             </fieldset>
           ) : null}

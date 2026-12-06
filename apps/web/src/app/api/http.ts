@@ -1,9 +1,15 @@
 import "server-only";
 import { getRuntime, hasRole, sessionUser } from "@/server/runtime";
 import type { Role, Runtime, SessionUser } from "@/server/runtime";
+import { apiErrorCode } from "@/i18n/api-errors";
 
 /** Respostas JSON sem cache (dados pessoais nunca devem ficar em caches intermediários). */
 export function json(body: unknown, status = 200): Response {
+  // Erros ganham um código estável para o navegador traduzir (veja i18n/api-errors.ts).
+  if (body && typeof body === "object" && "error" in body && !("code" in body)) {
+    const code = apiErrorCode((body as { error: unknown }).error);
+    if (code) body = { ...body, code };
+  }
   return Response.json(body, {
     status,
     headers: { "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" },

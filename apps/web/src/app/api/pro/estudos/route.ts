@@ -1,5 +1,6 @@
 import { createStudy, listOwnStudies, studyInputSchema } from "@/server/research-service";
 import { json, readJson, withUser } from "../../http";
+import { API_ERRORS } from "@/i18n/api-errors";
 
 export const dynamic = "force-dynamic";
 
@@ -18,7 +19,7 @@ export function POST(request: Request) {
     async ({ rt, user }) => {
       const parsed = studyInputSchema.safeParse(await readJson(request));
       if (!parsed.success) {
-        return json({ error: parsed.error.issues[0]?.message ?? "Dados inválidos." }, 400);
+        return json({ error: API_ERRORS.invalidStudy }, 400);
       }
       const study = await createStudy(rt.db, user.id, parsed.data);
       await rt.audit("STUDY_CREATE", user.id);
