@@ -26,5 +26,8 @@
   [ASSISTENTE.md](ASSISTENTE.md).
 - ✓ Auditoria WCAG 2.2 AA automática com axe/Playwright no CI (desktop e celular).
 - ✓ PWA: instalável e funciona sem internet (páginas e arquivos estáticos em cache; API nunca).
-- Pendentes: auditoria manual com leitor de tela (NVDA/TalkBack), axe nas telas Pro
-  autenticadas, i18n.
+- ✓ Interface em português, inglês e espanhol ([IDIOMAS.md](IDIOMAS.md)).
+- ✓ axe também nas telas Pro com login e teste de estrutura para leitor de tela no CI
+  ([ACESSIBILIDADE.md](ACESSIBILIDADE.md)).
+- Pendente: rodada manual com NVDA/TalkBack seguindo o roteiro, idealmente com pessoas
+  que usam leitor de tela; nomes de alimentos em outros idiomas (exige tabela traduzida).

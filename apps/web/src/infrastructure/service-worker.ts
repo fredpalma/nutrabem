@@ -1,3 +1,5 @@
+import { DEFAULT_LOCALE, LOCALES, localePath } from "@/i18n/config";
+
 /**
  * Fonte do service worker. O app já guarda os dados no navegador (localStorage); o SW só
  * guarda o "esqueleto" (páginas e arquivos estáticos) para abrir sem internet.
@@ -5,7 +7,7 @@
  * Nunca guarda respostas de /api (sessão, estado cifrado, exportações) nem das áreas Pro,
  * para não deixar dados de saúde de terceiros no cache do aparelho.
  */
-export const APP_SHELL = [
+const SHELL_PATHS = [
   "/",
   "/diario",
   "/iqd",
@@ -18,6 +20,12 @@ export const APP_SHELL = [
   "/offline",
 ] as const;
 
+/** Páginas guardadas na instalação, em todos os idiomas (/diario, /en/diario, /es/diario…). */
+export const APP_SHELL: readonly string[] = LOCALES.flatMap((l) =>
+  SHELL_PATHS.map((p) => localePath(l, p)),
+);
+
+/** Caminhos (sem o prefixo de idioma) que nunca vão para o cache. */
 export const NEVER_CACHE = ["/api/", "/pro", "/entrar", "/recuperar-senha", "/redefinir-senha"];
 
 export function serviceWorkerSource(version: string): string {
@@ -27,11 +35,13 @@ const VERSION = ${JSON.stringify(safeVersion)};
 const CACHE = "nutrabem-" + VERSION;
 const SHELL = ${JSON.stringify(APP_SHELL)};
 const NEVER = ${JSON.stringify(NEVER_CACHE)};
+const LOCALE_PREFIX = /^\\/(${LOCALES.filter((l) => l !== DEFAULT_LOCALE).join("|")})(?=\\/|$)/;
 const STATIC_RE = /\\/_next\\/static\\/[^"'\\s)\\\\]+/g;
 
 function neverCache(url) {
+  const path = url.pathname.replace(LOCALE_PREFIX, "") || "/";
   return NEVER.some((p) =>
-    p.endsWith("/") ? url.pathname.startsWith(p) : url.pathname === p || url.pathname.startsWith(p + "/"));
+    p.endsWith("/") ? path.startsWith(p) : path === p || path.startsWith(p + "/"));
 }
 
 self.addEventListener("install", (event) => {

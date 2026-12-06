@@ -17,7 +17,7 @@ import {
   OfflineError,
   saveSyncMeta,
 } from "@/infrastructure/sync-transport";
-import type { AccountStatus, SyncTransport } from "@/infrastructure/sync-transport";
+import type { AccountStatus, AuthErrorCode, SyncTransport } from "@/infrastructure/sync-transport";
 import { DEMO_COMBOS } from "@/data/demo-combos";
 import { EMPTY_STATE } from "./diary";
 import type { Deps } from "./diary";
@@ -59,7 +59,7 @@ interface StoreValue {
   refreshAccount(): Promise<void>;
   resolveConflict(keep: "este_dispositivo" | "servidor"): void;
   signOut(): Promise<void>;
-  deleteAccount(password: string): Promise<string | null>;
+  deleteAccount(password: string): Promise<AuthErrorCode | null>;
   readonly transport: SyncTransport | null;
 }
 
@@ -320,13 +320,13 @@ export function AppStoreProvider({
 
   const deleteAccount = useCallback<StoreValue["deleteAccount"]>(
     async (password) => {
-      if (!transport) return "Sincronização indisponível.";
+      if (!transport) return "SYNC_UNAVAILABLE";
       if (timerRef.current) clearTimeout(timerRef.current);
-      let error: string | null;
+      let error: AuthErrorCode | null;
       try {
         error = await transport.deleteAccount(password);
       } catch {
-        return "Sem conexão. Tente de novo quando estiver on-line.";
+        return "OFFLINE";
       }
       if (error) return error;
       userRef.current = null;

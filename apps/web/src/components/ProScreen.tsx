@@ -2,11 +2,12 @@
 
 import { useCallback, useEffect, useState } from "react";
 import type { FormEvent } from "react";
-import Link from "next/link";
 import { useAppStore } from "@/application/store";
 import { api } from "@/infrastructure/api";
 import { card, input, primary } from "./ui";
 import { ScrollRegion } from "./ScrollRegion";
+import { Link } from "@/i18n/Link";
+import { useI18n } from "@/i18n/I18nProvider";
 
 interface Patient {
   readonly linkId: string;
@@ -23,9 +24,13 @@ interface StudyRow {
   readonly withdrawn: number;
 }
 
-const fmt = (iso: string) => new Date(iso).toLocaleDateString("pt-BR");
+function usePro() {
+  const { t, locale } = useI18n();
+  return { t, m: t.pro, fmt: (iso: string) => new Date(iso).toLocaleDateString(locale) };
+}
 
 function Patients() {
+  const { m, fmt } = usePro();
   const [patients, setPatients] = useState<Patient[]>([]);
   const [invite, setInvite] = useState<{ code: string; expiresAt: string } | null>(null);
   const [error, setError] = useState("");
@@ -51,35 +56,32 @@ function Patients() {
   return (
     <section className={card} aria-labelledby="pacientes">
       <h2 id="pacientes" className="text-lg font-semibold">
-        Pacientes
+        {m.patients}
       </h2>
-      <p className="text-sm text-stone-700">
-        Gere um código e entregue ao paciente. Ele o informa em “Meus dados” e o vínculo é criado
-        com o consentimento dele. Cada código vale uma vez, por 7 dias.
-      </p>
+      <p className="text-sm text-stone-700">{m.patientsBody}</p>
       <button type="button" onClick={() => void newInvite()} className={primary}>
-        Gerar código de vínculo
+        {m.newInvite}
       </button>
       {invite ? (
         <p role="status" className="rounded-md bg-brand-50 p-3">
-          Código: <strong className="font-mono text-lg tracking-widest">{invite.code}</strong>{" "}
-          (válido até {fmt(invite.expiresAt)})
+          {m.code} <strong className="font-mono text-lg tracking-widest">{invite.code}</strong> (
+          {m.validUntil(fmt(invite.expiresAt))})
         </p>
       ) : null}
       {patients.length === 0 ? (
-        <p className="text-sm text-stone-600">Nenhum paciente vinculado ainda.</p>
+        <p className="text-sm text-stone-600">{m.noPatients}</p>
       ) : (
         <ul className="divide-y divide-stone-200">
           {patients.map((p) => (
             <li key={p.linkId} className="flex flex-wrap items-center justify-between gap-2 py-2">
               <span>
-                {p.patient} <span className="text-sm text-stone-600">desde {fmt(p.since)}</span>
+                {p.patient} <span className="text-sm text-stone-600">{m.since(fmt(p.since))}</span>
               </span>
               <Link
                 href={`/pro/paciente?vinculo=${encodeURIComponent(p.linkId)}`}
                 className="text-brand-700 underline"
               >
-                Ver registros e prescrever
+                {m.viewPatient}
               </Link>
             </li>
           ))}
@@ -92,23 +94,15 @@ function Patients() {
   );
 }
 
-const TERM_TEMPLATE = `Você está sendo convidado(a) a participar da pesquisa "...", aprovada pelo Comitê de Ética em Pesquisa (CAAE ...).
-
-Objetivo: ...
-O que acontece se você participar: seus registros no NutraBem serão usados de forma pseudonimizada (sem nome nem e-mail): código de participante, sexo, faixa etária, classe de IMC e totais diários de energia, nutrientes e Índice de Qualidade da Dieta, a partir da data em que você aceitar.
-Riscos e benefícios: ...
-Sua participação é voluntária. Você pode desistir a qualquer momento em "Meus dados", sem qualquer prejuízo; a partir daí seus dados deixam de ser exportados.
-Contato do pesquisador responsável: ...
-Contato do CEP: ...`;
-
 function Studies() {
+  const { m } = usePro();
   const [studies, setStudies] = useState<StudyRow[]>([]);
   const [form, setForm] = useState({
     title: "",
     description: "",
     protocolCode: "",
     termVersion: "1.0",
-    termText: TERM_TEMPLATE,
+    termText: m.termTemplate,
   });
   const [msg, setMsg] = useState<{ kind: "ok" | "erro"; text: string } | null>(null);
 
@@ -132,7 +126,7 @@ function Studies() {
     };
     const r = await api<{ inviteCode: string }>("/api/pro/estudos", { method: "POST", body });
     if (!r.ok) return setMsg({ kind: "erro", text: r.error });
-    setMsg({ kind: "ok", text: `Estudo criado. Código de convite: ${r.data.inviteCode}` });
+    setMsg({ kind: "ok", text: m.studyCreated(r.data.inviteCode) });
     setForm((f) => ({ ...f, title: "", description: "", protocolCode: "" }));
     await load();
   };
@@ -145,28 +139,28 @@ function Studies() {
   return (
     <section className={card} aria-labelledby="estudos">
       <h2 id="estudos" className="text-lg font-semibold">
-        Estudos
+        {m.studies}
       </h2>
       {studies.length > 0 ? (
-        <ScrollRegion label="Tabela de estudos">
+        <ScrollRegion label={m.studiesRegion}>
           <table className="w-full text-left text-sm">
-            <caption className="sr-only">Seus estudos</caption>
+            <caption className="sr-only">{m.studiesCaption}</caption>
             <thead>
               <tr className="border-b border-stone-300">
                 <th scope="col" className="py-1 pr-2">
-                  Estudo
+                  {m.study}
                 </th>
                 <th scope="col" className="py-1 pr-2">
-                  Convite
+                  {m.invite}
                 </th>
                 <th scope="col" className="py-1 pr-2">
-                  Ativos
+                  {m.active}
                 </th>
                 <th scope="col" className="py-1 pr-2">
-                  Desistências
+                  {m.withdrawn}
                 </th>
                 <th scope="col" className="py-1">
-                  Exportar (CSV)
+                  {m.export}
                 </th>
               </tr>
             </thead>
@@ -176,7 +170,8 @@ function Studies() {
                   <td className="py-1 pr-2">
                     {s.title}
                     <span className="block text-xs text-stone-600">
-                      {s.protocolCode ? `CAAE ${s.protocolCode} · ` : ""}termo v{s.termVersion}
+                      {s.protocolCode ? `CAAE ${s.protocolCode} · ` : ""}
+                      {m.termV(s.termVersion)}
                     </span>
                   </td>
                   <td className="py-1 pr-2 font-mono">{s.inviteCode}</td>
@@ -187,13 +182,15 @@ function Studies() {
                       href={`/api/pro/estudos/${s.id}/exportar?arquivo=participantes`}
                       className="text-brand-700 underline"
                     >
-                      participantes<span className="sr-only"> de {s.title}</span>
+                      {m.participantsFile}
+                      <span className="sr-only"> {m.of(s.title)}</span>
                     </a>
                     <a
                       href={`/api/pro/estudos/${s.id}/exportar?arquivo=dias`}
                       className="text-brand-700 underline"
                     >
-                      dias<span className="sr-only"> de {s.title}</span>
+                      {m.daysFile}
+                      <span className="sr-only"> {m.of(s.title)}</span>
                     </a>
                   </td>
                 </tr>
@@ -203,32 +200,32 @@ function Studies() {
         </ScrollRegion>
       ) : null}
       <details className="rounded-md border border-stone-200 p-3">
-        <summary className="cursor-pointer font-semibold">Criar estudo</summary>
+        <summary className="cursor-pointer font-semibold">{m.createStudy}</summary>
         <form onSubmit={(e) => void create(e)} className="mt-3 space-y-3">
           <label className="block text-sm font-medium">
-            Título
+            {m.titleField}
             <input required minLength={3} {...field("title")} className={input} />
           </label>
           <label className="block text-sm font-medium">
-            Descrição para o participante
+            {m.description}
             <textarea rows={2} {...field("description")} className={input} />
           </label>
           <div className="grid gap-3 sm:grid-cols-2">
             <label className="block text-sm font-medium">
-              Protocolo CEP/CAAE
+              {m.protocol}
               <input {...field("protocolCode")} className={input} />
             </label>
             <label className="block text-sm font-medium">
-              Versão do termo
+              {m.termVersion}
               <input required {...field("termVersion")} className={input} />
             </label>
           </div>
           <label className="block text-sm font-medium">
-            Termo de Consentimento Livre e Esclarecido (texto integral)
+            {m.termText}
             <textarea required rows={10} {...field("termText")} className={input} />
           </label>
           <button type="submit" className={primary}>
-            Criar estudo
+            {m.createStudy}
           </button>
         </form>
       </details>
@@ -238,24 +235,21 @@ function Studies() {
       >
         {msg?.text ?? ""}
       </p>
-      <p className="text-xs text-stone-600">
-        As exportações trazem só o código do participante, sexo, faixa etária, classe de IMC e
-        totais diários calculados pelo motor determinístico (com a versão do motor e dos
-        parâmetros). Quem desiste sai das exportações.
-      </p>
+      <p className="text-xs text-stone-600">{m.exportNote}</p>
     </section>
   );
 }
 
 export function ProScreen() {
   const { account, status } = useAppStore();
-  if (status !== "pronto") return <p role="status">Carregando…</p>;
+  const { t, m } = usePro();
+  if (status !== "pronto") return <p role="status">{t.common.loading}</p>;
   if (!account.email || account.role === "USUARIO") {
     return (
       <p className={card}>
-        Área para profissionais e pesquisadores. Peça ao administrador para habilitar sua conta.{" "}
+        {m.restricted}{" "}
         <Link href="/entrar" className="text-brand-700 underline">
-          Entrar
+          {t.sync.signIn}
         </Link>
       </p>
     );
@@ -267,8 +261,8 @@ export function ProScreen() {
       {pro ? <Patients /> : null}
       {research ? <Studies /> : null}
       <p className="text-sm text-stone-600">
-        <span className="sr-only">Observação: </span>
-        Os cálculos exibidos aqui vêm do mesmo motor determinístico do app; nada é calculado por IA.
+        <span className="sr-only">{m.note} </span>
+        {m.noAi}
       </p>
     </div>
   );

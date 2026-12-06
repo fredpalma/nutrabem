@@ -13,10 +13,11 @@ import {
 } from "@/application/diary";
 import { useAppStore } from "@/application/store";
 import type { DiaryEntry, IsoDate, MealType } from "@/application/types";
-import { defaultQuantity, fmt } from "@/lib/format";
+import { defaultQuantity } from "@/lib/format";
 import { ComboPicker } from "./ComboPicker";
 import { FoodSearch } from "./FoodSearch";
 import { QuantityEditor } from "./QuantityEditor";
+import { useI18n } from "@/i18n/I18nProvider";
 
 function entryKcal(food: Food, e: DiaryEntry): number {
   try {
@@ -42,6 +43,8 @@ export function MealSection({
   foodsById: ReadonlyMap<string, Food>;
 }) {
   const { state, dispatch } = useAppStore();
+  const { t, fmt, fmtDate } = useI18n();
+  const m = t.meal;
   const headingId = `refeicao-${meal}`;
   const total = entries.reduce((s, e) => {
     const f = foodsById.get(e.foodId);
@@ -64,9 +67,7 @@ export function MealSection({
       </div>
 
       {entries.length === 0 ? (
-        <p className="mt-2 text-sm text-stone-500">
-          Nada registrado ainda. Que tal começar por aqui?
-        </p>
+        <p className="mt-2 text-sm text-stone-500">{m.empty}</p>
       ) : (
         <ul className="mt-3 divide-y divide-stone-100">
           {entries.map((e) => {
@@ -87,8 +88,8 @@ export function MealSection({
                 />
                 <button
                   type="button"
-                  onClick={() => dispatch((s) => removeEntry(s, e.id), `${food.name} removido.`)}
-                  aria-label={`Remover ${food.name}`}
+                  onClick={() => dispatch((s) => removeEntry(s, e.id), m.removed(food.name))}
+                  aria-label={m.remove(food.name)}
                   className="rounded px-2 py-1 text-stone-500 hover:bg-stone-100 hover:text-stone-800"
                 >
                   ✕
@@ -108,7 +109,7 @@ export function MealSection({
             dispatch(
               (s, deps) =>
                 addEntry(s, { date, meal, foodId: food.id, quantity: defaultQuantity(food) }, deps),
-              `${food.name} adicionado.`,
+              m.added(food.name),
             )
           }
         />
@@ -119,7 +120,7 @@ export function MealSection({
           onApply={(combo, items) =>
             dispatch(
               (s, deps) => applyCombo(s, combo, { date, meal }, items, deps),
-              `Combo “${combo.name}” adicionado.`,
+              m.comboAdded(combo.name),
             )
           }
         />
@@ -132,10 +133,10 @@ export function MealSection({
                 dispatch((s, deps) => {
                   const copied = duplicate(s, { date: yesterday, meal }, date, deps);
                   return copied;
-                }, `${label} de ontem copiado.`)
+                }, m.yesterdayCopied(label))
               }
             >
-              Repetir {label.toLowerCase()} de ontem
+              {m.repeatYesterday(label)}
             </button>
           )}
           {entries.length > 0 && (
@@ -145,17 +146,12 @@ export function MealSection({
               onClick={() =>
                 dispatch(
                   (s, deps) =>
-                    saveMealAsCombo(
-                      s,
-                      { date, meal },
-                      `${label} de ${date.split("-").reverse().join("/")}`,
-                      deps,
-                    ),
-                  "Refeição salva como combo.",
+                    saveMealAsCombo(s, { date, meal }, m.comboName(label, fmtDate(date)), deps),
+                  m.savedAsCombo,
                 )
               }
             >
-              Salvar como combo
+              {m.saveAsCombo}
             </button>
           )}
         </div>

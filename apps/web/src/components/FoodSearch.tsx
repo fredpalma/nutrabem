@@ -4,6 +4,7 @@ import { useId, useMemo, useState } from "react";
 import type { Food } from "@nutrabem/core";
 import { searchFoods } from "@/application/diary";
 import type { AppState } from "@/application/types";
+import { useI18n } from "@/i18n/I18nProvider";
 
 /** Busca tolerante a acentos; sem texto, mostra recentes/frequentes. */
 export function FoodSearch({
@@ -18,6 +19,8 @@ export function FoodSearch({
   mealLabel: string;
 }) {
   const id = useId();
+  const { t } = useI18n();
+  const m = t.foodSearch;
   const [query, setQuery] = useState("");
   const results = useMemo(
     () => searchFoods(foods, query, usage, query.trim() === "" ? 6 : 8),
@@ -28,21 +31,21 @@ export function FoodSearch({
   return (
     <div className="space-y-2">
       <label htmlFor={id} className="text-sm font-medium text-stone-700">
-        Adicionar alimento em {mealLabel}
+        {m.label(mealLabel)}
       </label>
       <input
         id={id}
         type="search"
         value={query}
         onChange={(e) => setQuery(e.target.value)}
-        placeholder="Ex.: arroz, feijão, banana…"
+        placeholder={m.placeholder}
         autoComplete="off"
         className="w-full rounded-md border border-stone-300 px-3 py-2"
       />
       {results.length > 0 ? (
         <div>
-          {showingRecent && <p className="text-xs text-stone-500">Recentes e frequentes</p>}
-          <ul className="mt-1 flex flex-wrap gap-2" aria-label="Resultados da busca">
+          {showingRecent && <p className="text-xs text-stone-500">{m.recent}</p>}
+          <ul className="mt-1 flex flex-wrap gap-2" aria-label={m.results}>
             {results.map((f) => (
               <li key={f.id}>
                 <button
@@ -60,11 +63,7 @@ export function FoodSearch({
           </ul>
         </div>
       ) : (
-        !showingRecent && (
-          <p className="text-sm text-stone-600">
-            Nenhum alimento encontrado para “{query}”. Tente outro termo.
-          </p>
-        )
+        !showingRecent && <p className="text-sm text-stone-600">{m.none(query)}</p>
       )}
     </div>
   );

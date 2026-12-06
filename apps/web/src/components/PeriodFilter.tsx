@@ -1,5 +1,7 @@
 "use client";
 
+import { useI18n } from "@/i18n/I18nProvider";
+
 export const PERIOD_PRESETS = [7, 30, 90] as const;
 export type PeriodPreset = (typeof PERIOD_PRESETS)[number];
 
@@ -11,9 +13,10 @@ export function PeriodFilter({
   value: PeriodPreset;
   onChange: (v: PeriodPreset) => void;
 }) {
+  const { t } = useI18n();
   return (
     <fieldset className="flex flex-wrap items-center gap-2">
-      <legend className="sr-only">Período</legend>
+      <legend className="sr-only">{t.period.legend}</legend>
       {PERIOD_PRESETS.map((n) => (
         <label
           key={n}
@@ -27,7 +30,8 @@ export function PeriodFilter({
             onChange={() => onChange(n)}
             className="sr-only"
           />
-          {value === n ? "✓ " : ""}Últimos {n} dias
+          {value === n ? "✓ " : ""}
+          {t.period.lastDays(n)}
         </label>
       ))}
     </fieldset>

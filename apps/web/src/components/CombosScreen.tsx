@@ -15,32 +15,32 @@ import { defaultQuantity } from "@/lib/format";
 import { FoodSearch } from "./FoodSearch";
 import { QuantityEditor } from "./QuantityEditor";
 import { StatusGate } from "./StatusGate";
+import { useI18n } from "@/i18n/I18nProvider";
 
 export function CombosScreen() {
   const { state, dispatch } = useAppStore();
+  const { t } = useI18n();
+  const m = t.combos;
   const catalog = useCatalog();
   const usage = comboUsage(state);
   const combos = [...state.combos].sort((a, b) => (usage[b.id] ?? 0) - (usage[a.id] ?? 0));
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-bold">Combos</h1>
-      <p className="text-stone-700">
-        Combos são refeições prontas para inserir com um clique no diário. Crie um a partir de
-        qualquer refeição (“Salvar como combo”) e ajuste aqui.
-      </p>
+      <h1 className="text-2xl font-bold">{m.title}</h1>
+      <p className="text-stone-700">{m.intro}</p>
       <StatusGate>
-        {combos.length === 0 && <p className="text-stone-600">Você ainda não tem combos.</p>}
+        {combos.length === 0 && <p className="text-stone-600">{m.none}</p>}
         <ul className="space-y-4">
           {combos.map((c) => (
             <li key={c.id}>
               <section
-                aria-label={`Combo ${c.name}`}
+                aria-label={m.comboLabel(c.name)}
                 className="space-y-3 rounded-xl border border-stone-200 bg-white p-4"
               >
                 <div className="flex flex-wrap items-end gap-3">
                   <label className="flex-1 text-sm font-medium">
-                    Nome
+                    {m.name}
                     <input
                       defaultValue={c.name}
                       onBlur={(e) => dispatch((s) => renameCombo(s, c.id, e.target.value))}
@@ -48,7 +48,7 @@ export function CombosScreen() {
                     />
                   </label>
                   <label className="text-sm font-medium">
-                    Refeição sugerida
+                    {m.meal}
                     <select
                       value={c.defaultMeal ?? ""}
                       onChange={(e) =>
@@ -62,25 +62,24 @@ export function CombosScreen() {
                       }
                       className="mt-1 block rounded-md border border-stone-300 px-2 py-2"
                     >
-                      <option value="">Qualquer refeição</option>
+                      <option value="">{m.anyMeal}</option>
                       {MEALS.map((m) => (
                         <option key={m.id} value={m.id}>
-                          {m.label}
+                          {t.meals[m.id]}
                         </option>
                       ))}
                     </select>
                   </label>
                   <span className="text-sm text-stone-600">
-                    {c.origin === "prescricao" ? "Prescrição · " : ""}usado {usage[c.id] ?? 0}×
+                    {c.origin === "prescricao" ? m.prescribed : ""}
+                    {m.used(usage[c.id] ?? 0)}
                   </span>
                   <button
                     type="button"
-                    onClick={() =>
-                      dispatch((s) => deleteCombo(s, c.id), `Combo “${c.name}” excluído.`)
-                    }
+                    onClick={() => dispatch((s) => deleteCombo(s, c.id), m.deleted(c.name))}
                     className="rounded-md border border-stone-300 px-3 py-2 text-sm hover:bg-stone-100"
                   >
-                    Excluir
+                    {m.delete}
                   </button>
                 </div>
                 <ul className="divide-y divide-stone-100">
@@ -108,7 +107,7 @@ export function CombosScreen() {
                         />
                         <button
                           type="button"
-                          aria-label={`Remover ${food.name} do combo`}
+                          aria-label={m.removeItem(food.name)}
                           className="px-2 text-stone-500 hover:text-stone-800"
                           onClick={() =>
                             dispatch(
@@ -118,7 +117,7 @@ export function CombosScreen() {
                                   c.id,
                                   c.items.filter((_, i) => i !== idx),
                                 ),
-                              `${food.name} removido do combo.`,
+                              m.itemRemoved(food.name),
                             )
                           }
                         >

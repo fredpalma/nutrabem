@@ -5,6 +5,7 @@ import type { FormEvent } from "react";
 import { useAppStore } from "@/application/store";
 import { api } from "@/infrastructure/api";
 import { card, input, primary, secondary } from "./ui";
+import { useI18n } from "@/i18n/I18nProvider";
 
 interface Professional {
   readonly linkId: string;
@@ -26,11 +27,12 @@ interface StudyInfo {
   readonly termText: string;
 }
 
-const fmt = (iso: string) => new Date(iso).toLocaleDateString("pt-BR");
-
 /** Compartilhar com profissional e participar de pesquisas: sempre opt-in e revogável. */
 export function SharingSection() {
   const { account } = useAppStore();
+  const { t, locale } = useI18n();
+  const m = t.sharing;
+  const fmt = (iso: string) => new Date(iso).toLocaleDateString(locale);
   const [pros, setPros] = useState<Professional[]>([]);
   const [studies, setStudies] = useState<MyStudy[]>([]);
   const [proCode, setProCode] = useState("");
@@ -71,7 +73,7 @@ export function SharingSection() {
       const r = await api("/api/compartilhamento", { method: "POST", body: { code: proCode } });
       if (r.ok) setProCode("");
       return r.ok ? null : r.error;
-    }, "Pronto: o profissional agora vê seus registros e pode enviar prescrições.");
+    }, m.linked);
   };
 
   const lookupStudy = (e: FormEvent) => {
@@ -83,12 +85,12 @@ export function SharingSection() {
       setAgree(false);
       setStudy(r.ok ? r.data.study : null);
       return r.ok ? null : r.error;
-    }, "Leia o termo abaixo antes de decidir.");
+    }, m.readTerm);
   };
 
   const joinStudy = () =>
     void run(async () => {
-      if (!study) return "Estudo não carregado.";
+      if (!study) return m.notLoaded;
       const r = await api<{ participantCode: string }>("/api/pesquisa", {
         method: "POST",
         body: { code: studyCode, termVersion: study.termVersion },
@@ -98,20 +100,16 @@ export function SharingSection() {
         setStudyCode("");
       }
       return r.ok ? null : r.error;
-    }, "Você entrou no estudo. Obrigado por contribuir com a pesquisa!");
+    }, m.joined);
 
   return (
     <>
       <section id="profissional" className={card}>
-        <h2 className="text-lg font-semibold">Compartilhar com nutricionista</h2>
-        <p className="text-sm text-stone-700">
-          Com o código que o profissional lhe passar, ele poderá ver seu diário, seu IQD e seu
-          perfil, e enviar combos e metas (que você aceita ou recusa). Você pode encerrar o
-          compartilhamento a qualquer momento.
-        </p>
+        <h2 className="text-lg font-semibold">{m.proTitle}</h2>
+        <p className="text-sm text-stone-700">{m.proBody}</p>
         <form onSubmit={linkPro} className="flex flex-wrap items-end gap-2">
           <label className="text-sm font-medium">
-            Código do profissional
+            {m.proCode}
             <input
               value={proCode}
               onChange={(e) => setProCode(e.target.value)}
@@ -120,7 +118,7 @@ export function SharingSection() {
             />
           </label>
           <button type="submit" disabled={busy || proCode.trim().length < 6} className={primary}>
-            Compartilhar
+            {m.share}
           </button>
         </form>
         {pros.length > 0 ? (
@@ -128,7 +126,7 @@ export function SharingSection() {
             {pros.map((p) => (
               <li key={p.linkId} className="flex flex-wrap items-center justify-between gap-2 py-2">
                 <span>
-                  <strong>{p.professional}</strong> desde {fmt(p.since)}
+                  <strong>{p.professional}</strong> {m.since(fmt(p.since))}
                 </span>
                 <button
                   type="button"
@@ -140,10 +138,10 @@ export function SharingSection() {
                         method: "DELETE",
                       });
                       return r.ok ? null : r.error;
-                    }, "Compartilhamento encerrado.")
+                    }, m.stopped)
                   }
                 >
-                  Parar de compartilhar
+                  {m.stop}
                 </button>
               </li>
             ))}
@@ -152,15 +150,11 @@ export function SharingSection() {
       </section>
 
       <section id="pesquisa" className={card}>
-        <h2 className="text-lg font-semibold">Participar de pesquisa</h2>
-        <p className="text-sm text-stone-700">
-          Pesquisadores recebem apenas um código de participante, faixa etária, sexo, classe de IMC
-          e os totais diários calculados (nutrientes e IQD), sem e-mail nem nome. Você pode sair
-          quando quiser; seus dados deixam de entrar nas exportações.
-        </p>
+        <h2 className="text-lg font-semibold">{m.researchTitle}</h2>
+        <p className="text-sm text-stone-700">{m.researchBody}</p>
         <form onSubmit={lookupStudy} className="flex flex-wrap items-end gap-2">
           <label className="text-sm font-medium">
-            Código do estudo
+            {m.studyCode}
             <input
               value={studyCode}
               onChange={(e) => setStudyCode(e.target.value)}
@@ -173,19 +167,17 @@ export function SharingSection() {
             disabled={busy || studyCode.trim().length < 6}
             className={secondary}
           >
-            Ver estudo e termo
+            {m.viewStudy}
           </button>
         </form>
         {study ? (
           <div className="space-y-2 rounded-md border border-stone-300 p-3">
             <h3 className="font-semibold">{study.title}</h3>
             {study.protocolCode ? (
-              <p className="text-sm">Protocolo (CEP/CAAE): {study.protocolCode}</p>
+              <p className="text-sm">{m.protocol(study.protocolCode)}</p>
             ) : null}
             {study.description ? <p className="text-sm">{study.description}</p> : null}
-            <h4 className="text-sm font-semibold">
-              Termo de Consentimento Livre e Esclarecido (versão {study.termVersion})
-            </h4>
+            <h4 className="text-sm font-semibold">{m.term(study.termVersion)}</h4>
             <div className="whitespace-pre-wrap rounded bg-stone-50 p-2 text-sm">
               {study.termText}
             </div>
@@ -196,7 +188,7 @@ export function SharingSection() {
                 onChange={(e) => setAgree(e.target.checked)}
                 className="mt-1"
               />
-              Li o termo e concordo em participar deste estudo.
+              {m.agree}
             </label>
             <div className="flex gap-2">
               <button
@@ -205,10 +197,10 @@ export function SharingSection() {
                 onClick={joinStudy}
                 className={primary}
               >
-                Participar
+                {m.join}
               </button>
               <button type="button" onClick={() => setStudy(null)} className={secondary}>
-                Não participar
+                {m.decline}
               </button>
             </div>
           </div>
@@ -221,7 +213,7 @@ export function SharingSection() {
                 className="flex flex-wrap items-center justify-between gap-2 py-2"
               >
                 <span>
-                  <strong>{s.title}</strong> · seu código: {s.participantCode}
+                  <strong>{s.title}</strong> · {m.yourCode(s.participantCode)}
                 </span>
                 <button
                   type="button"
@@ -231,10 +223,10 @@ export function SharingSection() {
                     void run(async () => {
                       const r = await api(`/api/pesquisa/${s.studyId}`, { method: "DELETE" });
                       return r.ok ? null : r.error;
-                    }, "Você saiu do estudo e retirou o consentimento.")
+                    }, m.left)
                   }
                 >
-                  Sair do estudo
+                  {m.leave}
                 </button>
               </li>
             ))}

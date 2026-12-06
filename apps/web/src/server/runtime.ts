@@ -6,7 +6,7 @@ import type { PrismaClient } from "@nutrabem/db";
 import { actorHash } from "./crypto";
 import { readServerConfig } from "./env";
 import type { ServerConfig } from "./env";
-import { createSmtpMailer, resetPasswordEmail } from "./mailer";
+import { createSmtpMailer, localeOfResetUrl, resetPasswordEmail } from "./mailer";
 import type { Mailer } from "./mailer";
 import { PrismaStateStore } from "./prisma-state-store";
 import type { StateDeps } from "./state-service";
@@ -47,7 +47,7 @@ function createAuth(cfg: ServerConfig, db: PrismaClient, mailer: Mailer | null) 
               try {
                 await mailer.send({
                   to: user.email,
-                  ...resetPasswordEmail(url, RESET_TOKEN_MINUTES),
+                  ...resetPasswordEmail(url, RESET_TOKEN_MINUTES, localeOfResetUrl(url)),
                 });
               } catch {
                 // Sem detalhes (evita PII em log); a resposta ao cliente é sempre a mesma.

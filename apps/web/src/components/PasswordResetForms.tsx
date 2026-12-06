@@ -2,9 +2,10 @@
 
 import { useState } from "react";
 import type { FormEvent } from "react";
-import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useAppStore } from "@/application/store";
+import { Link } from "@/i18n/Link";
+import { useI18n } from "@/i18n/I18nProvider";
 
 const input =
   "mt-1 w-full rounded-md border border-stone-300 px-3 py-2 focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-600/30";
@@ -14,6 +15,8 @@ const button =
 /** Pede o link por e-mail. A resposta é a mesma exista ou não a conta (sem enumeração). */
 export function RequestResetForm() {
   const { transport, account, status } = useAppStore();
+  const { t, href } = useI18n();
+  const m = t.reset;
   const [email, setEmail] = useState("");
   const [sent, setSent] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -22,8 +25,7 @@ export function RequestResetForm() {
   if (status === "pronto" && !account.passwordResetEnabled) {
     return (
       <p className="max-w-md rounded-md border border-stone-200 bg-white p-4 text-stone-700">
-        A recuperação de senha por e-mail não está ativa neste servidor. Fale com quem administra o
-        NutraBem.
+        {m.disabled}
       </p>
     );
   }
@@ -34,11 +36,11 @@ export function RequestResetForm() {
     setBusy(true);
     setError(null);
     try {
-      const err = await transport.requestPasswordReset(email.trim());
-      if (err) setError(err);
+      const err = await transport.requestPasswordReset(email.trim(), href("/redefinir-senha"));
+      if (err) setError(t.authErrors[err]);
       else setSent(true);
     } catch {
-      setError("Sem conexão com o servidor. Tente de novo.");
+      setError(t.authErrors.OFFLINE);
     } finally {
       setBusy(false);
     }
@@ -47,8 +49,7 @@ export function RequestResetForm() {
   if (sent) {
     return (
       <p role="status" className="max-w-md rounded-md border border-brand-600/30 bg-brand-50 p-4">
-        Se houver uma conta com este e-mail, enviamos um link para criar uma nova senha. Ele vale
-        por 60 minutos. Confira também a caixa de spam.
+        {m.sent}
       </p>
     );
   }
@@ -59,7 +60,7 @@ export function RequestResetForm() {
       className="max-w-md space-y-3 rounded-xl border border-stone-200 bg-white p-4"
     >
       <label className="block text-sm font-medium">
-        E-mail da conta
+        {m.accountEmail}
         <input
           type="email"
           autoComplete="email"
@@ -73,7 +74,7 @@ export function RequestResetForm() {
         {error ?? ""}
       </p>
       <button type="submit" disabled={busy || !email} className={button}>
-        {busy ? "Enviando…" : "Enviar link"}
+        {busy ? m.sending : m.send}
       </button>
     </form>
   );
@@ -82,6 +83,8 @@ export function RequestResetForm() {
 /** Define a nova senha a partir do link recebido (token na URL). */
 export function ResetPasswordForm() {
   const { transport } = useAppStore();
+  const { t } = useI18n();
+  const m = t.reset;
   const params = useSearchParams();
   const token = params.get("token");
   const invalid = params.get("error") === "INVALID_TOKEN" || !token;
@@ -94,9 +97,9 @@ export function ResetPasswordForm() {
   if (invalid) {
     return (
       <p role="alert" className="max-w-md rounded-md border border-amber-300 bg-amber-50 p-4">
-        Este link expirou ou já foi usado.{" "}
+        {m.expired}{" "}
         <Link href="/recuperar-senha" className="text-brand-700 underline">
-          Peça um novo
+          {m.askNew}
         </Link>
         .
       </p>
@@ -105,9 +108,9 @@ export function ResetPasswordForm() {
   if (done) {
     return (
       <p role="status" className="max-w-md rounded-md border border-brand-600/30 bg-brand-50 p-4">
-        Senha alterada. Por segurança, encerramos as sessões abertas.{" "}
+        {m.done}{" "}
         <Link href="/entrar" className="text-brand-700 underline">
-          Entrar com a nova senha
+          {m.signInNew}
         </Link>
         .
       </p>
@@ -117,16 +120,16 @@ export function ResetPasswordForm() {
   const submit = async (e: FormEvent) => {
     e.preventDefault();
     if (!transport || busy) return;
-    if (password.length < 10) return setError("A senha precisa ter ao menos 10 caracteres.");
-    if (password !== confirm) return setError("As duas senhas não são iguais.");
+    if (password.length < 10) return setError(t.authErrors.PASSWORD_TOO_SHORT);
+    if (password !== confirm) return setError(m.mismatch);
     setBusy(true);
     setError(null);
     try {
       const err = await transport.resetPassword(token, password);
-      if (err) setError(err);
+      if (err) setError(t.authErrors[err]);
       else setDone(true);
     } catch {
-      setError("Sem conexão com o servidor. Tente de novo.");
+      setError(t.authErrors.OFFLINE);
     } finally {
       setBusy(false);
     }
@@ -139,7 +142,7 @@ export function ResetPasswordForm() {
       className="max-w-md space-y-3 rounded-xl border border-stone-200 bg-white p-4"
     >
       <label className="block text-sm font-medium">
-        Nova senha (mínimo de 10 caracteres)
+        {m.newPassword}
         <input
           type="password"
           autoComplete="new-password"
@@ -150,7 +153,7 @@ export function ResetPasswordForm() {
         />
       </label>
       <label className="block text-sm font-medium">
-        Repita a nova senha
+        {m.repeat}
         <input
           type="password"
           autoComplete="new-password"
@@ -164,7 +167,7 @@ export function ResetPasswordForm() {
         {error ?? ""}
       </p>
       <button type="submit" disabled={busy} className={button}>
-        {busy ? "Salvando…" : "Salvar nova senha"}
+        {busy ? m.saving : m.save}
       </button>
     </form>
   );

@@ -2,7 +2,6 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import type { FormEvent } from "react";
-import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import type { Food } from "@nutrabem/core";
 import { normalize } from "@/application/diary";
@@ -11,9 +10,11 @@ import { MEALS } from "@/application/types";
 import type { MealType } from "@/application/types";
 import { TACO_FOODS } from "@/data/taco";
 import { api } from "@/infrastructure/api";
-import { fmt as formatNumber } from "@/lib/format";
 import { card, input, primary } from "./ui";
 import { ScrollRegion } from "./ScrollRegion";
+import type { Messages } from "@/i18n";
+import { Link } from "@/i18n/Link";
+import { useI18n } from "@/i18n/I18nProvider";
 
 interface Summary {
   readonly patient: string;
@@ -28,6 +29,7 @@ interface DraftItem {
 }
 
 function FoodPicker({ onPick }: { onPick: (f: Food) => void }) {
+  const { t } = useI18n();
   const [q, setQ] = useState("");
   const results = useMemo(() => {
     const n = normalize(q);
@@ -37,7 +39,7 @@ function FoodPicker({ onPick }: { onPick: (f: Food) => void }) {
   return (
     <div>
       <label className="block text-sm font-medium">
-        Buscar alimento (TACO)
+        {t.patient.searchFood}
         <input
           type="search"
           value={q}
@@ -69,6 +71,8 @@ function FoodPicker({ onPick }: { onPick: (f: Food) => void }) {
 }
 
 function PrescriptionForm({ linkId, onSent }: { linkId: string; onSent: () => void }) {
+  const { t } = useI18n();
+  const m = t.patient;
   const [kcal, setKcal] = useState("");
   const [note, setNote] = useState("");
   const [comboName, setComboName] = useState("");
@@ -85,7 +89,7 @@ function PrescriptionForm({ linkId, onSent }: { linkId: string; onSent: () => vo
         items.length > 0
           ? [
               {
-                name: comboName.trim() || "Combo prescrito",
+                name: comboName.trim() || m.defaultCombo,
                 ...(meal ? { defaultMeal: meal } : {}),
                 items: items.map((i) => ({ foodId: i.food.id, grams: i.grams })),
               },
@@ -97,7 +101,7 @@ function PrescriptionForm({ linkId, onSent }: { linkId: string; onSent: () => vo
       body,
     });
     if (!r.ok) return setMsg({ kind: "erro", text: r.error });
-    setMsg({ kind: "ok", text: "Prescrição enviada. O paciente vai revisar e decidir." });
+    setMsg({ kind: "ok", text: m.sent });
     setKcal("");
     setNote("");
     setComboName("");
@@ -108,10 +112,10 @@ function PrescriptionForm({ linkId, onSent }: { linkId: string; onSent: () => vo
   return (
     <form onSubmit={(e) => void submit(e)} className={card} aria-labelledby="prescrever">
       <h2 id="prescrever" className="text-lg font-semibold">
-        Enviar prescrição
+        {m.prescribeTitle}
       </h2>
       <label className="block text-sm font-medium">
-        Meta de energia (kcal/dia), opcional
+        {m.energy}
         <input
           type="number"
           inputMode="numeric"
@@ -123,10 +127,10 @@ function PrescriptionForm({ linkId, onSent }: { linkId: string; onSent: () => vo
         />
       </label>
       <fieldset className="space-y-2 rounded-md border border-stone-200 p-3">
-        <legend className="px-1 text-sm font-semibold">Combo (opcional)</legend>
+        <legend className="px-1 text-sm font-semibold">{m.combo}</legend>
         <div className="grid gap-2 sm:grid-cols-2">
           <label className="block text-sm font-medium">
-            Nome do combo
+            {m.comboName}
             <input
               value={comboName}
               onChange={(e) => setComboName(e.target.value)}
@@ -134,16 +138,16 @@ function PrescriptionForm({ linkId, onSent }: { linkId: string; onSent: () => vo
             />
           </label>
           <label className="block text-sm font-medium">
-            Refeição
+            {m.meal}
             <select
               value={meal}
               onChange={(e) => setMeal(e.target.value as MealType | "")}
               className={input}
             >
-              <option value="">Qualquer</option>
-              {MEALS.map((m) => (
-                <option key={m.id} value={m.id}>
-                  {m.label}
+              <option value="">{m.anyMeal}</option>
+              {MEALS.map((ml) => (
+                <option key={ml.id} value={ml.id}>
+                  {t.meals[ml.id]}
                 </option>
               ))}
             </select>
@@ -162,7 +166,7 @@ function PrescriptionForm({ linkId, onSent }: { linkId: string; onSent: () => vo
               <li key={it.food.id} className="flex flex-wrap items-center gap-2 text-sm">
                 <span className="min-w-48 flex-1">{it.food.name}</span>
                 <label className="flex items-center gap-1">
-                  <span className="sr-only">Gramas de {it.food.name}</span>
+                  <span className="sr-only">{m.gramsOf(it.food.name)}</span>
                   <input
                     type="number"
                     min={1}
@@ -184,7 +188,8 @@ function PrescriptionForm({ linkId, onSent }: { linkId: string; onSent: () => vo
                   onClick={() => setItems((xs) => xs.filter((x) => x.food.id !== it.food.id))}
                   className="text-red-800 underline"
                 >
-                  remover<span className="sr-only"> {it.food.name}</span>
+                  {m.remove}
+                  <span className="sr-only"> {it.food.name}</span>
                 </button>
               </li>
             ))}
@@ -192,7 +197,7 @@ function PrescriptionForm({ linkId, onSent }: { linkId: string; onSent: () => vo
         ) : null}
       </fieldset>
       <label className="block text-sm font-medium">
-        Mensagem ao paciente (opcional)
+        {m.note}
         <textarea
           rows={2}
           maxLength={1000}
@@ -202,7 +207,7 @@ function PrescriptionForm({ linkId, onSent }: { linkId: string; onSent: () => vo
         />
       </label>
       <button type="submit" disabled={!kcal.trim() && items.length === 0} className={primary}>
-        Enviar
+        {m.send}
       </button>
       <p
         role={msg?.kind === "erro" ? "alert" : "status"}
@@ -214,19 +219,21 @@ function PrescriptionForm({ linkId, onSent }: { linkId: string; onSent: () => vo
   );
 }
 
-const PROFILE_LABELS: [string, string][] = [
-  ["weightKg", "Peso (kg)"],
-  ["heightCm", "Altura (cm)"],
-  ["ageYears", "Idade"],
-  ["sex", "Sexo (equação)"],
-  ["bmi", "IMC"],
-  ["bmiCategory", "Classificação"],
-  ["energyTargetKcal", "Meta de energia (kcal)"],
-  ["energyTargetSource", "Origem da meta"],
-];
+const PROFILE_KEYS = [
+  "weightKg",
+  "heightCm",
+  "ageYears",
+  "sex",
+  "bmi",
+  "bmiCategory",
+  "energyTargetKcal",
+  "energyTargetSource",
+] as const;
 
 export function PatientScreen() {
   const linkId = useSearchParams().get("vinculo") ?? "";
+  const { t, fmt: formatNumber, fmtDate } = useI18n();
+  const m = t.patient;
   const [days, setDays] = useState(14);
   const [summary, setSummary] = useState<Summary | null>(null);
   const [error, setError] = useState("");
@@ -248,13 +255,23 @@ export function PatientScreen() {
       <p role="alert" className={card}>
         {error}{" "}
         <Link href="/pro" className="text-brand-700 underline">
-          Voltar
+          {m.back}
         </Link>
       </p>
     );
   }
-  if (!summary) return <p role="status">Carregando registros…</p>;
+  if (!summary) return <p role="status">{m.loading}</p>;
 
+  const profileValue = (k: (typeof PROFILE_KEYS)[number]): string => {
+    const v = summary.profile[k];
+    if (v === null || v === undefined) return "—";
+    if (k === "sex") return v === "feminino" ? t.profile.female : t.profile.male;
+    if (k === "bmiCategory")
+      return t.profile.bmiCategories[v as keyof Messages["profile"]["bmiCategories"]] ?? String(v);
+    if (k === "energyTargetSource")
+      return v === "manual" ? t.profile.manual : t.profile.fromEquation;
+    return typeof v === "number" ? formatNumber(v, k === "bmi" ? 1 : 0) : v;
+  };
   const withData = summary.days.filter((d) => d.status === "ok");
   const mean =
     withData.length > 0
@@ -265,19 +282,19 @@ export function PatientScreen() {
     <div className="space-y-6">
       <p>
         <Link href="/pro" className="text-brand-700 underline">
-          ← Pacientes
+          ← {t.pro.patients}
         </Link>
       </p>
       <h1 className="text-2xl font-bold">{summary.patient}</h1>
       <section className={card} aria-labelledby="perfil-paciente">
         <h2 id="perfil-paciente" className="text-lg font-semibold">
-          Perfil
+          {m.profile}
         </h2>
         <dl className="grid grid-cols-2 gap-x-4 gap-y-1 text-sm sm:grid-cols-4">
-          {PROFILE_LABELS.map(([k, label]) => (
+          {PROFILE_KEYS.map((k) => (
             <div key={k}>
-              <dt className="text-stone-600">{label}</dt>
-              <dd className="font-medium">{summary.profile[k] ?? "—"}</dd>
+              <dt className="text-stone-600">{m.profileLabels[k]}</dt>
+              <dd className="font-medium">{profileValue(k)}</dd>
             </div>
           ))}
         </dl>
@@ -285,10 +302,10 @@ export function PatientScreen() {
       <section className={card} aria-labelledby="dias-paciente">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 id="dias-paciente" className="text-lg font-semibold">
-            Últimos dias
+            {m.lastDays}
           </h2>
           <label className="text-sm">
-            Período{" "}
+            {t.period.legend}{" "}
             <select
               value={days}
               onChange={(e) => setDays(Number(e.target.value))}
@@ -296,38 +313,36 @@ export function PatientScreen() {
             >
               {[7, 14, 30, 90].map((d) => (
                 <option key={d} value={d}>
-                  {d} dias
+                  {m.days(d)}
                 </option>
               ))}
             </select>
           </label>
         </div>
         <p className="text-sm">
-          {withData.length} de {summary.days.length} dias com registro
-          {mean !== null ? ` · média dos escores diários do IQD-R: ${formatNumber(mean, 1)}` : ""}
-          {summary.pendingPrescriptions > 0
-            ? ` · ${summary.pendingPrescriptions} prescrição(ões) aguardando o paciente`
-            : ""}
+          {t.history.daysWith(withData.length, summary.days.length)}
+          {mean !== null ? ` · ${m.mean(formatNumber(mean, 1))}` : ""}
+          {summary.pendingPrescriptions > 0 ? ` · ${m.pending(summary.pendingPrescriptions)}` : ""}
         </p>
-        <ScrollRegion label="Tabela de totais diários">
+        <ScrollRegion label={m.tableRegion}>
           <table className="w-full text-left text-sm">
-            <caption className="sr-only">Totais diários do paciente</caption>
+            <caption className="sr-only">{m.tableCaption}</caption>
             <thead>
               <tr className="border-b border-stone-300">
                 <th scope="col" className="py-1 pr-2">
-                  Data
+                  {m.date}
                 </th>
                 <th scope="col" className="py-1 pr-2 text-right">
-                  Energia (kcal)
+                  {m.energyCol}
                 </th>
                 <th scope="col" className="py-1 pr-2 text-right">
-                  Proteína (g)
+                  {m.protein}
                 </th>
                 <th scope="col" className="py-1 pr-2 text-right">
-                  Fibra (g)
+                  {m.fiber}
                 </th>
                 <th scope="col" className="py-1 pr-2 text-right">
-                  Sódio (mg)
+                  {m.sodium}
                 </th>
                 <th scope="col" className="py-1 text-right">
                   IQD-R
@@ -338,7 +353,7 @@ export function PatientScreen() {
               {[...summary.days].reverse().map((d) => (
                 <tr key={d.date} className="border-b border-stone-100">
                   <th scope="row" className="py-1 pr-2 font-normal">
-                    {new Date(`${d.date}T12:00:00`).toLocaleDateString("pt-BR")}
+                    {fmtDate(d.date)}
                   </th>
                   {d.status === "ok" && d.nutrients ? (
                     <>
@@ -360,7 +375,7 @@ export function PatientScreen() {
                     </>
                   ) : (
                     <td colSpan={5} className="py-1 text-stone-500">
-                      sem registro
+                      {t.chart.noRecord}
                     </td>
                   )}
                 </tr>

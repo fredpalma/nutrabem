@@ -39,7 +39,7 @@ describe("recuperação de senha", () => {
     );
     await user.type(await screen.findByLabelText("E-mail da conta"), "a@b.org");
     await user.click(screen.getByRole("button", { name: "Enviar link" }));
-    expect(t.requestPasswordReset).toHaveBeenCalledWith("a@b.org");
+    expect(t.requestPasswordReset).toHaveBeenCalledWith("a@b.org", "/redefinir-senha");
     expect(await screen.findByRole("status")).toHaveTextContent("Se houver uma conta");
   });
 
