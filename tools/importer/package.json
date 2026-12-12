@@ -16,7 +16,7 @@
     "@nutrabem/core": "workspace:*"
   },
   "devDependencies": {
-    "@types/node": "^22.0.0",
+    "@types/node": "^26.6.11",
     "tsx": "^4.20.0"
   }
 }
