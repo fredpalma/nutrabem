@@ -15,7 +15,7 @@
     "definir-papel": "tsx scripts/definir-papel.ts"
   },
   "dependencies": {
-    "@anthropic-ai/sdk": "1.17.0",
+    "@anthropic-ai/sdk": "1.19.0",
     "@nutrabem/core": "workspace:*",
     "@nutrabem/db": "workspace:*",
     "better-auth": "1.7.29",
